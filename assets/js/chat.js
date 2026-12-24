@@ -26,7 +26,17 @@
     "appointments": [[/appointment/, 3], [/\bslots?\b/, 2], [/\bbookings?\b/, 1]],
     "patient-enquiry": [[/patients?\b/, 2], [/enquir|inquir/, 2]],
     "lead-qualification": [[/qualif/, 4], [/serious buyers?/, 3], [/property leads?/, 3]],
-    "follow-up": [[/follow.?ups?|following up/, 4]]
+    "follow-up": [[/follow.?ups?|following up/, 4]],
+    "cod-check": [[/\bcod\b|cash (on delivery|orders?)/, 4], [/parcels?.*(back|return)|\brto\b/, 3]],
+    "returns": [[/\breturns\b|exchang/, 4], [/wrong size|too (tight|small|big|loose)/, 3]],
+    "review-request": [[/(google|more|get|ask\w*|collect) (\w+ )*reviews?\b|review request/, 4]],
+    "table-booking": [[/table (booking|reserv)|book(ing)? (a )?table/, 4], [/reservations?/, 3]],
+    "missed-call": [[/miss(ed)? (\w+ )?calls?/, 5], [/(phone|calls?) .*(busy|ring|nobody|no one)/, 3]],
+    "checkup-reminder": [[/check.?up/, 4], [/(next|come back|repeat) visit|recall/, 3]],
+    "catering-quote": [[/cater/, 5], [/party (order|food)|bulk (order|food)/, 4]],
+    "waiting-list": [[/wait(ing)? ?list/, 5], [/cancel\w* (slot|appointment|booking)|empty slots?/, 4]],
+    "flat-shortlist": [[/shortlist/, 5], [/(over|out of) budget/, 3], [/\bflats?\b/, 2]],
+    "rent-reminder": [[/\brent\b|tenants?/, 4]]
   };
   const trades = {
     restaurant: /restaurant|\bcafe\b|\bfood\b|\bdhaba\b|\bbakery\b|cloud kitchen/,
@@ -156,15 +166,22 @@
     const trd = Object.keys(trades).find((k) => trades[k].test(q));
     const score = (p) => names[p.id].reduce((n, [r, v]) => n + (r.test(q) ? v : 0), 0);
     const exact = D.products.find((p) => q.includes(tidy(p.name)));
-    const ranked = D.products.map((p) => { const s = score(p); return [p, s && s + (p.industry === trd ? 1 : 0) + (p === exact ? 9 : 0)]; }).filter(([, s]) => s > 1).sort((a, b) => b[1] - a[1]);
-    let topic = (topics.find(([, r]) => r.test(q)) || [])[0];
+    const ranked = D.products.map((p) => { const s = score(p) + (p === exact ? 9 : 0); return [p, s && s + (p.industry === trd ? 1 : 0)]; }).filter(([, s]) => s > 1).sort((a, b) => b[1] - a[1]);
+    // A product name or its problem line, word for word, always gets that product
+    const named = D.products.find((p) => q === tidy(p.name) || q === tidy(p.problem));
+    if (named) return card(named, q !== tidy(named.name));
+    // "Catering Quote" is a name, not a question about price
+    const asked = exact ? q.replace(tidy(exact.name), " ") : q;
+    let topic = (topics.find(([, r]) => r.test(asked)) || [])[0];
     const best = ranked[0] && ranked[0][0];
     // "Supplier prices keep changing" is a problem, not a question about our price
     if (topic === "price" && best && best.id === "price-monitoring" && !/how much|\bcost|price (of|for)/.test(q)) topic = null;
 
     if (offTopic.test(q)) return sorry(raw);
     if (topic === "human") return replies.human();
-    if (notSaid.test(q) && !exact) return { text: [say("unsure", ["The website doesn't say, and I don't want to guess. Our team can tell you.", "Good question. I don't have that written down, so please ask our team."])], acts: [team(raw.trim())], miss: true };
+    // "Cancelled slots" is a problem we solve, "cancel my order" is not
+    const own = best && { returns: /refunds?/g, "review-request": /reviews?/g, "waiting-list": /cancel\w*/g }[best.id];
+    if (notSaid.test(own ? q.replace(own, " ") : q) && !exact) return { text: [say("unsure", ["The website doesn't say, and I don't want to guess. Our team can tell you.", "Good question. I don't have that written down, so please ask our team."])], acts: [team(raw.trim())], miss: true };
 
     // "How much is it?" right after talking about a product
     const p = best || (ctx.product && (/\b(it|this|that|one)\b/.test(q) || q.split(" ").length < 8) ? ctx.product : null);
