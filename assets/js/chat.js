@@ -31,7 +31,7 @@
     "returns": [[/\breturns\b|exchang/, 4], [/wrong size|too (tight|small|big|loose)/, 3]],
     "review-request": [[/(google|more|get|ask\w*|collect) (\w+ )*reviews?\b|review request/, 4]],
     "table-booking": [[/table (booking|reserv)|book(ing)? (a )?table/, 4], [/reservations?/, 3]],
-    "missed-call": [[/miss(ed)? (\w+ )?calls?/, 5], [/(phone|calls?) .*(busy|ring|nobody|no one)/, 3]],
+    "missed-call": [[/\b(miss(ed|ing)?|unanswered)[ -](\w+ )?calls?\b/, 5], [/(phone|calls?) .*(busy|ring|nobody|no one)/, 3]],
     "checkup-reminder": [[/check.?up/, 4], [/(next|come back|repeat) visit|recall/, 3]],
     "catering-quote": [[/cater/, 5], [/party (order|food)|bulk (order|food)/, 4]],
     "waiting-list": [[/wait(ing)? ?list/, 5], [/cancel\w* (slot|appointment|booking)|empty slots?/, 4]],
@@ -64,7 +64,7 @@
     ["time", /how (long|soon|fast|many days)|deliver|\bdays\b|immediate|instant|when (will|can|do)|\bready in|time (does|will|to)|download/],
     ["who", /who (builds?|makes?|made|built|develop|creates?)|zariva/],
     ["multiple", /more than one|(two|three|several|many|multiple|both) (products?|agents?|of)|together|combine|bundle/],
-    ["custom", /custom|\bmodif|personal|special (change|need|require)|changed? to suit|suit my|fit my|\btailor/],
+    ["custom", /\bcustom(ise|ize|ised|ized|isation|ization)?\b|\bmodif|personal|special (change|need|require)|changed? to suit|suit my|fit my|\btailor/],
     ["control", /without asking|\bcontrol\b|mistake|go(es)? wrong|\bwrong (answer|reply)|\brules\b|trust|on its own|by itself/],
     ["skill", /need to know|technical|computer|coding|\beasy\b|difficult|\bhard\b|train|teach|learn|beginner/],
     ["order", /(how|where) (do|can|to|does|should) (\w+ )?(order|buy|start|begin|purchase|get started|it work|this work|get one)|how (it|this) works|place an? order|\bprocess\b|\bsteps?\b|want to (order|buy)( (one|it|this|now|something|a product|an? (ai )?(agent|automation)))?$|get started|\bmy (order|cart)\b/],
@@ -76,7 +76,7 @@
   ];
 
   /* ---------- small typing mistakes ---------- */
-  const vocab = "whatsapp price prices pricing cost order orders product products photo photos photography picture demo delivery deliver payment support restaurant clinic estate ecommerce customer customers customise automation automations agent agents appointment appointments competitor competitors marketplace listing supplier analytics instagram social media website google leads training monthly hosting difference industry industries business contact number email refund discount follow patient patients recovery video videos sales account weather cricket questions message messages without works people agency choose recommend management generate buyers together bargain bargaining".split(" ");
+  const vocab = "whatsapp price prices pricing cost order orders product products photo photos photography picture demo delivery deliver payment support restaurant clinic estate ecommerce customer customers customise automation automations agent agents appointment appointments competitor competitors marketplace listing supplier analytics instagram social media website google leads training monthly hosting difference industry industries business contact number email refund refunds discount follow patient patients recovery video videos sales account weather cricket questions message messages without works people agency choose recommend management generate buyers together bargain bargaining".split(" ");
   const known = new Set(vocab);
   const near = (a, b) => { // same word with one letter wrong, missing, extra or swapped
     if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
@@ -85,7 +85,7 @@
     return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
   };
   const plain = /^(about|there|their|these|those|where|which|would|could|should|other|every|after|never|orders?|start|short|store|works?|words?|works|phone|photo|right|great|price|prize|leads|least|shops?|please)$/;
-  const tidy = (q) => q.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9%+*/.\- ]/g, " ").replace(/\.(\s|$)/g, " ").replace(/\s+/g, " ").trim()
+  const tidy = (q) => q.toLowerCase().replace(/[’']/g, "").replace(/&/g, " and ").replace(/[^a-z0-9%+*/.\- ]/g, " ").replace(/\.(\s|$)/g, " ").replace(/\s+/g, " ").trim()
     .split(" ").map((w) => w.length < 5 || known.has(w) || plain.test(w) ? w : vocab.find((v) => v.length > 4 && near(w, v)) || w).join(" ");
 
   /* ---------- how Ezu talks ---------- */
@@ -107,8 +107,8 @@
   const team = (q) => ({ label: "Ask the team", ask: q });
   const status = (p) => ind(p.industry).open ? "" : `${opens(ind(p.industry))} You can watch the demo now and ask the team about it.`;
   const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-  const does = (p) => /^Ask/.test(p.line) ? `With <b>${p.name}</b> you can ${low(p.line)}` : `<b>${p.name}</b> ${low(p.line)}`;
-  const card = (p, story) => ({ text: [story ? feel() : "", story ? (/^Ask/.test(p.line) ? does(p) : `Look at <b>${p.name}</b>. It ${low(p.line)}`) : does(p), `You get ${/^[A-Z][a-z]* numbers|^[A-Z]/.test(p.get) ? low(p.get) : p.get}.`, status(p) || say("ask", ["Want to see it working?", "Shall I show you the demo?", "The demo is short. Want a look?"])], acts: ind(p.industry).open ? [demo(p), add(p)] : [demo(p)], chips: ["What does it cost?", "What do you need from me?", "What changes for me?"], product: p });
+  const does = (p) => /^Ask\b/.test(p.line) ? `With <b>${p.name}</b> you can ${low(p.line)}` : `<b>${p.name}</b> ${low(p.line)}`;
+  const card = (p, story) => ({ text: [story ? feel() : "", story ? (/^Ask\b/.test(p.line) ? does(p) : `Look at <b>${p.name}</b>. It ${low(p.line)}`) : does(p), `You get ${/^[A-Z][a-z]* numbers|^[A-Z]/.test(p.get) ? low(p.get) : p.get}.`, status(p) || say("ask", ["Want to see it working?", "Shall I show you the demo?", "The demo is short. Want a look?"])], acts: ind(p.industry).open ? [demo(p), add(p)] : [demo(p)], chips: ["What does it cost?", "What do you need from me?", "What changes for me?"], product: p });
   const shelf = (id) => inInd(id).map((p) => ({ label: p.name, say: p.name }));
 
   const replies = {
@@ -136,12 +136,12 @@
   const trade = (id) => ({ text: [ind(id).open ? `Good news, ${ind(id).name} is open now. What would you like help with?` : `${opens(ind(id))} These demos are ready to watch now:`], acts: shelf(id), small: true, industry: id });
   const forProduct = (p, topic, q) => {
     const open = ind(p.industry).open;
+    if (topic === "demo") return { text: [`Here is the short demo of <b>${p.name}</b>.`], acts: [demo(p)], product: p };
+    if (/what (do|will) i get|\bgive(s)? me\b|\bincluded?\b/.test(q)) return { text: [`With <b>${p.name}</b> you get: ${p.get}.`], acts: [demo(p)], product: p };
     if (/what.*(need|want|give|require|provide)|(need|want) from me|\brequire/.test(q)) return { text: [`For <b>${p.name}</b>, you give us: ${p.need.charAt(0).toLowerCase() + p.need.slice(1)}.`, "We set everything up and train you."], acts: [demo(p)], product: p };
     if (/before|\bafter\b|what changes|benefit|how (will|does|can) it help|\bwhy\b/.test(q)) return { text: [`<b>Before:</b> ${p.before}`, `<b>After:</b> ${p.after}`], acts: [demo(p)], product: p };
-    if (/what (do|will) i get|\bincluded?\b/.test(q)) return { text: [`With <b>${p.name}</b> you get: ${p.get}.`], acts: [demo(p)], product: p };
     if (topic === "price") return { text: [p.price ? `<b>${p.name}</b> costs ₹${Number(p.price).toLocaleString("en-IN")}, before any special changes.` : open ? `The price of <b>${p.name}</b> depends on your business and any special changes. We agree it with you before work starts. You pay 50% to start and 50% on delivery.` : `<b>${p.name}</b> opens next, so it has no price yet. You can ask the team about it.`], acts: [open ? add(p) : team(`I would like to know about ${p.name}.`)], product: p };
     if (topic === "time") return { text: [p.days ? `<b>${p.name}</b> is ready in about ${p.days} days.` : soon()], product: p };
-    if (topic === "demo") return { text: [`Here is the short demo of <b>${p.name}</b>.`], acts: [demo(p)], product: p };
     if (/^(please )?add\b|\badd (it|this|that)\b|\bto my (order|cart)\b|\b(want|like) to (buy|order)\b|i want (it|this)\b/.test(q)) return { text: [open ? `Press the button to add <b>${p.name}</b> to your order.` : status(p)], acts: [open ? add(p) : demo(p)], product: p };
     return null;
   };
@@ -155,7 +155,7 @@
     const called = q.match(/^(?:hi |hello |hey )?(?:my name is|call me|myself) ([a-z]{2,16})\b/);
     if (called) { const n = called[1].charAt(0).toUpperCase() + called[1].slice(1); return { text: [`Nice to meet you, ${n}! I am Ezu.`, "What kind of business do you run?"], chips: ["An online shop", "A restaurant", "A clinic", "Real estate"], name: n }; }
     if (/^(hi+|hello|hey|hii|namaste|good (morning|afternoon|evening))( there| ezy| ezu)?$/.test(q)) return { text: [`${daytime()}${me}! I am Ezu.`, "What can I help you with today?"], chips: ["What do you sell?", "Which one fits my shop?", "How much does it cost?"] };
-    if (/^(yes|yeah|yep|yup|sure|ok(ay)? (show|yes)|please|show me|go ahead)\b.{0,14}$/.test(q) && ctx.product) return { text: [say("here", ["Here you go.", "Great, let me take you there."])], acts: [demo(ctx.product)], product: ctx.product };
+    if (/^(yes|yeah|yep|yup|sure|ok(ay)? (show|yes)|please|show me|go ahead)( please)?$/.test(q) && ctx.product) return { text: [say("here", ["Here you go.", "Great, let me take you there."])], acts: [demo(ctx.product)], product: ctx.product };
     if (/^(yes|yeah|yep|sure)$/.test(q)) return { text: ["Great! What would you like to know more about?"], chips: ["What do you sell?", "How do I order?"] };
     if (/^(no|nope|nah|not now|later|nothing)( thanks| thank you)?$/.test(q)) return { text: [say("no", ["No problem. I am here if you need me.", "All right. Take your time and look around."])] };
     if (/you (are|re) (so |very |really )?(cute|nice|good|smart|funny|great|helpful|cool)|love you|good bot/.test(q)) return { text: ["That made my wings flutter. Thank you!", "What shall we look at next?"], chips: ["What do you sell?", "Which one fits my shop?"] };
@@ -164,29 +164,34 @@
     if (/stupid|useless|idiot|\bdumb\b|bad bot|not helpful|you dont understand/.test(q)) return { text: ["Sorry about that. Try asking in a few simple words, or let our team help you."], acts: [team("")] };
 
     const trd = Object.keys(trades).find((k) => trades[k].test(q));
-    const score = (p) => names[p.id].reduce((n, [r, v]) => n + (r.test(q) ? v : 0), 0);
+    const score = (p) => (names[p.id] || []).reduce((n, [r, v]) => n + (r.test(q) ? v : 0), 0);
     const exact = D.products.find((p) => q.includes(tidy(p.name)));
     const ranked = D.products.map((p) => { const s = score(p) + (p === exact ? 9 : 0); return [p, s && s + (p.industry === trd ? 1 : 0)]; }).filter(([, s]) => s > 1).sort((a, b) => b[1] - a[1]);
     // A product name or its problem line, word for word, always gets that product
     const named = D.products.find((p) => q === tidy(p.name) || q === tidy(p.problem));
     if (named) return card(named, q !== tidy(named.name));
     // "Catering Quote" is a name, not a question about price
-    const asked = exact ? q.replace(tidy(exact.name), " ") : q;
+    const asked = (exact ? q.replace(tidy(exact.name), "") : q).replace(/\bcash on delivery\b/g, "cod").replace(/\s+/g, " ").trim();
     let topic = (topics.find(([, r]) => r.test(asked)) || [])[0];
     const best = ranked[0] && ranked[0][0];
+    if (topic === "pay" && /how much/.test(asked)) topic = "price";
+    if (best && /\bdemo\b/.test(asked) && !["sample", "human"].includes(topic)) topic = "demo";
     // "Supplier prices keep changing" is a problem, not a question about our price
-    if (topic === "price" && best && best.id === "price-monitoring" && !/how much|\bcost|price (of|for)/.test(q)) topic = null;
+    if (topic === "price" && best && !exact && !/how much|\bcost|pricing|price (of|for)/.test(asked)) {
+      if (best.id === "price-monitoring" || best.id === "flat-shortlist" && /budget/.test(asked)) topic = null;
+    }
 
     if (offTopic.test(q)) return sorry(raw);
     if (topic === "human") return replies.human();
     // "Cancelled slots" is a problem we solve, "cancel my order" is not
-    const own = best && { returns: /refunds?/g, "review-request": /reviews?/g, "waiting-list": /cancel\w*/g }[best.id];
-    if (notSaid.test(own ? q.replace(own, " ") : q) && !exact) return { text: [say("unsure", ["The website doesn't say, and I don't want to guess. Our team can tell you.", "Good question. I don't have that written down, so please ask our team."])], acts: [team(raw.trim())], miss: true };
+    const own = best && { returns: /\brefunds\b/g, "review-request": /\breviews?\b/g, "waiting-list": /\bcancel(l?ed|lations?)\b/g }[best.id];
+    const detail = own && !exact ? asked.replace(own, " ") : asked;
+    if (notSaid.test(detail) || /\bcrm\b|compatible with|sync(s)? with|connect(s)? to/.test(detail)) return { text: [say("unsure", ["The website doesn't say, and I don't want to guess. Our team can tell you.", "Good question. I don't have that written down, so please ask our team."])], acts: [team(raw.trim())], miss: true };
 
     // "How much is it?" right after talking about a product
     const p = best || (ctx.product && (/\b(it|this|that|one)\b/.test(q) || q.split(" ").length < 8) ? ctx.product : null);
-    if (p && !["multiple", "compare", "difference", "choose"].includes(topic) || best && topic === "choose") {
-      const r = forProduct(p, topic, q);
+    if (p && !["multiple", "compare", "difference"].includes(topic)) {
+      const r = forProduct(p, topic, asked);
       if (r) return r;
       if (best) {
         const story = !exact && q.split(" ").length > 3 && !/^(what|how|do|does|can|is|are|which|tell|show)\b/.test(q);
