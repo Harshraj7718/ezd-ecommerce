@@ -1,0 +1,17 @@
+# Product photos
+
+All photos are from Unsplash, under the free Unsplash License (https://unsplash.com/license).
+
+| File | Source |
+| --- | --- |
+| kurta-shop.webp, kurta-cut.webp | https://unsplash.com/photos/t6G7GyZHCrs |
+| bag.webp (maker's name on the clasp softened) | https://unsplash.com/photos/8mm_11iGqI8 |
+| cream.webp | https://unsplash.com/photos/Xp0bTCLD07k |
+| shoe.webp | https://unsplash.com/photos/jVerIoX3y7c |
+| folded.webp | https://unsplash.com/photos/NLBTc-0CCz8 |
+| festive.webp | https://unsplash.com/photos/XHXg-DnpBRg |
+| outdoor.webp | https://unsplash.com/photos/LcJNOhcycQM |
+
+## Design references
+- Footer name effect: rebuilt in plain CSS/JS after "Footer Wordmark" by vora-aryan, https://21st.dev/@vora-aryan/components/prestige-footer-wordmark
+- Page opening: rebuilt in plain CSS after the "LoadScreen" preloader on Framer, https://framer.com/m/Interactive-Components-Preloader-LoadScreen-j67ejr.js
