@@ -82,7 +82,7 @@
   const used = {};
   const say = (k, list) => { let i; do i = Math.floor(Math.random() * list.length); while (list.length > 1 && i === used[k]); used[k] = i; return list[i]; };
   const feel = () => say("feel", ["That is a tiring one, and we can take it off your hands.", "That sounds tiring. Let me help.", "Good news, there is a helper for exactly that.", "You should not have to do that by hand."]);
-  const daytime = () => { const n = new Date().getHours(); return n < 5 ? "Hello" : n < 12 ? "Good morning" : n < 17 ? "Good afternoon" : "Good evening"; };
+  const daytime = () => { if (D.festive) return D.greeting(); const n = new Date().getHours(); return n < 5 ? "Hello" : n < 12 ? "Good morning" : n < 17 ? "Good afternoon" : "Good evening"; };
 
   /* ---------- answers ---------- */
   const faq = (start) => {
@@ -142,6 +142,7 @@
     if (!q) return sorry(raw);
     if (/^how are you/.test(q)) return { text: ["Light as a feather, thank you! How is your business going?"], chips: ["What do you sell?", "How do I order?"] };
     const me = ctx.name ? `, ${ctx.name}` : "";
+    if (/^(hi |hello |hey )?(merry |happy )(christmas|xmas|x mas|new year|holidays)\b/.test(q)) return { text: [`${/new year/.test(q) ? "Happy New Year" : "Merry Christmas"} to you too${me}!`, "What shall we take off your hands in the new year?"], chips: ["What do you sell?", "Which one fits my shop?"] };
     const called = q.match(/^(?:hi |hello |hey )?(?:my name is|call me|myself) ([a-z]{2,16})\b/);
     if (called) { const n = called[1].charAt(0).toUpperCase() + called[1].slice(1); return { text: [`Nice to meet you, ${n}! I am Ezu.`, "What kind of business do you run?"], chips: ["An online shop", "A restaurant", "A clinic", "Real estate"], name: n }; }
     if (/^(hi+|hello|hey|hii|namaste|good (morning|afternoon|evening))( there| ezy| ezu)?$/.test(q)) return { text: [`${daytime()}${me}! I am Ezu.`, "What can I help you with today?"], chips: ["What do you sell?", "Which one fits my shop?", "How much does it cost?"] };

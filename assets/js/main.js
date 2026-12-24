@@ -276,17 +276,9 @@
   const cols = D.industries.map((i) => [i.name, inInd(i.id)]);
   $("#foot-cols").innerHTML = cols.map(([n, ps]) => `<div><h3>${n}</h3><ul>${ps.map((p) => `<li><button type="button" data-go="${p.id}">${p.name}</button></li>`).join("")}</ul></div>`).join("");
 
-  // The name runs from edge to edge: its size is worked out from the real width of the letters.
-  // A soft light follows the pointer across it. After "Footer Wordmark" by vora-aryan on 21st.dev.
-  const mark = $("#wordmark"), ink = $("span", mark), TRACK = .035;
-  const fitMark = () => {
-    mark.style.setProperty("--size", "100px");
-    const w = document.createRange(); w.selectNodeContents(ink);
-    mark.style.setProperty("--size", `${mark.clientWidth * .985 / (w.getBoundingClientRect().width + TRACK * 100) * 100}px`); // the last letter has no letter after it
-  };
-  fitMark();
-  if (window.ResizeObserver) { let w0 = mark.clientWidth; new ResizeObserver(() => { if (mark.clientWidth !== w0) { w0 = mark.clientWidth; fitMark(); } }).observe(mark); }
-  if (document.fonts) document.fonts.load('100px "Yeseva One"').then(fitMark, () => {});
+  // The big logo runs from edge to edge and a soft light follows the pointer across it.
+  // After "Footer Wordmark" by vora-aryan on 21st.dev.
+  const mark = $("#wordmark");
   mark.addEventListener("pointermove", (e) => {
     const r = mark.getBoundingClientRect();
     mark.classList.remove("sweep");

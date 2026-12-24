@@ -7,6 +7,7 @@
   ring.className = "cursor"; line.className = "streak";
   [ring, line].forEach((el) => { el.setAttribute("aria-hidden", "true"); document.body.append(el); });
   const pen = line.getContext("2d"), LIFE = 260;
+  const snow = []; // small snowflakes behind the pointer, in the Christmas and New Year days
   let mx = 0, my = 0, x = 0, y = 0, vx = 0, vy = 0, size = 0, aim = 1, down = false, seen = false, path = [], raf = 0, last = 0;
 
   function tick(now) {
@@ -28,8 +29,14 @@
       pen.strokeStyle = k > .72 ? "#FFE3CF" : k > .4 ? "#FF8A3A" : "#FF2E17";
       pen.beginPath(); pen.moveTo(a.x, a.y); pen.lineTo(b.x, b.y); pen.stroke();
     }
+    for (let i = snow.length; i--;) {
+      const f = snow[i], k = 1 - (now - f.t) / 1100; if (k <= 0) { snow.splice(i, 1); continue; }
+      f.y += 34 * dt; f.x += Math.sin(now / 260 + f.r) * 14 * dt;
+      pen.shadowBlur = 6; pen.globalAlpha = Math.min(1, k * 1.4); pen.strokeStyle = document.documentElement.dataset.theme === "light" ? "#6F8AA6" : "#fff"; pen.lineWidth = 1.3;
+      pen.beginPath(); for (let a = 0; a < 3; a++) { const c = Math.cos(f.r + a * 1.047 + k) * f.s, s = Math.sin(f.r + a * 1.047 + k) * f.s; pen.moveTo(f.x - c, f.y - s); pen.lineTo(f.x + c, f.y + s); } pen.stroke();
+    }
     pen.globalAlpha = 1;
-    const moving = path.length || Math.abs(mx - x) + Math.abs(my - y) + Math.abs(vx) + Math.abs(vy) > .6 || Math.abs((seen ? aim * (down ? .78 : 1) : 0) - size) > .004;
+    const moving = path.length || snow.length || Math.abs(mx - x) + Math.abs(my - y) + Math.abs(vx) + Math.abs(vy) > .6 || Math.abs((seen ? aim * (down ? .78 : 1) : 0) - size) > .004;
     raf = moving ? requestAnimationFrame(tick) : 0;
   }
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
@@ -38,6 +45,7 @@
     mx = e.clientX; my = e.clientY;
     if (!seen) { seen = true; x = mx; y = my; }
     path.push({ x: mx, y: my, t: performance.now() });
+    if (window.EZD.festive && snow.length < 36 && Math.random() < .3) snow.push({ x: mx, y: my, t: performance.now(), r: Math.random() * 6, s: 3 + Math.random() * 4 });
     const on = e.target.closest ? e.target : document.body;
     const text = on.closest("input:not([type=range]):not([type=checkbox]), textarea"), press = on.closest("a, button, summary, label, input[type=range]");
     aim = text ? .4 : press ? 1.4 : 1;
