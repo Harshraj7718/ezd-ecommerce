@@ -84,24 +84,6 @@
       h.scale.set(.7, .8, 1); h.position.set(x, .04, 1.12); eyes.add(h);
     });
 
-    // Santa hat, only in the Christmas and New Year days
-    let hat = null;
-    if (D.festive) {
-      hat = new T.Group(); bot.add(hat); hat.position.y = .7; hat.rotation.set(-.1, 0, -.1);
-      const cloth = new T.MeshStandardMaterial({ color: "#D8190A", roughness: .78, metalness: 0, emissive: "#4A0500", emissiveIntensity: .5, side: T.DoubleSide }), fur = new T.MeshStandardMaterial({ color: "#FFFFFF", roughness: 1, emissive: "#8A8078", emissiveIntensity: .4 });
-      const path = new T.CatmullRomCurve3([[0, 0], [.02, .42], [.16, .84], [.52, 1.04], [.92, .8]].map(([x, y]) => new T.Vector3(x, y, 0))), hp = [], hi = [], U = 26, V = 28;
-      for (let i = 0; i <= U; i++) {
-        const u = i / U, c = path.getPoint(u), g = path.getTangent(u), r = .68 * Math.pow(1 - u, .82) + .05 + Math.sin(u * 17) * .018 * (1 - u);
-        for (let j = 0; j <= V; j++) { const a = j / V * Math.PI * 2, s = Math.cos(a) * r; hp.push(c.x + g.y * s, c.y - g.x * s, Math.sin(a) * r); if (i < U && j < V) { const k = i * (V + 1) + j; hi.push(k, k + V + 1, k + 1, k + 1, k + V + 1, k + V + 2); } }
-      }
-      const hg = new T.BufferGeometry(); hg.setAttribute("position", new T.Float32BufferAttribute(hp, 3)); hg.setIndex(hi); hg.computeVertexNormals(); add(hg, cloth, hat);
-      const puff = new T.IcosahedronGeometry(1, 1), tufts = new T.InstancedMesh(puff, fur, 150), m4 = new T.Matrix4();
-      for (let i = 0; i < 110; i++) { const a = i / 110 * Math.PI * 2 * 2, r = .69 + (Math.random() - .5) * .1, s = .1 + Math.random() * .05; m4.makeScale(s, s, s).setPosition(Math.cos(a) * r, .02 + (Math.random() - .5) * .14, Math.sin(a) * r); tufts.setMatrixAt(i, m4); }
-      const tip = path.getPoint(1);
-      for (let i = 110; i < 150; i++) { const v = new T.Vector3().randomDirection().multiplyScalar(.13), s = .08 + Math.random() * .03; m4.makeScale(s, s, s).setPosition(tip.x + .03 + v.x, tip.y - .06 + v.y, v.z); tufts.setMatrixAt(i, m4); }
-      hat.add(tufts);
-    }
-
     /* wings: three rows of feathers fanned out from a gold arm */
     const vane = document.createElement("canvas"); vane.width = 64; vane.height = 256;
     const v = vane.getContext("2d"), base = v.createLinearGradient(0, 0, 64, 0);
@@ -143,7 +125,7 @@
     });
 
     // beat: where in the stroke, amp: how big the stroke, fold: 0 open, 1 closed at rest, ruffle: shaking the feathers
-    return { scene, bot, eyes, hat, pose(beat, amp, fold, ruffle, t) {
+    return { scene, bot, eyes, pose(beat, amp, fold, ruffle, t) {
       const s = Math.sin(beat + .35 * Math.sin(beat)), c = Math.cos(beat); // the down stroke is quicker than the up stroke
       wings.forEach(({ w, all }, side) => {
         w.rotation.z = mix(-.16 + s * .5 * amp, -.62, fold) + Math.sin(t * 1.7 + side) * .02 + ruffle * Math.sin(t * 46 + side) * .07;
@@ -288,7 +270,6 @@
       rx = mix(rx, mix(gy * .34, clamp(vy / 1500, -.3, .3) + .14 * going, fast) + (ride ? way * pace * .3 : 0) - brake * .3 + (mood === "talk" ? Math.sin(t * 7.5) * .07 : 0), ease(6));
       rz = mix(rz, mix(tilt, clamp(-vx / 1500, -.42, .42), fast), ease(5));
 
-      if (me.hat) me.hat.rotation.z = mix(me.hat.rotation.z, -.1 + clamp(vx / 2600, -.12, .12) + Math.sin(t * 2.1) * .02 + ruffle * Math.sin(t * 30) * .04, ease(4));
 
       /* eyelids: soft blinks, sometimes two in a row */
       blink -= dt; if (blink < -.17) { twice = !twice && Math.random() < .22; blink = twice ? .09 : rnd(1.8, 5.500); }

@@ -12,11 +12,6 @@ All photos are from Unsplash, under the free Unsplash License (https://unsplash.
 | festive.webp | https://unsplash.com/photos/XHXg-DnpBRg |
 | outdoor.webp | https://unsplash.com/photos/LcJNOhcycQM |
 
-## Christmas and New Year pictures (CC0, public domain, found through openverse.org)
-- xmas-tree.webp: https://www.rawpixel.com/image/6026573/photo-image-christmas-public-domain-tree (background removed)
-- xmas-lights.webp: https://www.rawpixel.com/image/6026569/photo-image-christmas-public-domain-tree (cropped, fills the 2027 numbers)
-- xmas-gift.webp: https://www.rawpixel.com/image/5937711/free-public-domain-cc0-photo (background removed, navy changed to red)
-
 ## Design references
 - Footer name effect: rebuilt in plain CSS/JS after "Footer Wordmark" by vora-aryan, https://21st.dev/@vora-aryan/components/prestige-footer-wordmark
 - Page opening: rebuilt in plain CSS after the "LoadScreen" preloader on Framer, https://framer.com/m/Interactive-Components-Preloader-LoadScreen-j67ejr.js
