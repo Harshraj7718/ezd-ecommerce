@@ -10,6 +10,9 @@
 
   /* ---------- what people call each product: [pattern, points] ---------- */
   const names = {
+    "admission-enquiry": [[/admissions?|course (detail|enquir|timing)|enrol|class timings?/, 7]],
+    "trial-class": [[/trial (class|lesson|session)|demo (class|lesson)|sample class/, 8]],
+    "fee-reminder": [[/fee reminders?|fees? (are )?(due|late|overdue)|tuition fees?|collect fees?|school fees?/, 7]],
     "chair-booking": [[/chair booking|salon (appointment|booking|slot)|haircut|salon.*cancel|barber.*slot/, 8]],
     "membership-renewal": [[/membership|gym pass|renew.*gym/, 7]],
     "come-back-offer": [[/come ?back offer|salon (offer|visit)|bring back (a )?(salon|gym)|salon.*(return|offer|back)/, 8]],
@@ -61,13 +64,14 @@
     "rent-reminder": [[/\brent\b|tenants?/, 4]]
   };
   const trades = {
+    coaching: /tuition|coaching|classes|education|tutor|academy|admissions?/,
     salons: /\bsalons?\b|barber|haircut|\bgyms?\b|fitness studio/,
     restaurant: /restaurant|\bcafe\b|\bfood\b|\bdhaba\b|\bbakery\b|cloud kitchen/,
     clinic: /clinic|doctor|hospital|dentist|dental|\bpatients?\b/,
     realestate: /real ?estate|property|properties|\bbroker/,
     ecommerce: /e[ -]?commerce|online (shop|store|brand|business)|cloth|boutique|fashion|\bkurta|hoodie|streetwear|sneaker|jewel/
   };
-  const later = /school|education|coaching|college|tuition|factory|manufactur|agency owner|professional services/;
+  const later = /school|college|factory|manufactur|agency owner|professional services/;
   const otherTrades = /\bhotel|travel|transport|farm|garage|lawyer|accountant|\bpharmacy|laundry|photographer/;
 
   // Things that are clearly not about this store
@@ -165,7 +169,7 @@
     order: () => ({ text: ["Add the bots you want and send your order on WhatsApp. Our team will contact you to set up a call and agree a price for your business.", "Once you approve, we build and test the bots, then train your team."], acts: [see("See all bots", "#products"), see("Go to your order", "#order")] }),
     sample: () => ({ text: ["The demos use sample data. They show how each product works, not a real customer's results."], acts: [see("Watch the demos", "#demo")] }),
     demo: () => ({ text: ["Every product has a short demo. Pick a problem in the list and press play."], acts: [see("Watch the demos", "#demo")] }),
-    industries: () => ({ text: ["<b>E-commerce</b> is open now. <b>Restaurants, clinics, real estate, salons and gyms</b> open next, and you can already watch their demos.", "Education, manufacturing, agencies and professional services come after these."], chips: D.industries.map((i) => i.name) }),
+    industries: () => ({ text: ["<b>E-commerce</b> is open now. <b>Restaurants, clinics, real estate, salons and gyms, and coaching and tuition</b> open next, and you can already watch their demos.", "Manufacturing, agencies and professional services come after these."], chips: D.industries.map((i) => i.name) }),
     products: () => ({ text: [`We have ${products.length} bots. Choose your business to see the ones that fit.`], acts: [see("See all bots", "#products")], chips: D.industries.map(i => i.name) }),
     self: () => ({ text: ["I am <b>Ezu</b>, a small flying bot. Not a human, but I try to be good company.", "I know this website well and nothing else. For anything more, our team is on WhatsApp."], acts: [team("")], chips: ["What do you sell?", "How do I order?"] }),
     about: () => ({ text: ["EzyDhandha is an online store for AI agents and automations. Tell us what slows your business down, watch a short demo, and our team builds it for you.", "And I am Ezu. I show people around."], chips: ["What do you sell?", "How do I order?"] })
@@ -228,11 +232,12 @@
       if (best.id === "price-monitoring" || best.id === "flat-shortlist" && /budget/.test(asked)) topic = null;
     }
 
-    if (offTopic.test(q)) return sorry(raw);
+    if (offTopic.test(best?.industry === "coaching" ? q.replace(/\bmaths?\b/g, "") : q)) return sorry(raw);
     if (topic === "human") return replies.human();
     // "Cancelled slots" is a problem we solve, "cancel my order" is not
     const own = best && { returns: /\brefunds\b/g, "review-request": /\breviews?\b/g, "waiting-list": /\bcancel(l?ed|lations?)\b/g }[best.id];
-    const detail = own && !exact ? asked.replace(own, " ") : asked;
+    const detail = best?.id === "trial-class" ? asked.replace(/\btrial (class|lesson|session)\b/g, "") :
+      own && !exact ? asked.replace(own, " ") : asked;
     if (notSaid.test(detail) || /\bcrm\b|compatible with|sync(s)? with|connect(s)? to/.test(detail)) return { text: [say("unsure", ["The website doesn't say, and I don't want to guess. Our team can tell you.", "Good question. I don't have that written down, so please ask our team."])], acts: [team(raw.trim())], miss: true };
 
     // "How much is it?" right after talking about a product
@@ -248,7 +253,7 @@
       }
     }
     if (trd && (!topic || ["choose", "products", "industries", "about", "demo"].includes(topic))) return trade(trd);
-    if (later.test(q)) return { text: ["Education, manufacturing, agencies and professional services come after restaurants, clinics and real estate.", faq("My industry")], acts: [team(raw.trim())] };
+    if (later.test(q)) return { text: ["Manufacturing, agencies and professional services come after restaurants, clinics and real estate.", faq("My industry")], acts: [team(raw.trim())] };
     if (otherTrades.test(q)) return { text: [faq("My industry")], acts: [team(raw.trim())] };
     if (topic) return replies[topic]();
     return sorry(raw);

@@ -16,7 +16,8 @@ window.EZD = {
     { id: "restaurant", sign: "Food", name: "Restaurants", open: false },
     { id: "clinic",     sign: "Care", name: "Clinics",     open: false },
     { id: "realestate", sign: "Homes", name: "Real estate", open: false },
-    { id: "salons", sign: "Salon or gym", name: "Salons and gyms", open: false }
+    { id: "salons", sign: "Salon or gym", name: "Salons and gyms", open: false },
+    { id: "coaching", sign: "Coaching or tuition", name: "Coaching and tuition", open: false }
   ],
 
   // Demo colours, all from the red theme: [background, deep shade, text on background, label colour]
@@ -661,10 +662,52 @@ window.EZD = {
         last: "2 Nov", service: "Haircut", interval: "6 weeks ago",
         visit: "14–19 Dec", price: 600, discount: 20
       }
+    },
+
+    /* ---------------- COACHING AND TUITION ---------------- */
+    {
+      id: "admission-enquiry", sign: "Apply", industry: "coaching", name: "Admission Enquiry",
+      color: "red", icon: "list", price: null, days: null,
+      problem: "Course enquiries get lost in WhatsApp",
+      line: "Fills an enquiry form with the class, subject and best time to call.",
+      before: "Someone has to find the right chat before calling a parent back.",
+      after: "Your team opens the form and knows what the parent wants and when to call.",
+      need: "Your courses, batch timings, enquiry form and a place to save callback requests",
+      get: "One form for each enquiry, ready for the admissions team",
+      beats: ["A parent asks for weekend maths", "The class and batch go on the form", "The team gets a callback time"],
+      scene: "tuitionForm",
+      demo: { ask: "Do you teach Class 10 maths on weekends?", callback: "Please call me at 6 pm.", grade: "10", subject: "Maths", batch: "Weekend", time: "6 pm" }
+    },
+    {
+      id: "trial-class", sign: "Trial", industry: "coaching", name: "Trial Class",
+      color: "flame", icon: "calendar", price: null, days: null,
+      problem: "Trial seats fill up while you’re teaching",
+      line: "Offers a trial class and saves a seat when the parent confirms.",
+      before: "Two families ask for the last seat at the same time.",
+      after: "The trial timetable updates as soon as a seat is taken.",
+      need: "Your trial timetable, class sizes and access to a shared booking register",
+      get: "A confirmed trial booking and an updated count for the teacher",
+      beats: ["One seat is free on Wednesday", "The parent accepts the 5 pm trial", "Seat eight fills and the class closes"],
+      scene: "tuitionTrial",
+      demo: { offer: "One seat left for Wednesday’s 5 pm maths trial. Want it?", reply: "Yes, please book it.", day: "Wed", time: "5 pm", seats: 8 }
+    },
+    {
+      id: "fee-reminder", sign: "Fees", industry: "coaching", name: "Fee Reminder",
+      color: "silver", icon: "cash", price: null, days: null,
+      problem: "You spend evenings checking who has paid",
+      line: "Reminds parents when fees are due and sends a receipt after payment.",
+      before: "You check the register by hand before sending each reminder.",
+      after: "Once your payment system confirms the money has come in, reminders stop.",
+      need: "Your fee register, due dates, permission to message parents and payment confirmations from your payment system",
+      get: "Reminders for unpaid fees and receipts for confirmed payments",
+      beats: ["A parent gets a fee reminder", "The payment system confirms the amount", "The receipt goes out and reminders stop"],
+      scene: "tuitionFee",
+      demo: { month: "June", amount: 2500, due: "5 June", receipt: "084" }
     }
   ],
 
   icons: {
+    book: '<path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/>',
     scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/>',
     ruler: '<path d="M2 16 16 2l6 6L8 22zM6 12l2 2m2-6 2 2m2-6 2 2"/>',
     outfit: '<path d="M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/>',
