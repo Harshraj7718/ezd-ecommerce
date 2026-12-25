@@ -458,98 +458,67 @@ window.EZD = {
       id: "missed-call", sign: "Calls", industry: "clinic", name: "Missed Call",
       color: "red", icon: "phone", price: null, days: null,
       problem: "The phone rings while the front desk is busy",
-      line: "Offers appointment times on WhatsApp to callers who press 1 after a missed call.",
+      line: "Offers times on WhatsApp when a caller presses 1 after a missed call.",
       before: "The call rings out and the patient tries another clinic.",
-      after: "The patient gets a message right away and picks a time.",
-      need: "A “press 1 for WhatsApp” option on your line and a live appointment diary the AI and reception can update",
-      get: "Confirmed appointments in the same diary your front desk uses",
-      beats: ["Nobody picks up, so the patient presses 1", "The AI sends a message right away", "The slot is booked and your desk knows"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Missed call helper", clock: [4, 10],
-        msgs: [
-          ["n", "Missed call · Caller pressed 1 for WhatsApp"],
-          ["a", "Sorry we missed you. Our dentist is free at 5:15 pm or 6:40 pm today. Which suits you?"],
-          ["c", "5:15 please. My name is Anita."],
-          ["a", "Booked for 5:15 pm today. See you soon, Anita."],
-          ["n", "Front desk diary · Anita, dentist, 5:15 pm"]
-        ],
-        acts: [[900, "Saw the missed call"], [3459, "Found two free slots"], [8449, "Booked 5:15 pm"], [10197, "Updated the diary"]]
-      }
-    },
-    {
-      id: "patient-enquiry", sign: "Help", industry: "clinic", name: "Patient Enquiry System",
-      color: "red", icon: "question", price: null, days: null,
-      problem: "Patients call to ask about fees, timing and reports",
-      line: "Answers everyday questions and passes medical ones to your staff.",
-      before: "Reception answers the same calls again and again.",
-      after: "Everyday questions are handled. Medical questions go to a person.",
-      need: "Your services, fees, timings and a staff contact for callback requests",
-      get: "An enquiry assistant that knows when to call a human",
-      beats: ["A patient asks about the clinic", "The AI answers from your details", "Medical questions go to your staff"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Patient enquiries",
-        msgs: [
-          ["c", "What is the consultation fee?"],
-          ["a", "The consultation fee is ₹500. We are open 9 am to 8 pm, Monday to Saturday."],
-          ["c", "Should I stop my medicine before the test?"],
-          ["a", "That needs a doctor's answer. I've asked our staff to call you."],
-          ["n", "Passed to clinic staff"]
-        ],
-        acts: [[3577, "Found fee and hours"], [6027, "Saw a medical question"], [7923, "Referred it to staff"], [10392, "Requested a callback"]]
-      }
+      after: "The caller picks a time on WhatsApp and it goes straight into the diary.",
+      need: "A “press 1 for WhatsApp” option on your line and a booking diary the bot and reception can both update",
+      get: "Confirmed appointments in your front desk diary",
+      beats: ["The call rings out and the caller presses 1", "The caller picks a time on WhatsApp", "The slot fills in your diary"],
+      scene: "clinicCall",
+      demo: { caller: "07", offer: "Sorry we missed you. 5:15 or 6:40 pm today?", reply: "5:15 please.", slot: "5:15 pm" }
     },
     {
       id: "appointments", sign: "Book", industry: "clinic", name: "Appointment Management",
       aliases: ["Checkup Reminder", "Check-up reminder", "Check up reminder"],
       color: "flame", icon: "calendar", price: null, days: null,
-      problem: "The front desk spends all day booking and moving slots",
-      line: "Books and moves appointments, sends checkup reminders and confirms return visits.",
-      before: "Calls on hold, double bookings and empty slots.",
-      after: "Patients choose a free slot and get a reminder.",
-      need: "A shared booking diary, dentist hours, slot lengths, checkup due dates and WhatsApp consent",
-      get: "A shared appointment schedule with reminders for bookings and follow-up visits",
-      beats: ["A returning patient gets a checkup reminder", "The AI offers free slots", "The visit is booked with a reminder"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Checkup reminder",
-        msgs: [
-          ["n", "Returning patient · Dental checkup due"],
-          ["a", "Your checkup is due. Would you like to see the dentist tomorrow?"],
-          ["c", "Yes, in the evening please."],
-          ["a", "We have 5:30 pm or 6:15 pm. Which suits you?"],
-          ["c", "5:30 pm"],
-          ["a", "Booked for 5:30 pm tomorrow. I’ll remind you two hours before."],
-          ["n", "Checkup booked · Reminder set for 3:30 pm"]
-        ],
-        acts: [[900, "Found a checkup due"], [8327, "Offered two free slots"], [12440, "Booked 5:30 pm"], [14396, "Set the 3:30 reminder"]]
-      }
+      problem: "Your front desk spends hours moving bookings",
+      line: "Moves appointments and resets the reminder for the new time.",
+      before: "Changing one visit takes three phone calls.",
+      after: "The patient picks a free time and receives an updated appointment card.",
+      need: "A shared diary, clinic hours, visit lengths, reminder times and permission to message patients on WhatsApp",
+      get: "Bookings, changes and reminders tied to the same diary",
+      beats: ["A patient asks for a later visit", "They accept an open evening slot", "The card and reminder update together"],
+      scene: "clinicCard",
+      demo: { request: "Can we move my visit to the evening?", offer: "5:30 pm is free. Shall I book it?", reply: "Yes, please.", day: "14", month: "May", before: "11:00 am", after: "5:30 pm", reminder: "3:30 pm" }
     },
     {
       id: "waiting-list", sign: "Slots", industry: "clinic", name: "Waiting List",
       color: "silver", icon: "users", price: null, days: null,
       problem: "Cancelled slots stay empty while patients wait",
-      line: "Offers a cancelled slot to the next patient who asked for one.",
-      before: "Someone cancels, and nobody has time to call the others.",
-      after: "The next patient hears first and your desk makes the change.",
-      need: "A shared diary with cancellations, an opted-in WhatsApp waiting list and reception approval for swaps",
-      get: "Fewer empty slots, with your front desk in control",
-      beats: ["A patient asks for an earlier slot", "A slot opens and the AI asks them", "Your front desk confirms the change"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Waiting list", clock: [12, 20],
-        msgs: [
-          ["c", "Can you tell me if a slot opens before Friday?"],
-          ["a", "Yes. Your Friday 11 am booking stays in place."],
-          ["n", "Cancellation · Today at 4 pm"],
-          ["a", "Today at 4 pm is free. Shall I ask reception to move your visit?"],
-          ["c", "Yes please!"],
-          ["n", "Reception approved the swap to 4 pm today."],
-          ["n", "Booked today at 4 pm. Friday 11 am released."]
-        ],
-        acts: [[3798, "Kept the Friday booking"], [5546, "Saw the cancellation"], [11485, "Got reception approval"], [13181, "Swapped the booking"]]
-      }
+      line: "Offers a cancelled slot to the next person on your waiting list.",
+      before: "Someone cancels and nobody has time to call the others.",
+      after: "The next patient gets the offer. Reception approves the change.",
+      need: "A shared diary, a waiting list with permission to send WhatsApp messages and reception approval for swaps",
+      get: "A waiting list that fills gaps with your front desk in control",
+      beats: ["The 4 pm visit is cancelled", "The next patient accepts the offer", "Reception approves the swap"],
+      scene: "clinicDiary",
+      demo: { old: "R K", next: "S P", offer: "4 pm today just opened up. Want it?", reply: "Yes, I can be there." }
+    },
+    {
+      id: "patient-enquiry", sign: "Help", industry: "clinic", name: "Patient Enquiry System",
+      color: "red", icon: "question", price: null, days: null,
+      problem: "Patients call to ask about hours and fees",
+      line: "Answers routine questions and passes medical ones to staff.",
+      before: "Reception answers the same calls all day.",
+      after: "Patients get the hours and fees right away. Staff handle medical questions.",
+      need: "Clinic hours, fees and a staff contact for callback requests",
+      get: "Replies based on your clinic information and a callback queue for staff",
+      beats: ["A patient asks about Saturday hours", "The bot checks your opening times", "A medical question goes to your staff"],
+      scene: "clinicDesk",
+      demo: { ask: "Are you open on Saturday?", hours: "Yes, from 9 am to 2 pm.", question: "Can I ask a medical question?", answer: "I’ll ask our clinic staff to call you." }
+    },
+    {
+      id: "treatment-follow-up", sign: "Visits", industry: "clinic", name: "Treatment Follow-up",
+      color: "red", icon: "calendar", price: null, days: null,
+      problem: "The next visit is still unbooked",
+      line: "Books the next visit in a plan your clinic has already set.",
+      before: "Staff have to check each plan and chase the next booking.",
+      after: "The patient confirms a time and the visit appears on the plan.",
+      need: "Visit dates set by your staff, a shared diary and permission to send WhatsApp reminders",
+      get: "A booking for the next visit and an updated plan for reception",
+      beats: ["Visit two is due", "The patient accepts a free time", "Visit two of three is booked"],
+      scene: "clinicPlan",
+      demo: { offer: "Your next visit is due. Does 10 am on 21 May work?", reply: "Yes, book it please.", date: "21 May", time: "10 am" }
     },
 
     /* ---------------- REAL ESTATE ---------------- */
