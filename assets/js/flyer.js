@@ -198,10 +198,12 @@
       landed = !ride;
       crouch = mix(crouch, 0, ease(9));
       x = h.x + (ride ? Math.sin(t * 2.1) * 2 : 0);
-      y = h.y + (ride ? Math.sin(t * 3.3) * 2 + way * 2 : 0);
       const effort = ride ? .35 + pace * .55 : 0;
       amp = mix(amp, effort, ease(7));
       fold = mix(fold, landed ? (mood === "open" || mood === "talk" ? .55 : .92) : 0, ease(landed ? 4.5 : 11));
+      // Leave room above the larger desktop wings while they unfold in the dock.
+      const wingRoom = innerWidth >= 960 && !D.chat.isOpen ? 8 * (1 - fold) : 0;
+      y = h.y + wingRoom + (ride ? Math.sin(t * 3.3) * 2 + way * 2 : 0);
       beat += dt * mix(9, 21, effort) * (landed ? .25 : 1);
       nextRuffle -= dt; if (landed && nextRuffle < 0) { ruffle = 1; nextRuffle = rnd(6, 13); }
       ruffle = Math.max(0, ruffle - dt * 1.7);
