@@ -46,7 +46,7 @@
 
   function welcome() {
     return `<section class="hero glass">
-      <div class="wrap"><h1>Business AI, <em>ready to order</em></h1><p>Less typing. Less chasing. More selling.</p></div>
+      <div class="wrap"><h1>Business AI, <em>ready to order</em></h1><p>Pick what slows you down. See the bot that fixes it.</p></div>
     </section>
     <section class="choose wrap" aria-labelledby="chooser">
       <h2 id="chooser">Choose your business</h2>

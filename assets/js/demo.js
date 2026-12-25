@@ -50,7 +50,7 @@
   };
 
   /* ---------- scenes: each returns {html, beats, end} ---------- */
-  const scenes = {
+  const scenes = D.scenes = {
     outfit(d) {
       const arrive = [180, 3650, 5570], review = 7100, add = 9400;
       let total = 0;
@@ -338,7 +338,6 @@
         stage.innerHTML = scene.html;
         const all = (s) => [...stage.querySelectorAll(s)];
         nodes = all("[data-at]"); typed = all("[data-type]"); counts = all("[data-count]"); progs = all("[data-prog]");
-        if (D.glass) D.glass(stage);
         draw();
       },
       play() {
