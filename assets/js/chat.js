@@ -171,7 +171,7 @@
     demo: () => ({ text: ["Every product has a short demo. Pick a problem in the list and press play."], acts: [see("Watch the demos", "#demo")] }),
     industries: () => ({ text: ["<b>E-commerce</b> is open now. <b>Restaurants, clinics, real estate, salons and gyms, and coaching and tuition</b> open next, and you can already watch their demos.", "Manufacturing, agencies and professional services come after these."], chips: D.industries.map((i) => i.name) }),
     products: () => ({ text: [`We have ${products.length} bots. Choose your business to see the ones that fit.`], acts: [see("See all bots", "#products")], chips: D.industries.map(i => i.name) }),
-    self: () => ({ text: ["I am <b>Ezu</b>, a small flying bot. Not a human, but I try to be good company.", "I know this website well and nothing else. For anything more, our team is on WhatsApp."], acts: [team("")], chips: ["What do you sell?", "How do I order?"] }),
+    self: () => ({ text: ["I’m <b>Ezu</b>, the store’s AI guide.", "I know this website well and nothing else. For anything more, our team is on WhatsApp."], acts: [team("")], chips: ["What do you sell?", "How do I order?"] }),
     about: () => ({ text: ["EzyDhandha is an online store for AI agents and automations. Tell us what slows your business down, watch a short demo, and our team builds it for you.", "And I am Ezu. I show people around."], chips: ["What do you sell?", "How do I order?"] })
   };
   const trade = (id) => ({ text: [ind(id).open ? `Good news, ${ind(id).name} is open now. What would you like help with?` : `${opens(ind(id))} These demos are ready to watch now:`], acts: shelf(id), small: true, industry: id });
@@ -191,7 +191,7 @@
   D.answer = (raw, ctx = {}) => {
     const q = tidy(raw);
     if (!q) return sorry(raw);
-    if (/^how are you/.test(q)) return { text: ["Light as a feather, thank you! How is your business going?"], chips: ["What do you sell?", "How do I order?"] };
+    if (/^how are you/.test(q)) return { text: ["I’m here to help. How is your business going?"], chips: ["What do you sell?", "How do I order?"] };
     ctx = { product: byId(ctx.product?.id), name: ctx.name };
     const me = ctx.name ? `, ${ctx.name}` : "";
     const called = q.match(/^(?:hi |hello |hey )?(?:my name is|call me|myself) ([a-z]{2,16})\b/);
@@ -200,9 +200,9 @@
     if (/^(yes|yeah|yep|yup|sure|ok(ay)? (show|yes)|please|show me|go ahead)( please)?$/.test(q) && ctx.product) return { text: [say("here", ["Here you go.", "Great, let me take you there."])], acts: [demo(ctx.product)], product: ctx.product };
     if (/^(yes|yeah|yep|sure)$/.test(q)) return { text: ["Great! What would you like to know more about?"], chips: ["What do you sell?", "How do I order?"] };
     if (/^(no|nope|nah|not now|later|nothing)( thanks| thank you)?$/.test(q)) return { text: [say("no", ["No problem. I am here if you need me.", "All right. Take your time and look around."])] };
-    if (/you (are|re) (so |very |really )?(cute|nice|good|smart|funny|great|helpful|cool)|love you|good bot/.test(q)) return { text: ["That made my wings flutter. Thank you!", "What shall we look at next?"], chips: ["What do you sell?", "Which one fits my shop?"] };
+    if (/you (are|re) (so |very |really )?(cute|nice|good|smart|funny|great|helpful|cool)|love you|good bot/.test(q)) return { text: ["Thanks for saying that.", "What shall we look at next?"], chips: ["What do you sell?", "Which one fits my shop?"] };
     if (/^(ok(ay)? )?(thanks?|thank you|thx|great|ok(ay)?|cool|nice|good|perfect|awesome|got it)\b.{0,12}$/.test(q)) return { text: [say("thanks", [`You are welcome${me}!`, `Happy to help${me}.`, `Any time${me}.`])], product: ctx.product };
-    if (/^(bye|goodbye|see you|good night)\b/.test(q)) return { text: [`Bye${me}! Come back any time. I will be flying around.`] };
+    if (/^(bye|goodbye|see you|good night)\b/.test(q)) return { text: [`Bye${me}! Come back any time.`] };
     if (/stupid|useless|idiot|\bdumb\b|bad bot|not helpful|you dont understand/.test(q)) return { text: ["Sorry about that. Try asking in a few simple words, or let our team help you."], acts: [team("")] };
 
     const trd = Object.keys(trades).find((k) => trades[k].test(q));

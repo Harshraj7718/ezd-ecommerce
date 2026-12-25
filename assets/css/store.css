@@ -28,11 +28,12 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .hero p { margin-top: 18px; font-size: 22.5px; }
 .choose { padding: 44px 0 56px; text-align: center; }
 .choose h2, .demo h1, .demo h2 { font-size: clamp(26px, 2.6vw, 38px); }
-#demo-industries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 28px auto 0; max-width: 1024px; }
-#demo-industries a { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; gap: 14px 4px; text-align: left; text-decoration: none; color: white; padding: 24px; font: 22.5px/1.15 var(--display); border-radius: 24px; border: 1px solid color-mix(in srgb, var(--c) 65%, black); background: radial-gradient(ellipse at 20% 20%, color-mix(in srgb, var(--c) 30%, transparent), transparent 75%), #0A0A0A; box-shadow: inset 0 -3px 15px color-mix(in srgb, var(--c) 25%, transparent); }
-.neon-icon { grid-column: span 2; }
-.neon-icon .i { width: 50px; height: 50px; stroke-width: 1.4; color: color-mix(in srgb, var(--c) 30%, white); filter: drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 6px var(--c)); }
-#demo-industries a:hover, #demo-industries a:focus-visible { border-color: var(--c); box-shadow: inset 0 0 20px color-mix(in srgb, var(--c) 35%, transparent), 0 0 14px color-mix(in srgb, var(--c) 38%, transparent); }
+#demo-industries { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin: 28px auto 0; max-width: 1100px; }
+#demo-industries a { text-decoration: none; color: var(--fg); }
+#demo-industries a > span { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; font: 500 19px/1.25 var(--display); text-align: left; }
+#demo-industries a > span .i { width: 18px; height: 18px; transition: translate .2s ease; }
+#demo-industries a:hover > span .i { translate: 3px; }
+#demo-industries a:hover > span { color: var(--accent-t); }
 .demo { padding: 20px 0 42px; }
 .demo-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
 .demo-title span { color: var(--muted); font-size: 14px; }
@@ -59,7 +60,6 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   #menu { display: grid; }
   #nav { display: none; position: absolute; right: 10px; top: 100%; min-width: 210px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); padding: 8px 20px; box-shadow: 0 16px 36px #0006; max-height: calc(100dvh - var(--head-h) - var(--dock-h)); overflow-y: auto; }
   #nav.expanded { display: block; }
-  #demo-industries a { padding: 14px; font-size: 18px; }
 }
 @media (max-width: 959px) {
   .dock { gap: 8px; padding-inline: 12px; }
@@ -99,9 +99,11 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   .hero p { margin-top: 18px; font-size: clamp(15px, 4.65vw, 20px); line-height: 1.15; }
   .choose { padding: clamp(18px, 3.8svh, 36px) 0; }
   .choose h2 { font-size: 24px; }
-  #demo-industries { gap: 12px; margin-top: 18px; }
-  #demo-industries a { padding: 12px 16px; min-height: clamp(92px, 15svh, 130px); border-radius: 18px; gap: 9px 3px; font-size: 18.5px; }
-  .neon-icon .i { width: 35px; height: 35px; }
+  #demo-industries { gap: 13px 14px; margin-top: 17px; }
+  #demo-industries .object-cover { height: clamp(72px, 11.8svh, 104px); border-radius: 12px; }
+  #demo-industries a > span { font-size: clamp(13px,3.94vw,16px); margin-top: 6px; }
+  #demo-industries a > span .i { width: 15px; height: 15px; }
+  .choose { padding-block: 18px 22px; }
   .demo-title h2 { font-size: clamp(17px, 5.4vw, 21px); }
   .demo-title h1 { font-size: clamp(17px, 5.65vw, 25px); }
   .seg button { padding: 0 9px; font-size: 14px; }
@@ -110,7 +112,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 }
 @media (max-width: 370px) {
   .head { padding-inline: 8px; }
-  #demo-industries a { font-size: 16px; padding: 12px; }
+  #demo-industries a > span .i { display: none; }
   .seg button { padding-inline: 6px; font-size: 14px; }
   .dock { padding-inline: 8px; gap: 5px; }
   .dock #ask { padding-inline: 8px; }
@@ -130,13 +132,12 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .text-link { text-decoration: none; }
 .text-link:hover, .order-line button { text-decoration: underline; text-underline-offset: 4px; }
 .shelf { margin-top: 30px; gap: 32px; }
-[data-page=home] .shelf, [data-page=online-shops] .shelf { grid-template-columns: repeat(3,minmax(0,1fr)); }
+[data-page=home] .shelf, [data-page=online-shops] .shelf, [data-page=salons-and-gyms] .shelf, [data-page=coaching-and-tuition] .shelf { grid-template-columns: repeat(3,minmax(0,1fr)); }
 @media (min-width: 960px) {
   [data-page=restaurants] .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
   [data-page=restaurants] .low { padding-inline: clamp(14px, 3vw - 16px, 22px); }
   [data-page=restaurants] .neon h3 { text-wrap: wrap; }
 }
-.shelf .neon { --sh: 186px; }
 .shelf .word { left: 50%; translate: -50% 0; width: min(84%, 252px); bottom: 38px; }
 .shelf .small { min-height: 44px; width: 100%; color: var(--white); background: var(--red); }
 .shelf .small:hover { background: var(--red-deep); color: var(--white); }
@@ -178,23 +179,13 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   #groups { columns: 1; }
   .gallery, .overview, .guide, .catalog { padding-block: 26px; }
   .shelf { margin-top: 24px; gap: 24px 18px; }
-  .shelf .neon { --sh: 144px; }
-  .low { padding: 20px 12px; }
-  .low p { font-size: 14.5px; line-height: 1.26; margin: 6px 0 12px; }
-  .neon h3 { font-size: 17px; overflow-wrap: anywhere; }
-  .watch { font-size: 0; right: 8px; bottom: 6px; }
-  .shelf .word { width: min(80%, 194px); bottom: 36px; }
 }
 @media (max-width: 620px) {
   .gallery .shelf { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .shelf .neon { --sh: 131px; }
-  .shelf .word { width: min(79%, 144px); bottom: 34px; }
+  .object-card:last-child:nth-child(odd) { grid-column: 1/-1; grid-row: auto; grid-template-columns: 43% 1fr; grid-template-rows: auto; gap: 12px; align-items: center; }
+  .object-card:last-child:nth-child(odd) .object-copy { padding-block: 0; }
   .section-title h2 { font-size: clamp(20px, 5.85vw, 26px); }
   .text-link { font-size: 15.5px; gap: 5px; }
-  .shelf .neon:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: 37% 1fr; grid-template-rows: 1fr; grid-row: auto; align-items: center; }
-  .shelf .neon:last-child:nth-child(odd) .low { border-top: none; }
-  .shelf .neon:last-child:nth-child(odd) .low::before, .shelf .neon:last-child:nth-child(odd) .side { display: none; }
-  .shelf .neon:last-child:nth-child(odd) .word { bottom: 40px; }
   .order-line { margin-top: 24px; }
   .guide section { margin-block: 30px; }
   .guide summary { font-size: 17px; padding: 14px 0; }
@@ -530,4 +521,27 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   .head { grid-template-columns: auto 1fr auto; }
   #nav { justify-content: center; gap: clamp(12px,1.25vw,24px); }
   #nav a { font-size: 15px; }
+}
+
+@media (min-width: 960px) and (max-height: 835px) {
+  .demo .stage { height: clamp(360px, calc(100svh - 293px), 494px); }
+  .demo #picks { max-height: clamp(450px, calc(100svh - 215px), 580px); }
+}
+@media (max-width: 620px) {
+  .demo-title h1 { line-height: 1.07; }
+  :is([data-page="salons-and-gyms"],[data-page="coaching-and-tuition"]) .demo-title h1 { font-size: clamp(15px, 4.6vw, 21px); }
+}
+
+@media (min-width: 960px) and (max-height: 970px) {
+  .hero { padding-block: clamp(32px,5vh,54px); }
+  .choose { padding-block: 26px 36px; }
+  #demo-industries { margin-top: 18px; row-gap: 17px; }
+  #demo-industries .object-cover { height: clamp(110px,50svh - 260px,186px); }
+}
+@media (max-width: 620px) and (max-height: 786px) {
+  .hero { padding-block: 3svh; }
+  .hero p { margin-top: 12px; }
+  .choose { padding-block: 12px; }
+  #demo-industries { margin-top: 12px; row-gap: 9px; }
+  #demo-industries .object-cover { height: clamp(56px,25svh - 92px,94px); }
 }

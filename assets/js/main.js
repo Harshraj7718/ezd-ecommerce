@@ -46,15 +46,25 @@
       </div>
     </header>`;
 
+  const example = {
+    ecommerce: "outfit-builder", restaurant: "order-taking", clinic: "waiting-list",
+    realestate: "flat-shortlist", salons: "membership-renewal", coaching: "trial-class"
+  };
+  function businessLink(id, shop) {
+    const p = D.byId(example[id]);
+    return `<a href="/${shop.path}/" data-ind="${id}">
+      <div class="object-cover cover-${p.scene}" aria-hidden="true">${D.cardArt[p.scene](p.demo)}</div>
+      <span>${shop.title.replace(" and ", " & ")}${icon("arrow")}</span>
+    </a>`;
+  }
+
   function welcome() {
     return `<section class="hero glass">
       <div class="wrap"><h1>Business AI, <em>ready to order</em></h1><p>Pick what slows you down. See the bot that fixes it.</p></div>
     </section>
     <section class="choose wrap" aria-labelledby="chooser">
       <h2 id="chooser">Choose your business</h2>
-      <div id="demo-industries">${Object.entries(shops).map(([id, s]) => `<a href="/${s.path}/" data-ind="${id}" style="${D.paint(s)}">
-        <span class="neon-icon">${icon(s.icon)}</span><span>${s.label}</span>${icon("arrow")}</a>`).join("")}
-      </div>
+      <div id="demo-industries">${Object.entries(shops).map(([id,s]) => businessLink(id,s)).join("")}</div>
     </section>`;
   }
 
