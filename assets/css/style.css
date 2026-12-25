@@ -260,7 +260,7 @@ img, svg { display: block; }
 .phone { height: 100%; display: flex; flex-direction: column; padding: 7px; border-radius: 34px; overflow: hidden; }
 .phone-top { display: flex; align-items: center; gap: 11px; padding: 9px 13px 10px; border-radius: 27px; background: rgb(255 255 255 / .12); box-shadow: inset 0 0 8px rgb(255 255 255 / .22), inset 0 1px 0 rgb(255 255 255 / .45); }
 .phone-top b, .phone-top small { display: block; line-height: 1.3; } .phone-top b { font: 400 17px/1.25 var(--display); }
-.thread { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 11px 9px; border-radius: 0 0 27px 27px; overflow: hidden; -webkit-mask: linear-gradient(transparent 4px, #000 40px); mask: linear-gradient(transparent 4px, #000 40px); }
+.thread { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 11px 9px; border-radius: 0 0 27px 27px; overflow: hidden; overflow: clip; -webkit-mask: linear-gradient(transparent 4px, #000 40px); mask: linear-gradient(transparent 4px, #000 40px); }
 /* each message opens its own height, so the ones above glide up instead of jumping */
 .m { display: grid; grid-template-rows: 0fr; flex: none; opacity: 0; transition: grid-template-rows .55s var(--e), opacity .3s; }
 .m.on { grid-template-rows: 1fr; opacity: 1; }
@@ -701,6 +701,7 @@ details p { padding: 0 24px 22px 0; max-width: 66ch; color: var(--muted); }
   .console { padding: 14px 0 44px; }
   .panel-head { padding-left: 16px; flex-wrap: wrap; }
   .stage { padding: 18px 14px 14px; height: 516px; }
+  .stage:has(.phone) { height: clamp(400px, calc(100svh - 204px - env(safe-area-inset-bottom)), 516px); } /* chats fit between the two bars on short phones */
   .beats { grid-template-columns: 1fr; gap: 0; } .beats button { padding: 13px 16px; }
   .more { padding: 16px; }
   .words { padding: 22px 16px; min-height: 0; } .ba, .words dl, .defs { grid-template-columns: 1fr; }

@@ -277,6 +277,54 @@ window.EZD = {
         note: "Supplier 2 is now the lowest at ₹129 a metre."
       }
     },
+    {
+      id: "cod-check", sign: "Cash", industry: "ecommerce", name: "COD Confirmation",
+      color: "silver", icon: "cash", price: null, days: null,
+      problem: "Cash on delivery parcels keep coming back",
+      line: "Confirms every cash on delivery order before you ship it.",
+      before: "You pay to send the parcel, then pay again to bring it back.",
+      after: "Orders get a yes, a change or a cancel before the parcel leaves.",
+      need: "Your new orders with permission to edit them, COD rules and a yes to WhatsApp at checkout",
+      get: "A list of COD orders confirmed by the customer",
+      beats: ["A cash on delivery order comes in", "The AI checks the order and address", "You pack only what is confirmed"],
+      scene: "chat",
+      demo: {
+        title: "Your shop", sub: "Order check", clock: [5, 20],
+        msgs: [
+          ["n", "New cash order: 2 red handbags, ₹2,200"],
+          ["a", "Hi Kavya, please check your order: 2 bags, ₹2,200, cash on delivery to Kothrud, Pune. Shall we send it?", "bag"],
+          ["c", "Only 1 please. And it is flat 304"],
+          ["a", "Changed to 1 bag, ₹1,100, to flat 304, Kothrud, Pune. Shall we send it?"],
+          ["c", "Yes send"],
+          ["n", "Confirmed by customer: 1 bag, ₹1,100"]
+        ],
+        acts: [[900, "Saw the new cash order"], [3694, "Asked before packing"], [8423, "Fixed the order and address"], [11677, "Marked it confirmed"]]
+      }
+    },
+    {
+      id: "returns", sign: "Swap", industry: "ecommerce", name: "Returns & Exchange",
+      color: "flame", icon: "repeat", price: null, days: null,
+      problem: "Every size exchange takes ten messages",
+      line: "Handles returns and size exchanges by your rules.",
+      before: "Long chats about size, pickup and refund, one customer at a time.",
+      after: "The customer gets an answer and the pickup gets booked.",
+      need: "Your order list, exchange rules, stock and courier account",
+      get: "Exchanges sorted, with a list you can check",
+      beats: ["A customer wants a different size", "The AI checks your rules and stock", "The pickup is booked"],
+      scene: "chat",
+      demo: {
+        title: "Your shop", sub: "Returns and exchange", clock: [1, 5],
+        msgs: [
+          ["c", "The kurta is too tight, I need L"],
+          ["a", "I found your order. Size L is in stock and exchange is free within 7 days. Is the tag still on?", "kurta"],
+          ["c", "Yes it is"],
+          ["a", "Pickup can be tomorrow, 10 am to 1 pm, from the same address. Is that ok?"],
+          ["c", "Ok"],
+          ["n", "Exchange booked: M to L, pickup tomorrow"]
+        ],
+        acts: [[900, "Found the order"], [3616, "Checked the 7-day rule and stock"], [8033, "Found a pickup time"], [11209, "Booked the pickup"]]
+      }
+    },
 
     /* ---------------- RESTAURANTS ---------------- */
     {
@@ -327,6 +375,77 @@ window.EZD = {
         acts: [[1900, "Checked timings and menu"], [5600, "Found a free table"], [6600, "Booked the table"], [9800, "Asked the manager"]]
       }
     },
+    {
+      id: "review-request", industry: "restaurant", name: "Review Request",
+      color: "amber", icon: "star", price: null, days: null,
+      problem: "Happy guests leave and never write a review",
+      line: "Thanks guests after the bill and asks for a Google review.",
+      before: "Guests say it was great, then forget.",
+      after: "Guests who said yes to messages get one polite note with your link.",
+      need: "Your billing list, access to your Google reviews and guests who said yes to messages",
+      get: "One polite ask per guest, and a reply written for you to approve",
+      beats: ["A guest pays the bill", "The AI says thank you and sends your link", "A reply is ready for your yes"],
+      scene: "chat",
+      demo: {
+        title: "Your restaurant", sub: "Thank you message", clock: [9, 35],
+        msgs: [
+          ["n", "Bill paid: table 6, Rohan"],
+          ["a", "Hi Rohan, thank you for eating with us tonight. How was it? You can leave a Google review here: <u>your review link</u>"],
+          ["c", "Biryani was too good, will do"],
+          ["a", "Thank you, Rohan. The kitchen will love hearing that."],
+          ["n", "Rohan left a Google review"],
+          ["n", "Reply ready for your yes: “Thank you, Rohan. See you soon for more biryani!”"]
+        ],
+        acts: [[900, "Saw the paid bill"], [3525, "Sent one message with your link"], [10041, "Saw the new review"], [11529, "Wrote a reply for you"]]
+      }
+    },
+    {
+      id: "catering-quote", industry: "restaurant", name: "Catering Quote",
+      color: "flame", icon: "bowl", price: null, days: null,
+      problem: "I lose party orders while I am serving",
+      line: "Works out a party order from your rates and brings it to you.",
+      before: "A big enquiry waits till after lunch. By then they have booked elsewhere.",
+      after: "They get a price in a minute and you get the order to approve.",
+      need: "Your package rates, smallest order and delivery rules",
+      get: "Party enquiries with the price worked out, ready for you to approve",
+      beats: ["A big enquiry comes in at lunch time", "The AI works out the price from your rates", "You approve the order"],
+      scene: "chat",
+      demo: {
+        title: "Your restaurant", sub: "Party orders", clock: [1, 10],
+        msgs: [
+          ["c", "Need lunch for 80 people, 12 of them Jain"],
+          ["a", "That is 68 regular and 12 Jain at ₹250 each: ₹20,000, before delivery. Which date, and where should it go?"],
+          ["c", "5 January by 1 pm, our office in Andheri"],
+          ["a", "Noted. I will check the kitchen for 5 January and confirm here."],
+          ["n", "Please approve: 68 regular and 12 Jain, 5 January, 1 pm, Andheri, ₹20,000 plus delivery"]
+        ],
+        acts: [[900, "Read the order"], [3733, "Worked out the price"], [8553, "Noted the date and address"], [10522, "Sent it to you to approve"]]
+      }
+    },
+    {
+      id: "table-booking", industry: "restaurant", name: "Table Booking",
+      color: "silver", icon: "calendar", price: null, days: null,
+      problem: "We lose table bookings when the phone is busy",
+      line: "Books tables on chat and offers another time when you are full.",
+      before: "The phone is busy at 8 pm, so the group goes somewhere else.",
+      after: "Guests get a table or the next best time in seconds.",
+      need: "A booking diary your team and the AI can both update, plus your timings and rules",
+      get: "A booking list your team can open any time",
+      beats: ["A guest asks for a table", "The AI offers the times that are free", "The table is booked with a note"],
+      scene: "chat",
+      demo: {
+        title: "Your restaurant", sub: "Table booking", clock: [6, 12],
+        msgs: [
+          ["c", "Table for 6 on Sunday, 8 pm?"],
+          ["a", "Sunday 8 pm is full for 6. I have 7:15 pm or 9:00 pm. Which one suits you?"],
+          ["c", "7:15. It is a birthday"],
+          ["a", "Lovely. What name should I put it under?"],
+          ["c", "Farah"],
+          ["n", "Booked: Farah, table for 6, Sunday 7:15 pm, birthday"]
+        ],
+        acts: [[900, "Opened Sunday's tables"], [3564, "Found two free times"], [8150, "Added the birthday note"], [11035, "Booked the table"]]
+      }
+    },
 
     /* ---------------- CLINICS ---------------- */
     {
@@ -373,6 +492,79 @@ window.EZD = {
           ["n", "Passed to clinic staff"]
         ],
         acts: [[1900, "Found the fee and timings"], [5400, "Spotted a medical question"], [6200, "Did not guess an answer"], [8400, "Asked staff to call back"]]
+      }
+    },
+    {
+      id: "missed-call", industry: "clinic", name: "Missed Call",
+      color: "red", icon: "phone", price: null, days: null,
+      problem: "The phone rings while the front desk is busy",
+      line: "Messages callers you missed and offers a free slot.",
+      before: "The call rings out and the patient tries another clinic.",
+      after: "The patient gets a message right away and picks a time.",
+      need: "A “press 1 for WhatsApp” option on your number, and a booking diary the AI can update",
+      get: "A helper that answers missed calls and books the slot",
+      beats: ["Nobody picks up, so the patient presses 1", "The AI sends a message right away", "The slot is booked and your desk knows"],
+      scene: "chat",
+      demo: {
+        title: "Your clinic", sub: "Missed call helper", clock: [4, 10],
+        msgs: [
+          ["n", "Missed call from Anita. She pressed 1 for WhatsApp"],
+          ["a", "Hi, sorry we missed your call at the clinic. How can we help?"],
+          ["c", "I have a toothache, can I come today?"],
+          ["a", "Yes. The dentist is free at 5:15 pm or 6:40 pm today. Which one suits you?"],
+          ["c", "5:15"],
+          ["a", "Booked for 5:15 pm today. See you soon, Anita."],
+          ["n", "Front desk told: Anita, toothache, 5:15 pm"]
+        ],
+        acts: [[900, "Saw the missed call"], [8574, "Checked today's free slots"], [12926, "Booked 5:15 pm"], [14674, "Told the front desk"]]
+      }
+    },
+    {
+      id: "waiting-list", industry: "clinic", name: "Waiting List",
+      color: "silver", icon: "users", price: null, days: null,
+      problem: "Cancelled slots stay empty while patients wait",
+      line: "Offers a cancelled slot to the next patient who asked for one.",
+      before: "Someone cancels, and nobody has time to call the others.",
+      after: "The next patient hears first and your desk makes the change.",
+      need: "Your booking list and cancellations as they happen",
+      get: "Fewer empty slots, with your front desk in control",
+      beats: ["A patient asks for an earlier slot", "A slot opens and the AI asks them", "Your front desk confirms the change"],
+      scene: "chat",
+      demo: {
+        title: "Your clinic", sub: "Waiting list", clock: [12, 20],
+        msgs: [
+          ["c", "Anything before Friday? My back hurts"],
+          ["a", "Your Friday 11 am booking is safe. I will message you if an earlier slot opens."],
+          ["n", "Cancelled: today, 4:00 pm"],
+          ["a", "A 4:00 pm slot opened today. Shall I ask the front desk to hold it for you?"],
+          ["c", "Yes please!"],
+          ["n", "For the front desk: move Friday 11 am to today 4:00 pm"]
+        ],
+        acts: [[3681, "Kept the Friday booking"], [5681, "Saw a cancelled slot"], [8306, "Asked the next in line"], [11599, "Sent it to your front desk"]]
+      }
+    },
+    {
+      id: "checkup-reminder", industry: "clinic", name: "Checkup Reminder",
+      color: "amber", icon: "bell", price: null, days: null,
+      problem: "Patients forget to come back for the next visit",
+      line: "Reminds patients when the next visit is due and books it.",
+      before: "The next date is on a slip of paper that gets lost.",
+      after: "Patients hear from you on the right day and pick a slot.",
+      need: "Your list of due dates, a booking diary the AI can update and patients who said yes to messages",
+      get: "Fewer lost follow-up visits and a fuller week",
+      beats: ["A visit is due", "The AI sends one friendly reminder", "The next visit is booked"],
+      scene: "chat",
+      demo: {
+        title: "Your clinic", sub: "Visit reminder", clock: [6, 5],
+        msgs: [
+          ["n", "Cleaning due: Mr. Iyer"],
+          ["a", "Hello Mr. Iyer, it has been 6 months since your last cleaning. Shall I book the next one?"],
+          ["c", "Yes, any Saturday"],
+          ["a", "This Saturday has 11:00 am or 12:30 pm free. Which one suits you?"],
+          ["c", "11"],
+          ["n", "Booked: Mr. Iyer, Saturday 11:00 am"]
+        ],
+        acts: [[900, "Found the visits that are due"], [3486, "Sent one reminder"], [8007, "Checked Saturday's free slots"], [11178, "Booked 11:00 am"]]
       }
     },
 
@@ -422,10 +614,63 @@ window.EZD = {
         ],
         note: "Neha replied. Call today while the interest is fresh."
       }
+    },
+    {
+      id: "flat-shortlist", industry: "realestate", name: "Flat Shortlist",
+      color: "flame", icon: "pin", price: null, days: null,
+      problem: "I waste Sundays showing flats over budget",
+      line: "Checks the full price and the must-haves before anyone travels.",
+      before: "A long drive, a nice flat, and then the budget comes up.",
+      after: "Buyers only see flats that fit what they told you.",
+      need: "Your flat list with full prices and parking, kept up to date",
+      get: "Visits only for flats that fit, with the buyer’s needs noted",
+      beats: ["A buyer says what they want", "The AI compares it with your flat list", "Your agent gets a buyer who fits"],
+      scene: "chat",
+      demo: {
+        title: "Your agency", sub: "Flat search", clock: [7, 30],
+        msgs: [
+          ["c", "2BHK in Thane under 90 lakh, with parking"],
+          ["a", "One fits. Flat B is ₹88 lakh in full, with parking included. Shall I ask if it is free to see?"],
+          ["c", "Yes please"],
+          ["a", "I will ask our agent Vikram and message you here."],
+          ["n", "Vikram told: buyer for flat B, ₹88 lakh, needs parking"]
+        ],
+        acts: [[900, "Noted area, budget and parking"], [3733, "Left out flat A at ₹92 lakh"], [8163, "Noted the yes to flat B"], [9950, "Told your agent"]]
+      }
+    },
+    {
+      id: "rent-reminder", industry: "realestate", name: "Rent Reminder",
+      color: "silver", icon: "bell", price: null, days: null,
+      problem: "Asking for rent every month is awkward",
+      line: "Reminds tenants before rent is due and brings you the odd request.",
+      before: "You call, they say tomorrow, and you call again.",
+      after: "Tenants get a polite reminder. You only step in when needed.",
+      need: "Your rent dates, payment link and tenants who said yes to messages",
+      get: "Polite reminders and a list of the new dates you agreed",
+      beats: ["Rent is due tomorrow", "The AI sends one polite reminder", "You decide the special request"],
+      scene: "chat",
+      demo: {
+        title: "Your agency", sub: "Rent reminder", clock: [7, 15],
+        msgs: [
+          ["n", "Rent due tomorrow: flat 1204, ₹28,000"],
+          ["a", "Hi Arjun, a small reminder: ₹28,000 rent for flat 1204 is due tomorrow. You can pay here: <u>your payment link</u>"],
+          ["c", "Salary comes on the 3rd, can I pay then?"],
+          ["a", "I will ask the owner and message you."],
+          ["n", "You said yes to the 3rd"],
+          ["a", "The owner is fine with the 3rd. I will remind you that morning."],
+          ["n", "New date saved: the 3rd"]
+        ],
+        acts: [[900, "Found rent that is due"], [3681, "Sent one reminder"], [8501, "Asked you first"], [14700, "Saved the new date"]]
+      }
     }
   ],
 
   icons: {
+    phone: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2C10.500 21 3 13.500 3 5a2 2 0 012-2z"/>',
+    star: '<path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z"/>',
+    cash: '<rect x="2" y="6" width="20" height="12" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.1M18 12h.1"/>',
+    bell: '<path d="M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 22h4"/>',
+    pin: '<path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/>',
     chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
     camera: '<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
     cart: '<path d="M2 4h3l3 11h10l3-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',

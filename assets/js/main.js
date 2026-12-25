@@ -128,15 +128,15 @@
     if (calm) return player.seek(player.end);
     player.playing ? player.pause() : player.play();
   };
-  $("#scrub").oninput = (e) => { player.pause(); player.seek(player.end * e.target.value / 1000); };
+  $("#scrub").oninput = (e) => { const v = e.target.value; player.pause(); player.seek(player.end * v / 1000); };
   $("#again").onclick = () => { setView("demo"); player.load(current); calm ? player.seek(player.end) : player.play(); if (innerWidth < 960) toWindow(); };
   $("#add").onclick = () => toggle(current.id);
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-ind],[data-pick],[data-go],[data-view],[data-add],[data-remove],[data-beat]");
     if (!b) return;
     const s = b.dataset;
-    if (s.ind) { setView("demo"); show(inInd(s.ind)[0], true); if (!b.closest("#demo-industries")) toWindow(); }
-    if (s.pick) { setView("demo"); show(byId(s.pick), true); }
+    if (s.ind) { setView("demo"); show(inInd(s.ind)[0], true); if (innerWidth < 960 || !b.closest("#demo-industries")) toWindow(); }
+    if (s.pick) { setView("demo"); show(byId(s.pick), true); if (innerWidth < 960) toWindow(); }
     if (s.go) { setView("demo"); show(byId(s.go), true); toWindow(); }
     if (s.view) setView(s.view);
     if (s.beat) { player.chapter(+s.beat); if (!calm) player.play(); }
