@@ -1,0 +1,64 @@
+/* Black and white theme with one highlight colour, --hi. Loaded last, so it has the final say on buttons and banners.
+   Product photos and the demos keep their own colours. */
+:root { --hi: #E03301; --red: #0E0E0E; --red-deep: #000000; --glow: #1F1F1F; }
+[data-theme="dark"], .night { --accent-t: var(--hi); --bg: #000000; --panel: #0D0D0D; --panel-2: #1A1A1A; --line: #2B2B2B; --muted: #A8A8A8; --cta: var(--hi); --cta-ink: #FFFFFF; }
+[data-theme="light"] { --accent-t: #C22C01; --bg: #F5F5F4; --panel: #FFFFFF; --panel-2: #E9E9E8; --line: #DCDCDA; --muted: #555553; --cta: var(--hi); --cta-ink: #FFFFFF; }
+
+/* ---- main buttons: white on black, or black on white ---- */
+.btn.primary, .btn.primary:hover, .dock .primary, .dock .primary:hover, .chat .go.icon-btn, .chat .go.icon-btn:hover,
+.hs-add, .ha-add, .hs-band .hs-btn, .hs-tile .hs-btn, .count, body[data-page] .count, .me-m, .chips button:hover,
+.small[aria-pressed="true"], .shelf .small:hover, .split-bar span, .ha-chips button[aria-pressed="true"],
+[data-page="bots"] .ha-chips button[aria-pressed="true"] { background: var(--cta); color: var(--cta-ink); border-color: var(--cta); }
+.hs-add[aria-pressed="true"], .ha-add[aria-pressed="true"] { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
+.beats i::after { background: var(--fg); }
+.beats .now button::before, .beats .past button::before { background: var(--fg); color: var(--bg); }
+
+/* ---- black banners with a soft silver light, the same in both themes ---- */
+.glass, .hs-hero { color: #FFFFFF; }
+.hs-hero { background: radial-gradient(ellipse 40% 75% at 74% 50%, #2A2A2A, transparent), linear-gradient(#0B0B0B, #000000); border-bottom: 1px solid #2B2B2B; }
+.hs-copy h1 span, .hs-copy h2 span { color: #A8A8A8; }
+.hs-sub, .hs-foot.night { background: #000000; }
+.hs-sub { border-block: 1px solid #222222; }
+.hs-trust { background: #0E0E0E; border: 1px solid #2B2B2B; }
+.hs-trust small { color: #B5B5B5; }
+.hs-hero .hs-btn, .hs-d .hs-btn { background: #FFFFFF; color: #000000; }
+.hs-hero .hs-btn.hs-line { background: transparent; color: #FFFFFF; }
+.hs-d { background: #0E0E0E; box-shadow: inset 0 0 0 1px #2B2B2B; }
+.hs-tag { background: #000000; color: #FFFFFF; }
+.hs-search { border: 1px solid #BDBDBD; }
+.hs-search button { background: #0E0E0E; color: #FFFFFF; }
+
+/* ---- logo ---- */
+.logo { --code: #0E0E0E; }
+[data-theme="light"] .logo { --code: #FFFFFF; }
+[data-theme="light"] .night .logo { --code: #0E0E0E; }
+
+/* ---- phone app screens ---- */
+@media (max-width: 760px) {
+  [data-page="home"], [data-page="bots"] { --ha-bar: linear-gradient(160deg, #000000 55%, #232323); }
+  body[data-page="home"] .head .logo { --code: #000000; }
+  body[data-page="home"] .head, body[data-page="bots"] .head { border-bottom: 1px solid #2B2B2B; }
+  .ha-for { background: var(--panel-2); }
+  .ha-icons span, .ha-steps span { background: var(--panel); color: var(--fg); border: 1px solid var(--line); }
+  .ha-banners a { border: 1px solid #2B2B2B; }
+  .ha-banners small { color: #B5B5B5; }
+  .ha-banners u { background: #FFFFFF; color: #000000; }
+  body[data-page="home"] .count, body[data-page="bots"] .count { background: #FFFFFF; color: #000000; }
+}
+
+/* ---- highlights: what to press, what is picked, where to look ---- */
+.hs-copy h1 span, .hs-copy h2 span { color: var(--hi); }
+.hs-hero .hs-btn:not(.hs-line), .hs-d .hs-btn, .hs-tag, .hs-search button { background: var(--hi); color: #FFFFFF; }
+.hs-dots button[aria-pressed="true"]::after { background: var(--hi); }
+.hs-trust .i, .hs-strip .i, .hs-perks .i { color: var(--accent-t); }
+.beats i::after { background: var(--hi); }
+.beats .now button::before, .beats .past button::before { background: var(--hi); color: #FFFFFF; }
+.hs-add[aria-pressed="true"], .ha-add[aria-pressed="true"] { color: var(--accent-t); box-shadow: inset 0 0 0 1.5px var(--hi); }
+:focus-visible { outline-color: var(--hi); }
+
+@media (max-width: 760px) {
+  .ha-banners u, body[data-page="home"] .count, body[data-page="bots"] .count { background: var(--hi); color: #FFFFFF; }
+  .ha-icons span, .ha-steps span { color: var(--accent-t); }
+  .ha-list h2 a { color: var(--fg); }
+  body[data-page="home"] .hs-search button { background: var(--hi); color: #FFFFFF; }
+}
