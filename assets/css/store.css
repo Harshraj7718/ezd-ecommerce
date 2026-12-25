@@ -146,7 +146,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .order-line { text-align: center; margin-top: 28px; font: 18px/1.35 var(--read); }
 .order-line button { margin-left: 6px; }
 .overview .steps, .guide .steps { margin-top: 24px; display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-.steps li { grid-template-columns: 54px 1fr; padding: 22px 0; }
+.steps li { grid-template-columns: 54px 1fr; align-content: start; padding: 22px 0; }
 .steps li::before { font-size: 54px; }
 .steps h3 { font-size: 25px; margin-bottom: 5px; }
 .steps p { font-size: 17px; }
@@ -241,4 +241,8 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   .phone-top { padding-block: 6px; }
   .log li { padding-block: 4px; }
   .bub { max-width: 92%; }
+}
+@media (max-width: 620px) {
+  [data-theme="dark"] .chat { background: rgb(20 15 15 / .97); }
+  [data-theme="light"] .chat { background: rgb(255 255 255 / .97); }
 }
