@@ -1,10 +1,12 @@
 # Product photos
 
-All photos are from Unsplash, under the free Unsplash License (https://unsplash.com/license).
+Photos are from Unsplash, under the free Unsplash License (https://unsplash.com/license).
 
 | File | Source |
 | --- | --- |
 | kurta-shop.webp, kurta-cut.webp | https://unsplash.com/photos/t6G7GyZHCrs |
+| hoodie-shop.webp, hoodie-cut.webp | ONHIZM product photo, not Unsplash (https://onhizm.com) |
+| street.webp | JDLO, San Francisco, not Unsplash |
 | bag.webp (maker's name on the clasp softened) | https://unsplash.com/photos/8mm_11iGqI8 |
 | cream.webp | https://unsplash.com/photos/Xp0bTCLD07k |
 | shoe.webp | https://unsplash.com/photos/jVerIoX3y7c |

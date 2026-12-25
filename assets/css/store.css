@@ -246,3 +246,13 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   [data-theme="dark"] .chat { background: rgb(20 15 15 / .97); }
   [data-theme="light"] .chat { background: rgb(255 255 255 / .97); }
 }
+
+/* Product Photography: the hoodie fits any frame, and its phone photo lines up with the cut-out (831x1183 inside 1365x2048) */
+.hood .item-pic { inset: 6% 5%; container-type: size; }
+.hood .item-pic img, .rawshot.hood .item-pic img { --w: min(100cqw, 70.24cqh); left: 50%; top: 50%; width: var(--w); height: auto; translate: -50% -50%; }
+.rawshot.hood .item-pic img { width: calc(var(--w) * 1.6426); translate: -48.97% -54.76%; }
+.rawshot.hood::before { background-image: url(../img/hoodie-shop.webp); filter: blur(16px) brightness(.22); }
+.street { background: linear-gradient(rgb(40 16 6 / .12), rgb(30 10 4 / .42)), url(../img/street.webp) 50% 60% / cover; }
+.drop { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .3) 0 2px, transparent 2px 13px), radial-gradient(ellipse 72% 62% at 50% 42%, #FF3A1E, #A80F05 46%, #1A0302 88%); }
+.drop .item-pic img { filter: drop-shadow(0 16px 18px rgb(0 0 0 / .6)); }
+.close.hood .item-pic { transform-origin: 50% 24%; }

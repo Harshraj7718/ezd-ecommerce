@@ -45,7 +45,7 @@
     restaurant: /restaurant|\bcafe\b|\bfood\b|\bdhaba\b|\bbakery\b|cloud kitchen/,
     clinic: /clinic|doctor|hospital|dentist|dental|\bpatients?\b/,
     realestate: /real ?estate|property|properties|\bbroker/,
-    ecommerce: /e[ -]?commerce|online (shop|store|brand|business)|cloth|boutique|fashion|\bkurta|jewel/
+    ecommerce: /e[ -]?commerce|online (shop|store|brand|business)|cloth|boutique|fashion|\bkurta|hoodie|streetwear|sneaker|jewel/
   };
   const later = /school|education|coaching|college|tuition|factory|manufactur|agency owner|professional services/;
   const otherTrades = /salon|\bgym\b|\bhotel|travel|transport|farm|garage|lawyer|accountant|\bpharmacy|laundry|photographer/;

@@ -13,7 +13,7 @@
 
   /* ---------- product photos (sources: assets/img/CREDITS.md) ---------- */
   const pic = (file) => `<img class="ph ph-${file}" src="/assets/img/${file}.webp" alt="" decoding="async">`;
-  const goods = { kurta: ["Red kurta", "Size M, ₹899", "kurta-shop"], shoe: ["White sneakers", "Size 6, ₹1,499", "shoe"], bag: ["Red handbag", "2 pieces, ₹2,200", "bag"] };
+  const goods = { hoodie: ["Grey zip hoodie", "Size L, ₹2,499", "hoodie-shop"], kurta: ["Red kurta", "Size M, ₹899", "kurta-shop"], shoe: ["White sneakers", "Size 6, ₹1,499", "shoe"], bag: ["Red handbag", "2 pieces, ₹2,200", "bag"] };
 
   /* ---------- shared pieces ---------- */
   // Small live label in the window header: working, working, done
@@ -56,12 +56,12 @@
     },
 
     photo() {
-      const looks = [["Studio", "studio", 3300], ["Festive", "festive", 4900], ["Outdoor", "outdoor", 6500], ["Close-up", "close", 8100]];
-      const look = (k) => `<span class="look ${k}"><span class="item-pic">${pic("kurta-cut")}</span></span>`;
+      const looks = [["Studio", "studio", 3300], ["Street", "street", 4900], ["Drop day", "drop", 6500], ["Close-up", "close", 8100]];
+      const look = (k) => `<span class="look hood ${k}"><span class="item-pic">${pic("hoodie-cut")}</span></span>`;
       return {
         beats: [0, 1500, 8600], end: 10600,
         html: win("sc-photo", "Photo studio", status([[0, "Photo received"], [1500, "Removing background"], [3300, "Setting light and scene"], [8900, "4 pictures ready"]]), `
-          <div class="canvas"><span class="look rawshot"><span class="item-pic">${pic("kurta-shop")}</span></span>
+          <div class="canvas"><span class="look hood rawshot"><span class="item-pic">${pic("hoodie-shop")}</span></span>
             <span class="wipe" data-prog data-from="1600" data-dur="1400">${look("cut")}<i></i></span>
             ${looks.map(([n, k, t]) => `<span class="layer" ${at(t)}>${look(k)}</span>`).join("")}
             <span class="tag" data-at="300" data-off="1500">Phone photo</span>${looks.map(([n, k, t], i) => `<span class="tag" ${at(t + 150)} ${looks[i + 1] ? `data-off="${looks[i + 1][2]}"` : ""}>${n}</span>`).join("")}</div>

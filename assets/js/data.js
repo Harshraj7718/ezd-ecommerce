@@ -35,21 +35,21 @@ window.EZD = {
       line: "Answers customers, shows products and takes the order on WhatsApp.",
       before: "Messages wait until morning. By then the customer has bought from someone else.",
       after: "Every message gets a reply straight away, day or night.",
-      need: "Your WhatsApp account, product photos, live stock, prices, payment options and delivery times",
+      need: "Your WhatsApp account, product photos, live stock, prices, matching items, payment options and delivery times",
       get: "An assistant on your WhatsApp that talks, sells and passes orders to you",
-      beats: ["A customer asks a question at 11:40 pm", "The AI checks stock and replies", "You wake up to a confirmed order"],
+      beats: ["A customer asks a question at 11:40 pm", "The AI checks stock and offers the full set", "You wake up to a confirmed order"],
       scene: "chat",
       demo: {
         title: "Your shop", sub: "Replies day and night", clock: [11, 40],
         msgs: [
-          ["c", "Hi, do you have this red kurta in size M?"],
-          ["a", "Yes, size M is available. It costs ₹899 and arrives in 3 days.", "kurta"],
-          ["c", "Can I pay cash on delivery?"],
-          ["a", "Yes, you can. Please send your address and I'll book the order."],
-          ["c", "Flat 12, Andheri West, Mumbai"],
-          ["a", "Order confirmed. 1 red kurta, size M, ₹899, cash on delivery."]
+          ["c", "Got the grey zip hoodie in L?"],
+          ["a", "Yes, L is in stock. It costs ₹2,499 and arrives in 3 days.", "hoodie"],
+          ["c", "Nice. Can I pay cash on delivery?"],
+          ["a", "Yes, you can. The matching sweatpants are ₹1,999. Want the full set?"],
+          ["c", "Yes, send both. Flat 12, Andheri West, Mumbai"],
+          ["a", "Order confirmed. Grey hoodie and sweatpants, size L, ₹4,498, cash on delivery."]
         ],
-        acts: [[1350, "Read the question"], [3733, "Checked stock · 14 left"], [8340, "Checked the payment rule"], [12986, "Saved the order"]]
+        acts: [[1350, "Read the question"], [3577, "Checked stock · 6 left"], [8210, "Offered the matching set"], [13095, "Saved the order"]]
       }
     },
     {
@@ -132,7 +132,7 @@ window.EZD = {
       before: "Book a studio, a model and a photographer for every new design.",
       after: "Click one photo on your phone and get a full set of pictures.",
       need: "One clear phone photo of each product",
-      get: "Studio, festive, outdoor and close-up pictures",
+      get: "Studio, street, drop-day and close-up pictures",
       beats: ["You click one photo on your phone", "The AI builds new backgrounds and light", "You get a full set of product pictures"],
       scene: "photo", demo: {}
     },
