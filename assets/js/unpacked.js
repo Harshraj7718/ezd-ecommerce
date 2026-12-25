@@ -5,9 +5,9 @@
   const $ = (s, r = document) => r.querySelector(s);
 
   // a small banner pinned in the hero picture box; it opens the story
-  D.promo = () => `<button type="button" class="ez-mini" data-story aria-haspopup="dialog" aria-label="Explore what EzyDhandha AI agents can do">
-    <span class="ez-card" aria-hidden="true"><span class="ez-say">Explore what our AI agents can do!</span>
-      <span class="ez-art"><small>EzyDhandha</small><b>UNPACKED</b><i>2026</i></span></span>
+  D.promo = () => `<button type="button" class="ez-mini" data-story aria-haspopup="dialog" aria-label="See what EzyDhandha does: AI agents for your business">
+    <span class="ez-card" aria-hidden="true"><span class="ez-say">EzyDhandha sells AI agents for your business.</span>
+      <span class="ez-art"><small>EzyDhandha</small><b>AI AGENTS</b><i>UNPACKED</i></span></span>
     <span class="ez-go" aria-hidden="true">Let’s Go <em>›</em></span></button>`;
 
   // wide screens: the lower part of the hero picture box

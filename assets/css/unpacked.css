@@ -5,8 +5,8 @@
 .ez-say { font: 500 5cqi/1.3 var(--text); }
 .ez-art { display: grid; justify-items: center; line-height: 1; }
 .ez-art small { font: 700 3.6cqi/1.4 var(--text); }
-.ez-art b { font: italic 900 7cqi/1.1 var(--text); color: transparent; -webkit-text-stroke: 1px #FF8A66; }
-.ez-art i { font: italic 900 11cqi/1 var(--text); letter-spacing: .04em; background: linear-gradient(#FFFFFF 40%, #FF7A52); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ez-art b { font: italic 900 7cqi/1.1 var(--text); white-space: nowrap; color: transparent; -webkit-text-stroke: 1px #FF8A66; }
+.ez-art i { font: italic 900 7.4cqi/1.1 var(--text); white-space: nowrap; background: linear-gradient(#FFFFFF 40%, #FF7A52); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ez-go { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-top: -17px; padding: 0 18px; border: 1px solid #FF7A52; border-radius: 999px; background: #E03301; font: 700 14px/1 var(--text); box-shadow: 0 6px 14px -6px rgb(0 0 0 / .7); transition: scale .2s; }
 .ez-go em { font-style: normal; font-size: 19px; }
 .ez-mini:hover .ez-go { scale: 1.05; }

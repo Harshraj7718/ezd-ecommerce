@@ -38,7 +38,6 @@
   [data-page="home"], [data-page="bots"] { --ha-bar: linear-gradient(160deg, #000000 55%, #232323); }
   body[data-page="home"] .head .logo { --code: #000000; }
   body[data-page="home"] .head, body[data-page="bots"] .head { border-bottom: 1px solid #2B2B2B; }
-  .ha-for { background: var(--panel-2); }
   .ha-icons span, .ha-steps span { background: var(--panel); color: var(--fg); border: 1px solid var(--line); }
   .ha-banners a { border: 1px solid #2B2B2B; }
   .ha-banners small { color: #B5B5B5; }
