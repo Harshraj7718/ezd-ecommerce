@@ -53,6 +53,27 @@ window.EZD = {
       }
     },
     {
+      id: "outfit-builder", sign: "Fit", industry: "ecommerce", name: "Outfit Builder",
+      color: "flame", icon: "outfit", price: null, days: null,
+      problem: "Shoppers buy one thing and leave",
+      line: "Builds a full outfit around what the shopper likes.",
+      aliases: ["Complete the look", "Style a hoodie", "Matching clothes", "Cross-sell"],
+      before: "Someone likes a hoodie but has to hunt for trousers and shoes to match.",
+      after: "They see a matching outfit in stock, check the total and choose whether to add all three items.",
+      need: "Your catalogue, prices, live stock, product photos, matching rules and access to the shopping cart",
+      get: "An outfit suggestion with item prices and a button to add the whole look",
+      beats: ["A shopper picks a hoodie", "Matching sweats and sneakers appear", "The shopper adds the full outfit"],
+      scene: "outfit",
+      demo: {
+        question: "What goes with this hoodie?",
+        items: [
+          ["Black hoodie", 2499, "black-hoodie-cut"],
+          ["Black sweatpants", 1999, "sweats-cut"],
+          ["White sneakers", 1499, "sneaker-cut"]
+        ]
+      }
+    },
+    {
       id: "buyer-offers", sign: "Offers", industry: "ecommerce", name: "Buyer Offer Management",
       color: "flame", icon: "tag", price: null, days: null,
       problem: "Bargaining with every buyer eats my day",
@@ -654,6 +675,7 @@ window.EZD = {
   ],
 
   icons: {
+    outfit: '<path d="M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/>',
     phone: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2C10.500 21 3 13.500 3 5a2 2 0 012-2z"/>',
     star: '<path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z"/>',
     cash: '<rect x="2" y="6" width="20" height="12" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.1M18 12h.1"/>',

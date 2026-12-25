@@ -11,6 +11,10 @@
   /* ---------- what people call each product: [pattern, points] ---------- */
   const names = {
     "whatsapp-sales": [[/whatsapp/, 2], [/sales agent/, 3], [/chat ?bot/, 2], [/\b(night|late)\b/, 1], [/\b(reply|replies|answer)\b/, 1], [/\bmessages?\b/, 1]],
+    "outfit-builder": [
+      [/\boutfits?\b|complete (the|my) look|what (goes|pairs) with|style (my|a|this) (hoodie|look|shirt)/, 6],
+      [/match(ing)? (clothes|pants|sweatpants|tops|shoes|sneakers|pieces)|cross[ -]?sell|full (fit|look)|buy one (thing|item) and leave/, 5]
+    ],
     "product-photo": [[/photo|picture|\bimages?\b/, 2], [/studio|shoot/, 2]],
     "cart-recovery": [[/\bcarts?\b/, 3], [/abandon/, 3], [/without paying|check ?out/, 2]],
     "sales-analytics": [[/analytic/, 3], [/\breports?\b|dashboard|\bprofit/, 2], [/sales (went|go|are|is|drop|down|up|fall|fell|low|data|number)/, 3], [/\bsales\b/, 1]],

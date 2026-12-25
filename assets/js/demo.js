@@ -24,8 +24,43 @@
   const win = (cls, title, st, body) => `<div class="sc win ${cls}" data-at="80"><header class="win-h"><b>${title}</b>${st}</header><div class="win-b">${body}</div></div>`;
   const mark = `<span class="mark"><i class="spin"></i>${icon("check")}</span>`;
 
+  const rupees = value => "₹" + value.toLocaleString("en-IN");
+  const sample = '<span class="shop-sample">Sample data</span>';
+  // These controls illustrate a shopper's choice. They never touch the store's bot order.
+  const cartChoice = (label, confirmation, when) => `<div class="shop-choice" ${at(when)}>
+    <span>${icon("cart")}${label}</span><span>${icon("check")}${confirmation}</span>
+    <i ${at(when - 380)} data-off="${when + 350}"></i>
+  </div>`;
+
   /* ---------- scenes: each returns {html, beats, end} ---------- */
   const scenes = {
+    outfit(d) {
+      const arrive = [180, 3650, 5570], review = 7100, add = 9400;
+      let total = 0;
+      const runningTotal = d.items.map(([, price], i) => {
+        total += price;
+        const next = arrive[i + 1];
+        return `<span ${at(arrive[i] + 550)} ${next ? `data-off="${next + 550}"` : ""}>${rupees(total)}</span>`;
+      }).join("");
+      const outfit = d.items.map(([, , file], i) =>
+        `<span class="piece piece-${i}" ${at(arrive[i])}>${pic(file)}${i === 2 ? pic(file) : ""}</span>`).join("");
+      const prices = d.items.map(([name, price], i) =>
+        `<li ${at(arrive[i] + 400)}><span>${name}</span><b>${rupees(price)}</b></li>`).join("");
+      return {
+        beats: [0, 3200, 8200], end: 12100,
+        html: win("sc-selling sc-outfit", "Outfit builder", sample, `
+          <div class="shopper rv" ${at(1100)}>${icon("chat")}<span data-type="${d.question}" data-from="1200" data-dur="1540"></span></div>
+          <div class="outfit-rack" ${at(3050)}>
+            <div class="outfit-look">${outfit}</div>
+            <ol class="outfit-prices">${prices}</ol>
+          </div>
+          <div class="shop-outcome rv" ${at(730)}>
+            <div class="fit-total"><span><span ${at(0)} data-off="${arrive[2] + 550}">Subtotal</span><span ${at(arrive[2] + 550)}>Full fit</span></span> <strong>${runningTotal}</strong></div>
+            <div class="rv" ${at(review)}>${cartChoice("Add all 3", "3 items added to cart", add)}</div>
+          </div>`)
+      };
+    },
+
     chat(d) {
       let t = 900, [h, m] = d.clock || [6, 12];
       const out = [], times = [];
