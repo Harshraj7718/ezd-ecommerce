@@ -13,14 +13,14 @@ html.order-open { overflow: hidden; }
 }
 #order-sheet .checkout { padding-bottom: calc(18px + env(safe-area-inset-bottom)); border-radius: inherit; }
 .checkout-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.checkout-head a { font: 400 18px/1.2 var(--display); padding-block: 12px; text-underline-offset: 4px; }
+.checkout-head a { font: 400 16px/1.2 var(--display); padding-block: 12px; text-underline-offset: 4px; }
 #order-title { font: 400 30px/1.2 var(--serif); letter-spacing: normal; margin: 0; }
 .checkout-intro { color: var(--muted); margin: 6px 0 16px; font-size: 15px; }
 #order-items { border-block: 1px solid var(--line); }
 #order-items li { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
 #order-items li + li { border-top: 1px solid var(--line); }
 #order-items li > span:nth-child(2) { flex: 1; }
-#order-items b { display: block; font: 400 20px/1.15 var(--display); }
+#order-items b { display: block; font: 400 18px/1.15 var(--display); }
 #order-items small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
 #order-items label { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
 .checkout input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--red); cursor: pointer; margin: 0; }
@@ -29,7 +29,7 @@ html.order-open { overflow: hidden; }
 .checkout details[open] { padding-bottom: 14px; }
 .checkout summary {
   display: flex; align-items: center; min-height: 48px; padding: 0; gap: 6px;
-  cursor: pointer; list-style: none; font: 400 19px/1.2 var(--display);
+  cursor: pointer; list-style: none; font: 400 17px/1.2 var(--display);
 }
 .checkout summary::-webkit-details-marker { display: none; }
 .checkout summary span { font: 400 14px var(--text); color: var(--muted); }
@@ -48,7 +48,7 @@ html.order-open { overflow: hidden; }
 #preview { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
 #copy-status { margin-left: 10px; color: var(--muted); font-size: 14px; }
 .checkout-send { padding-top: 16px; border-top: 1px solid var(--line); }
-#send { width: 100%; font-size: 19px; min-height: 50px; }
+#send { width: 100%; font-size: 17px; min-height: 50px; }
 .checkout-send p { color: var(--muted); font-size: 13px; margin-top: 10px; text-align: center; }
 #order-root > .checkout { width: min(620px, 100% - 32px); margin: 32px auto; }
 
