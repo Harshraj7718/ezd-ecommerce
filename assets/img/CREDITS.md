@@ -6,6 +6,7 @@ ONHIZM supplied the clothing photos. Unsplash photos use the [Unsplash License](
 | --- | --- |
 | kurta-shop.webp, kurta-cut.webp | https://unsplash.com/photos/t6G7GyZHCrs |
 | black-hoodie-cut.webp, sweats-cut.webp | ONHIZM product photos (`blackhoodie1.jpeg`, `blakcsweats1.jpeg`) |
+| camo-cut.webp | ONHIZM product photo (`camoclassic.jpeg`) |
 | hoodie-shop.webp, hoodie-cut.webp | ONHIZM product photo, not Unsplash (https://onhizm.com) |
 | street.webp | JDLO, San Francisco, not Unsplash |
 | bag.webp (maker's name on the clasp softened) | https://unsplash.com/photos/8mm_11iGqI8 |

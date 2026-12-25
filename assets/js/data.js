@@ -74,28 +74,18 @@ window.EZD = {
       }
     },
     {
-      id: "buyer-offers", sign: "Offers", industry: "ecommerce", name: "Buyer Offer Management",
-      color: "flame", icon: "tag", price: null, days: null,
-      problem: "Bargaining with every buyer eats my day",
-      line: "Handles price offers for you and never goes below your limit.",
-      before: "The same bargaining, message after message, all day.",
-      after: "The AI replies to offers inside the limits you set.",
-      need: "Your catalogue, stock, minimum prices, discounts, delivery fees and dispatch cutoffs",
-      get: "Offers answered, deals closed, and nothing sold below your limit",
-      beats: ["A buyer asks for a lower price", "The AI checks the limit you set", "The deal closes at a price you like"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Offer desk",
-        msgs: [
-          ["c", "Can you give 2 bags for ₹2,000?"],
-          ["a", "For 2 bags the best I can do is ₹2,200, with free delivery.", "bag"],
-          ["c", "Make it ₹2,150?"],
-          ["a", "₹2,200 is our best price for two. I can ship today if you confirm."],
-          ["c", "Ok, done"],
-          ["n", "Deal closed at ₹2,200"]
-        ],
-        acts: [[1000, "Read the ₹2,000 offer"], [3603, "Checked your ₹2,200 limit"], [8015, "Held the price at ₹2,200"], [11269, "Closed the deal"]]
-      }
+      id: "drop-alerts", sign: "Drops", industry: "ecommerce", name: "Drop Alerts",
+      color: "red", icon: "bell", price: null, days: null,
+      problem: "New stock lands and nobody knows",
+      line: "Tells shoppers who signed up the moment a drop goes live.",
+      aliases: ["New arrivals", "Stock alerts", "Product launch", "Restock notifications"],
+      before: "A shopper asks when a jacket will arrive. You have to find their message again on launch day.",
+      after: "Shoppers who opted in get a WhatsApp alert when the jacket goes live. Stock updates when a shopper confirms an order.",
+      need: "Sign-ups with WhatsApp consent, live stock, your drop times and access to save orders",
+      get: "WhatsApp alerts for new drops and an order record for each confirmed purchase",
+      beats: ["Four shoppers sign up", "WhatsApp alerts go out at 7 pm", "One shopper confirms a size M"],
+      scene: "drops",
+      demo: { photo: "camo-cut", time: "7 pm", stock: 12, size: "M" }
     },
     {
       id: "cart-recovery", sign: "Cart", industry: "ecommerce", name: "Cart Recovery",
@@ -122,27 +112,44 @@ window.EZD = {
       }
     },
     {
-      id: "cod-check", sign: "Cash", industry: "ecommerce", name: "COD Confirmation",
-      color: "silver", icon: "cash", price: null, days: null,
-      problem: "Cash on delivery parcels keep coming back",
-      line: "Asks buyers to confirm cash on delivery orders before you ship.",
-      before: "You pay to send the parcel, then pay again to bring it back.",
-      after: "You see which buyers confirmed, asked for changes or haven’t replied.",
-      need: "Access to edit new orders, your pricing and COD rules, and WhatsApp consent at checkout",
-      get: "A list of COD orders confirmed by the customer",
-      beats: ["A cash on delivery order comes in", "The AI checks the order and address", "You pack only what is confirmed"],
+      id: "size-finder", sign: "Size", industry: "ecommerce", name: "Size Finder",
+      color: "silver", icon: "ruler", price: null, days: null,
+      problem: "People ask about size, then don't buy",
+      line: "Suggests a size from your chart and the fit the shopper wants.",
+      aliases: ["Size guide", "Size chart", "Sizing help", "Loose fit", "What size should I buy?"],
+      before: "Someone who usually wears M wants a loose hoodie but can't tell which size to buy.",
+      after: "They see a suggested size in stock, the garment measurement and a button to add it to their cart.",
+      need: "Your size chart, live stock, exchange rules and access to the shopping cart",
+      get: "A size suggestion based on the shopper's usual size, preferred fit and your measurements",
+      beats: ["The shopper usually wears M", "They choose a loose fit", "They add the hoodie in L"],
+      scene: "sizing",
+      demo: {
+        photo: "hoodie-cut", usual: "M", fit: "Loose fit", suggested: "L",
+        chest: { M: 112, L: 118, XL: 124 }
+      }
+    },
+    {
+      id: "buyer-offers", sign: "Offers", industry: "ecommerce", name: "Buyer Offer Management",
+      color: "flame", icon: "tag", price: null, days: null,
+      problem: "Bargaining with every buyer eats my day",
+      line: "Handles price offers for you and never goes below your limit.",
+      before: "The same bargaining, message after message, all day.",
+      after: "The AI replies to offers inside the limits you set.",
+      need: "Your catalogue, stock, minimum prices, discounts, delivery fees and dispatch cutoffs",
+      get: "Offers answered, deals closed, and nothing sold below your limit",
+      beats: ["A buyer asks for a lower price", "The AI checks the limit you set", "The deal closes at a price you like"],
       scene: "chat",
       demo: {
-        title: "Your shop", sub: "Order check", clock: [5, 20],
+        title: "Your shop", sub: "Offer desk",
         msgs: [
-          ["n", "New cash order: 2 red handbags, ₹2,200"],
-          ["a", "Hi Kavya, please check your order: 2 bags, ₹2,200, cash on delivery to Kothrud, Pune. Shall we send it?", "bag"],
-          ["c", "Only 1 please. And it is flat 304"],
-          ["a", "Changed to 1 bag, ₹1,100, to flat 304, Kothrud, Pune. Shall we send it?"],
-          ["c", "Yes send"],
-          ["n", "Confirmed by customer: 1 bag, ₹1,100"]
+          ["c", "Can you give 2 bags for ₹2,000?"],
+          ["a", "For 2 bags the best I can do is ₹2,200, with free delivery.", "bag"],
+          ["c", "Make it ₹2,150?"],
+          ["a", "₹2,200 is our best price for two. I can ship today if you confirm."],
+          ["c", "Ok, done"],
+          ["n", "Deal closed at ₹2,200"]
         ],
-        acts: [[900, "Saw the new cash order"], [3694, "Asked before packing"], [8423, "Fixed the order and address"], [11677, "Marked it confirmed"]]
+        acts: [[1000, "Read the ₹2,000 offer"], [3603, "Checked your ₹2,200 limit"], [8015, "Held the price at ₹2,200"], [11269, "Closed the deal"]]
       }
     },
     {
@@ -156,92 +163,6 @@ window.EZD = {
       get: "Studio, street, drop-day and close-up pictures",
       beats: ["You click one photo on your phone", "The AI builds new backgrounds and light", "You get a full set of product pictures"],
       scene: "photo", demo: {}
-    },
-    {
-      id: "price-monitoring", sign: "Prices", industry: "ecommerce", name: "Supplier & Price Monitoring",
-      color: "red", icon: "scale", price: null, days: null,
-      problem: "Supplier prices change and I find out late",
-      line: "Tracks supplier prices and tells you when one goes up or down.",
-      before: "You notice the new price after placing the order.",
-      after: "You get an alert the day it changes.",
-      need: "Your supplier quotes, the items you buy and access to price updates",
-      get: "Price alerts and a simple comparison",
-      beats: ["You share suppliers and items", "The AI checks their prices", "You hear about changes the same day"],
-      scene: "board",
-      demo: {
-        title: "Cotton fabric, per metre",
-        rows: [
-          ["scale", "Supplier 1", "Was ₹140", "Checking", "₹140, same"],
-          ["scale", "Supplier 2", "Was ₹138", "Checking", "₹129, lower"],
-          ["scale", "Supplier 3", "Was ₹145", "Checking", "₹156, higher"],
-          ["scale", "Supplier 4", "Was ₹142", "Checking", "₹142, same"]
-        ],
-        note: "Supplier 2 is now the lowest at ₹129 a metre."
-      }
-    },
-    {
-      id: "order-management", sign: "Orders", industry: "ecommerce", name: "Order Management",
-      color: "red", icon: "box", price: null, days: null,
-      problem: "Orders from different places get mixed up",
-      line: "Brings all orders into one list and updates customers by itself.",
-      before: "Orders in WhatsApp, the website and a notebook.",
-      after: "One list. Everyone knows what to pack today.",
-      need: "Access to incoming orders, buyer messages, packing updates and dispatch controls",
-      get: "One order list, automatic updates and alerts for problems",
-      beats: ["Orders come in from everywhere", "The AI sorts and updates each one", "You see one clean list"],
-      scene: "board",
-      demo: {
-        title: "Today's orders",
-        rows: [
-          ["chat", "Order 1041", "From WhatsApp", "New", "Packed"],
-          ["cart", "Order 1042", "From website", "New", "Shipped"],
-          ["box", "Order 1043", "From marketplace", "New", "Address missing"],
-          ["chat", "Order 1044", "From WhatsApp", "New", "Packed"]
-        ],
-        note: "Order 1043 · Address requested. Dispatch on hold until the buyer replies."
-      }
-    },
-    {
-      id: "returns", sign: "Swap", industry: "ecommerce", name: "Returns & Exchange",
-      color: "flame", icon: "repeat", price: null, days: null,
-      problem: "Every size exchange takes ten messages",
-      line: "Handles returns and size exchanges by your rules.",
-      before: "Long chats about size, pickup and refund, one customer at a time.",
-      after: "The customer gets an answer and the pickup gets booked.",
-      need: "Orders with delivery dates and addresses, your returns policy, live stock and courier booking access",
-      get: "Exchanges sorted, with a list you can check",
-      beats: ["A customer wants a different size", "The AI checks your rules and stock", "The pickup is booked"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Returns and exchange", clock: [1, 5],
-        msgs: [
-          ["c", "The kurta is too tight, I need L"],
-          ["a", "Day 3 of 7. L is in stock. Is the tag on?", "kurta"],
-          ["c", "Yes it is"],
-          ["a", "Pickup can be tomorrow, 10 am to 1 pm, from the same address. Is that ok?"],
-          ["c", "Ok"],
-          ["n", "Exchange booked: M to L, pickup tomorrow"]
-        ],
-        acts: [[900, "Found the order"], [3616, "Checked policy and stock"], [7716, "Found a pickup time"], [10892, "Booked the pickup"]]
-      }
-    },
-    {
-      id: "sales-analytics", sign: "Sales", industry: "ecommerce", name: "Sales & Analytics",
-      color: "amber", icon: "chart", price: null, days: null,
-      problem: "I don't know why sales went up or down",
-      line: "Ask about your sales in normal words and get a clear answer.",
-      before: "Open five reports, export to Excel, still guess the reason.",
-      after: "Ask one question and read one simple answer.",
-      need: "Access to your sales and stock data",
-      get: "Daily numbers, reasons and what to do next",
-      beats: ["You ask a question in normal words", "The AI reads your sales data", "You get the reason and the next step"],
-      scene: "chart",
-      demo: {
-        q: "Why were sales low on Thursday?",
-        bars: [["Mon", 62], ["Tue", 70], ["Wed", 74], ["Thu", 31], ["Fri", 68], ["Sat", 92], ["Sun", 86]], low: 3,
-        a: "The red kurta in size M sold out at 2 pm.",
-        todo: "Size M sold 40 last week. Stock now 0. Reorder 40 for one week."
-      }
     },
     {
       id: "social-media", sign: "Social", industry: "ecommerce", name: "Social Media Marketing",
@@ -312,6 +233,116 @@ window.EZD = {
       demo: {
         score: 58, rows: [["12 pages have no title", "Fix first"], ["Pictures load slowly", "Fix next"], ["8 links are broken", "Fix next"], ["Mobile view is good", "All good"]],
         page: "/red-cotton-kurta", suggestedTitle: "Red Cotton Kurta for Women | M to XXL"
+      }
+    },
+    {
+      id: "cod-check", sign: "Cash", industry: "ecommerce", name: "COD Confirmation",
+      color: "silver", icon: "cash", price: null, days: null,
+      problem: "Cash on delivery parcels keep coming back",
+      line: "Asks buyers to confirm cash on delivery orders before you ship.",
+      before: "You pay to send the parcel, then pay again to bring it back.",
+      after: "You see which buyers confirmed, asked for changes or haven’t replied.",
+      need: "Access to edit new orders, your pricing and COD rules, and WhatsApp consent at checkout",
+      get: "A list of COD orders confirmed by the customer",
+      beats: ["A cash on delivery order comes in", "The AI checks the order and address", "You pack only what is confirmed"],
+      scene: "chat",
+      demo: {
+        title: "Your shop", sub: "Order check", clock: [5, 20],
+        msgs: [
+          ["n", "New cash order: 2 red handbags, ₹2,200"],
+          ["a", "Hi Kavya, please check your order: 2 bags, ₹2,200, cash on delivery to Kothrud, Pune. Shall we send it?", "bag"],
+          ["c", "Only 1 please. And it is flat 304"],
+          ["a", "Changed to 1 bag, ₹1,100, to flat 304, Kothrud, Pune. Shall we send it?"],
+          ["c", "Yes send"],
+          ["n", "Confirmed by customer: 1 bag, ₹1,100"]
+        ],
+        acts: [[900, "Saw the new cash order"], [3694, "Asked before packing"], [8423, "Fixed the order and address"], [11677, "Marked it confirmed"]]
+      }
+    },
+    {
+      id: "returns", sign: "Swap", industry: "ecommerce", name: "Returns & Exchange",
+      color: "flame", icon: "repeat", price: null, days: null,
+      problem: "Every size exchange takes ten messages",
+      line: "Handles returns and size exchanges by your rules.",
+      before: "Long chats about size, pickup and refund, one customer at a time.",
+      after: "The customer gets an answer and the pickup gets booked.",
+      need: "Orders with delivery dates and addresses, your returns policy, live stock and courier booking access",
+      get: "Exchanges sorted, with a list you can check",
+      beats: ["A customer wants a different size", "The AI checks your rules and stock", "The pickup is booked"],
+      scene: "chat",
+      demo: {
+        title: "Your shop", sub: "Returns and exchange", clock: [1, 5],
+        msgs: [
+          ["c", "The kurta is too tight, I need L"],
+          ["a", "Day 3 of 7. L is in stock. Is the tag on?", "kurta"],
+          ["c", "Yes it is"],
+          ["a", "Pickup can be tomorrow, 10 am to 1 pm, from the same address. Is that ok?"],
+          ["c", "Ok"],
+          ["n", "Exchange booked: M to L, pickup tomorrow"]
+        ],
+        acts: [[900, "Found the order"], [3616, "Checked policy and stock"], [7716, "Found a pickup time"], [10892, "Booked the pickup"]]
+      }
+    },
+    {
+      id: "order-management", sign: "Orders", industry: "ecommerce", name: "Order Management",
+      color: "red", icon: "box", price: null, days: null,
+      problem: "Orders from different places get mixed up",
+      line: "Brings all orders into one list and updates customers by itself.",
+      before: "Orders in WhatsApp, the website and a notebook.",
+      after: "One list. Everyone knows what to pack today.",
+      need: "Access to incoming orders, buyer messages, packing updates and dispatch controls",
+      get: "One order list, automatic updates and alerts for problems",
+      beats: ["Orders come in from everywhere", "The AI sorts and updates each one", "You see one clean list"],
+      scene: "board",
+      demo: {
+        title: "Today's orders",
+        rows: [
+          ["chat", "Order 1041", "From WhatsApp", "New", "Packed"],
+          ["cart", "Order 1042", "From website", "New", "Shipped"],
+          ["box", "Order 1043", "From marketplace", "New", "Address missing"],
+          ["chat", "Order 1044", "From WhatsApp", "New", "Packed"]
+        ],
+        note: "Order 1043 · Address requested. Dispatch on hold until the buyer replies."
+      }
+    },
+    {
+      id: "price-monitoring", sign: "Prices", industry: "ecommerce", name: "Supplier & Price Monitoring",
+      color: "red", icon: "scale", price: null, days: null,
+      problem: "Supplier prices change and I find out late",
+      line: "Tracks supplier prices and tells you when one goes up or down.",
+      before: "You notice the new price after placing the order.",
+      after: "You get an alert the day it changes.",
+      need: "Your supplier quotes, the items you buy and access to price updates",
+      get: "Price alerts and a simple comparison",
+      beats: ["You share suppliers and items", "The AI checks their prices", "You hear about changes the same day"],
+      scene: "board",
+      demo: {
+        title: "Cotton fabric, per metre",
+        rows: [
+          ["scale", "Supplier 1", "Was ₹140", "Checking", "₹140, same"],
+          ["scale", "Supplier 2", "Was ₹138", "Checking", "₹129, lower"],
+          ["scale", "Supplier 3", "Was ₹145", "Checking", "₹156, higher"],
+          ["scale", "Supplier 4", "Was ₹142", "Checking", "₹142, same"]
+        ],
+        note: "Supplier 2 is now the lowest at ₹129 a metre."
+      }
+    },
+    {
+      id: "sales-analytics", sign: "Sales", industry: "ecommerce", name: "Sales & Analytics",
+      color: "amber", icon: "chart", price: null, days: null,
+      problem: "I don't know why sales went up or down",
+      line: "Ask about your sales in normal words and get a clear answer.",
+      before: "Open five reports, export to Excel, still guess the reason.",
+      after: "Ask one question and read one simple answer.",
+      need: "Access to your sales and stock data",
+      get: "Daily numbers, reasons and what to do next",
+      beats: ["You ask a question in normal words", "The AI reads your sales data", "You get the reason and the next step"],
+      scene: "chart",
+      demo: {
+        q: "Why were sales low on Thursday?",
+        bars: [["Mon", 62], ["Tue", 70], ["Wed", 74], ["Thu", 31], ["Fri", 68], ["Sat", 92], ["Sun", 86]], low: 3,
+        a: "The red kurta in size M sold out at 2 pm.",
+        todo: "Size M sold 40 last week. Stock now 0. Reorder 40 for one week."
       }
     },
     {
@@ -675,6 +706,7 @@ window.EZD = {
   ],
 
   icons: {
+    ruler: '<path d="M2 16 16 2l6 6L8 22zM6 12l2 2m2-6 2 2m2-6 2 2"/>',
     outfit: '<path d="M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/>',
     phone: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2C10.500 21 3 13.500 3 5a2 2 0 012-2z"/>',
     star: '<path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z"/>',

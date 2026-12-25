@@ -61,6 +61,72 @@
       };
     },
 
+    drops(d) {
+      const live = 3300, reply = 6600, confirm = 9150, saved = 9950;
+      const shoppers = [1, 2, 3, 4].map((n, i) => `
+        <li ${at(live + 490 + 590 * i)}>
+          <div class="rv" ${at(740 + 440 * i)}>
+            <span>Shopper 0${n}</span>
+            <span class="alert-state"><span>Ready</span><b>${icon("ticks")}Sent</b></span>
+          </div>
+        </li>`).join("");
+      return {
+        beats: [0, live, reply], end: 12600,
+        html: win("sc-selling sc-alerts", "Drop alerts", sample, `
+          <div class="alert-panel">
+            <div class="alert-product rv" ${at(160)}>
+              <div class="alert-clock" ${at(live)}><span>Drops ${d.time}</span><b>${d.time} · Live</b></div>
+              <div class="alert-photo">${pic(d.photo)}</div>
+              <div class="alert-stock">In stock <b ${at(0)} data-off="${saved}">${d.stock}</b><b ${at(saved)}>${d.stock - 1}</b></div>
+            </div>
+            <div class="alert-signups">
+              <b>WhatsApp opt-ins</b>
+              <ol>${shoppers}</ol>
+            </div>
+          </div>
+          <div class="shop-outcome">
+            <div class="shopper rv" ${at(reply)}>${icon("chat")}<span data-type="${d.size} please" data-from="${reply}" data-dur="730"></span></div>
+            <div class="rv" ${at(7770)}>
+              <div class="shop-choice" ${at(confirm)}>
+                <span>Confirm size ${d.size}</span>
+                <span>${icon("check")}<b ${at(confirm)} data-off="${saved}">Confirmed</b><b ${at(saved)}>Order saved</b></span>
+                <i ${at(confirm - 380)} data-off="${confirm + 350}"></i>
+              </div>
+            </div>
+          </div>`)
+      };
+    },
+
+    sizing(d) {
+      const pickFit = 3500, recommend = 5550, add = 9600;
+      const rows = Object.entries(d.chest).map(([size, cm]) => `
+        <li ${size === d.suggested ? at(recommend) : ""}>
+          <b>${size}</b>${icon("check")}<span>${cm} cm</span>
+        </li>`).join("");
+      return {
+        beats: [0, pickFit, 7700], end: 12300,
+        html: win("sc-selling sc-sizing", "Size finder", sample, `
+          <div class="size-prefs">
+            <span ${at(1380)}>${icon("check")}Usually ${d.usual}</span>
+            <span ${at(pickFit)}>${icon("check")}${d.fit}</span>
+          </div>
+          <div class="size-panel">
+            <div class="size-photo rv" ${at(180)}>${pic(d.photo)}</div>
+            <div class="size-chart">
+              <b>Garment chest</b>
+              <ol>${rows}</ol>
+            </div>
+          </div>
+          <div class="shop-outcome">
+            <div class="size-advice rv" ${at(recommend + 570)}>
+              <b>Try ${d.suggested} for a ${d.fit.toLowerCase()}.</b>
+              <span>Chest ${d.chest[d.suggested]} cm</span>
+            </div>
+            <div class="rv" ${at(7700)}>${cartChoice(`Add ${d.suggested} to cart`, "Added to cart", add)}</div>
+          </div>`)
+      };
+    },
+
     chat(d) {
       let t = 900, [h, m] = d.clock || [6, 12];
       const out = [], times = [];

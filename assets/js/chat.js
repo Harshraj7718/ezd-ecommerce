@@ -15,6 +15,14 @@
       [/\boutfits?\b|complete (the|my) look|what (goes|pairs) with|style (my|a|this) (hoodie|look|shirt)/, 6],
       [/match(ing)? (clothes|pants|sweatpants|tops|shoes|sneakers|pieces)|cross[ -]?sell|full (fit|look)|buy one (thing|item) and leave/, 5]
     ],
+    "drop-alerts": [
+      [/\bdrop (alerts?|notifications?|reminders?|goes live)|\b(product|stock|clothing|hoodie|next|new) drops?\b|new (stock|arrivals)|product launch/, 6],
+      [/\brestock|back in stock|stock (alerts?|notifications?)|(notify|alert) .* (in stock|stock arrives|drops?|launch)/, 5]
+    ],
+    "size-finder": [
+      [/\b(sizing|size (finder|guide|chart|help|suggestion|recommendation))\b|(which|what|right|my usual) size|ask about size/, 6],
+      [/\b(loose|relaxed|oversized|regular) fit|\b(pick|choose|find|know) (my |your |a |the )?size|will (it|this) fit/, 5]
+    ],
     "product-photo": [[/photo|picture|\bimages?\b/, 2], [/studio|shoot/, 2]],
     "cart-recovery": [[/\bcarts?\b/, 3], [/abandon/, 3], [/without paying|check ?out/, 2]],
     "sales-analytics": [[/analytic/, 3], [/\breports?\b|dashboard|\bprofit/, 2], [/sales (went|go|are|is|drop|down|up|fall|fell|low|data|number)/, 3], [/\bsales\b/, 1]],
