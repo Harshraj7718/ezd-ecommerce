@@ -129,7 +129,7 @@
       case "bots": return catalog(shops, products);
       case "how-it-works": return guide();
       case "order": return "";
-      case "home": return shelf(["drop-alerts", "table-booking", "site-visit-booking"].map(D.byId), true) + summary;
+      case "home": return "";
       default: return shelf(choices, false);
     }
   };
