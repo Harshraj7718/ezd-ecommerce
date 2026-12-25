@@ -11,7 +11,7 @@
     ["clinic", "Clinics", "Clinics", "clinics", "medical", "#E3F6E8", "#17693A"],
     ["realestate", "Property", "Real estate", "real-estate", "home", "#FFF3CF", "#7A5600"],
     ["salons", "Salons", "Salons and gyms", "salons-and-gyms", "scissors", "#FBE4F1", "#8E1C63"],
-    ["coaching", "Tuition", "Coaching and tuition", "coaching-and-tuition", "book", "#ECE7FF", "#3D2C99"]
+    ["coaching", "Tuition", "Coaching and tuition", "coaching-and-tuition", "book", "#F3F3F3", "#626262"]
   ];
   const of = key => D.products.filter(p => p.industry === key);
   const pic = p => `<img src="/assets/img/cards/${p.id}.jpg" alt="" width="400" height="400" loading="lazy">`;
@@ -31,7 +31,7 @@
       <label class="ha-for">${D.icon("users")}<span>Bots for</span>
         <select id="ha-for" aria-label="Show bots for a kind of business"><option value="">all businesses</option>${kinds.map(k => `<option value="/${k[3]}/">${k[2].toLowerCase()}</option>`).join("")}</select></label>
       <nav class="ha-icons" aria-label="Kinds of business">
-        <a href="/bots/" style="--t:#E4E4FF;--i:#010042"><span>${D.icon("list")}</span>All</a>
+        <a href="/bots/" style="--t:#F2F2F2;--i:#171717"><span>${D.icon("list")}</span>All</a>
         ${kinds.map(k => `<a href="/${k[3]}/" style="--t:${k[5]};--i:${k[6]}"><span>${D.icon(k[4])}</span>${k[1]}</a>`).join("")}
       </nav>
       <ul class="ha-banners" aria-label="Featured">${banners.map(([t, s, to, img]) =>
