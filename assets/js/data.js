@@ -137,7 +137,7 @@ window.EZD = {
       scene: "photo", demo: {}
     },
     {
-      id: "price-monitoring", sign: "Prices", industry: "ecommerce", name: "Supplier & Price Monitoring",
+      id: "price-monitoring", hidden: true, sign: "Prices", industry: "ecommerce", name: "Supplier & Price Monitoring",
       color: "red", icon: "scale", price: null, days: null,
       problem: "Supplier prices change and I find out late",
       line: "Tracks supplier prices and tells you when one goes up or down.",
@@ -159,7 +159,7 @@ window.EZD = {
       }
     },
     {
-      id: "order-management", sign: "Orders", industry: "ecommerce", name: "Order Management",
+      id: "order-management", hidden: true, sign: "Orders", industry: "ecommerce", name: "Order Management",
       color: "red", icon: "box", price: null, days: null,
       problem: "Orders from different places get mixed up",
       line: "Brings all orders into one list and updates customers by itself.",
@@ -205,7 +205,7 @@ window.EZD = {
       }
     },
     {
-      id: "sales-analytics", sign: "Sales", industry: "ecommerce", name: "Sales & Analytics",
+      id: "sales-analytics", hidden: true, sign: "Sales", industry: "ecommerce", name: "Sales & Analytics",
       color: "amber", icon: "chart", price: null, days: null,
       problem: "I don't know why sales went up or down",
       line: "Ask about your sales in normal words and get a clear answer.",
@@ -256,7 +256,7 @@ window.EZD = {
       }
     },
     {
-      id: "lead-generation", sign: "Leads", industry: "ecommerce", name: "Lead Generation",
+      id: "lead-generation", hidden: true, sign: "Leads", industry: "ecommerce", name: "Lead Generation",
       color: "silver", icon: "users", price: null, days: null,
       problem: "I need more people to sell to",
       line: "Finds likely buyers and sorts them so you call the best ones first.",
@@ -278,7 +278,7 @@ window.EZD = {
       }
     },
     {
-      id: "seo-audit", sign: "Search", industry: "ecommerce", name: "SEO Audit",
+      id: "seo-audit", hidden: true, sign: "Search", industry: "ecommerce", name: "SEO Audit",
       color: "flame", icon: "search", price: null, days: null,
       problem: "My website doesn't show up on Google",
       line: "Checks your website and lists what to fix, in order.",
