@@ -1,0 +1,126 @@
+/* Coaching and tuition. All three illustrations scale with the player or shelf. */
+.tu-scene, .object-cover[class*="cover-tuition"] {
+  --tu-paper: #fffbeb;
+  --tu-ink: #193b5d;
+  --tu-red: #0C0A56;
+  --tu-print: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  display: grid; place-items: center; line-height: 1.25;
+}
+.tu-sample { position: absolute; top: 3px; right: 5px; color: #ddd; font-size: 12px; }
+.tu-composition { position: relative; top: 9px; display: grid; justify-items: center; align-items: center; font-size: min(4.42cqw,3.88cqh,18px); gap: 1.55em; }
+.tu-notes { width: 20em; color: #fff; }
+.tu-note { display: flow-root; width: fit-content; max-width: 93%; padding: .58em .78em; line-height: 1.28; background: #303638; border-radius: .14em .8em .8em .8em; }
+.tu-note + .tu-note { margin-top: .52em; }
+.tu-sent { margin-left: auto; background: #005c4b; border-radius: .8em .14em .8em .8em; }
+.tu-note > span { float: right; margin: .36em 0 -.18em .8em; color: #e0e5e4; font-size: .74em; white-space: nowrap; }
+.tu-note .i { width: 1.62em; height: 1.62em; color: #80d9ff; margin-left: .22em; vertical-align: -.52em; display: inline-block; }
+.tu-scene [data-at] { transition: opacity .24s, translate .46s var(--e); }
+.tu-scene [data-at]:not(.on) { opacity: 0; translate: 0 .4em; }
+.tu-swap { display: grid; align-items: center; }
+.tu-swap > span { grid-area: 1 / 1; }
+.tu-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+.tu-sheet, .tu-frame, .tu-book { position: relative; width: 20em; box-shadow: .33em .55em 1.25em #0009; }
+
+/* The enquiry pad. A sharpened yellow pencil rests on the ruled paper. */
+.tu-sheet {
+  color: #182939; background: linear-gradient(104deg,#fffdf1,#ede8d5); rotate: -3deg;
+  padding: 1.75em 1.38em 1.3em; border-bottom: .14em solid #d0c9b2;
+}
+.tu-binding { position: absolute; inset: 0 0 auto; height: .72em; background: linear-gradient(#232b30,#434b51 80%,#292f34); box-shadow: 0 .09em .21em #0003; }
+.tu-binding::after { content: ""; position: absolute; inset: .95em 0 auto; border-bottom: 1px dashed #a9a291; }
+.tu-form-title { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: .58em; border-bottom: .12em solid; }
+.tu-form-title > span:first-child { font: 1.4em/1.25 var(--serif); }
+.tu-form-title > span:last-child { font: .8em var(--tu-print); }
+.tu-field { height: 2.29em; border-bottom: 1px solid #a8b2b1; display: grid; grid-template-columns: 5.4em 1fr; align-items: center; }
+.tu-field > span { font-weight: 500; }
+.tu-field b { font: 1.86em/1 var(--script); color: #123a72; padding-inline-start: .13em; rotate: -2deg; }
+.tu-sheet .tu-field:nth-child(6) b { color: var(--tu-red); }
+.tu-field:nth-child(4) b { rotate: -4deg; }
+.tu-scene .tu-field b[data-at] { transition: clip-path .68s ease-in-out; clip-path: inset(-25% 0); }
+.tu-scene .tu-field b:not(.on) { clip-path: inset(-25% 100% -25% 0); translate: 0; opacity: 1; }
+.tu-pencil { position: absolute; right: .66em; bottom: .85em; height: 9.35em; width: .75em; rotate: 17deg; transform-origin: 50% 0; filter: drop-shadow(.18em .08em .11em #39261065); }
+.tu-pencil::before { content: ""; position: absolute; inset: .33em 0 1.1em; background: linear-gradient(90deg,#c17708,#f9c42d 15% 29%,#ffc834 30% 69%,#dd8a04 70% 92%,#b96704); }
+.tu-pencil::after { content: ""; position: absolute; inset: auto 0 0; height: 1.28em; background: linear-gradient(#d5a676,#f2c893 68%,#2b2a29 70%); clip-path: polygon(0 10%,24% 0,50% 10%,72% 2%,100% 10%,50% 100%); }
+.tu-pencil > i { display: block; position: absolute; inset: 0 0 auto; height: .62em; border-radius: .14em .14em 0 0; background: linear-gradient(90deg,#b27762,#e2a28b,#c2836b); }
+.tu-pencil > b { display: block; position: absolute; inset: .52em 0 auto; height: .7em; background: linear-gradient(90deg,#8c8882,#f3ede4 40%,#bdbab4 80%,#827e78); border-block: .13em double #89847f; }
+
+/* A framed chalk timetable with the final place circled in red. */
+.tu-frame { width: 20.8em; padding: .52em; rotate: 1.5deg; border-radius: .15em;
+  background: repeating-linear-gradient(1deg,#67472724 0 .08em, transparent .1em .33em), linear-gradient(110deg,#8e6037,#e1b07c 30%,#a7754c 65%,#734d2e);
+}
+.tu-chalk {
+  position: relative; background: radial-gradient(ellipse at 33% 22%,#2b5149,#14352e 80%); color: #f4f2dc;
+  padding: .92em 1em 1.02em; box-shadow: inset .12em .2em .48em #0008;
+}
+.tu-chalk::after { opacity: .32; mix-blend-mode: soft-light; }
+.tu-heading { font: 1.82em/1.14 var(--script); text-align: center; margin-bottom: .22em; rotate: -2deg; }
+.tu-row { display: grid; grid-template-columns: 29% 32% 39%; text-align: center; }
+.tu-row > span { padding-block: .35em; border-bottom: 1px solid #eff3df88; }
+.tu-row > span + span { border-left: 1px solid #eff3df88; }
+.tu-row:nth-child(2) { font-weight: 600; color: #f8e5ad; }
+.tu-row .tu-swap { position: relative; }
+.tu-row .tu-swap > :last-child::before {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 4.6em; height: 1.91em;
+  border: .15em solid #7A78FE; border-radius: 48% 54% 52% 44%; transform: translate(-50%,-50%) rotate(-7deg);
+}
+.tu-written { font: 1.53em/1.2 var(--script); text-align: center; rotate: -3deg; padding-top: .27em; }
+.tu-chalk-stick { position: absolute; bottom: 0; left: 1.5em; width: 2.42em; height: .35em; background: linear-gradient(#fffcf0,#d9d6ce 55%,#a2a195); border-radius: .08em; rotate: 2deg; }
+.tu-duster { position: absolute; bottom: 0; right: .86em; width: 2.9em; height: .71em; background: linear-gradient(#d5ba91,#a8875f 36%,#262b2b 40%,#363a37); border-radius: .06em; box-shadow: .12em .1em .2em #0006; }
+
+/* Duplicate receipt book, with a stub to the left of the tear line. */
+.tu-book { rotate: -2deg; background: #b4c5cc; color: var(--tu-ink); }
+.tu-book::before { content: ""; position: absolute; inset: 0; background: #cfdee6; rotate: 4deg; }
+.tu-receipt { position: relative; background: linear-gradient(100deg,#eaf1f3,#fcfcf6 86%); padding: 1.17em 1.05em 1.1em 2.66em; box-shadow: 0 .16em .27em #11243345; }
+.tu-receipt::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 1.43em;
+  background: linear-gradient(90deg,#acbeca,#dee7ed); border-right: .12em dashed #91a4ad;
+}
+.tu-serial, .tu-item { display: flex; justify-content: space-between; align-items: center; }
+.tu-serial { padding-bottom: .6em; border-bottom: .24em double; }
+.tu-serial .tu-swap { font: 1.66em/1.2 var(--serif); }
+.tu-serial > span + span { font: .83em var(--tu-print); }
+.tu-item { min-height: 2.15em; border-bottom: 1px solid #98b2c1; font-variant-numeric: tabular-nums; }
+.tu-item:nth-child(2) { min-height: 2.85em; }
+.tu-item strong { font: 600 1.4em var(--text); }
+.tu-item .tu-swap { text-align: right; }
+.tu-proof { display: flex; align-items: center; height: 3.21em; font-size: .97em; }
+.tu-seal {
+  position: absolute; bottom: .55em; right: .64em; padding: .27em .47em;
+  color: var(--tu-red); border: .18em double; border-radius: 100%; rotate: -13deg;
+  font: bold 1.65em/1 var(--tu-print); text-transform: uppercase; letter-spacing: .08em; mix-blend-mode: multiply;
+}
+.tu-scene .tu-seal[data-at] { transition: scale .21s, opacity .2s; }
+.tu-scene .tu-seal:not(.on) { scale: 1.8; }
+
+/* Wide player. Let the rows fill the paper, with room for the tilted corners. */
+@container (min-aspect-ratio: 1.18) {
+  .tu-composition { grid-template-columns: minmax(0, 17em) auto; justify-content: center; width: 100%; gap: 3.5cqw; font-size: min(2.5cqw, 4.8cqh, 19px); }
+  .tu-notes { width: 100%; }
+  .tu-composition > :is(.tu-sheet,.tu-frame,.tu-book) { font-size: min(3.04cqw, 5.16cqh); }
+  .tu-composition :is(.tu-sheet,.tu-receipt,.tu-chalk) { display: flex; flex-direction: column; min-height: 77cqh; }
+  .tu-composition .tu-chalk { min-height: 72cqh; }
+  .tu-composition :is(.tu-field,.tu-item,.tu-row) { flex-grow: 1; }
+}
+@container (max-height: 345px) {
+  .tu-composition { gap: .85em; }
+  .tu-receipt { padding-block: .87em .75em; }
+  .tu-seal { bottom: .4em; }
+  .tu-chalk { padding-block: .74em .92em; }
+  .tu-note { padding-block: .41em; }
+  .tu-field { height: 2.13em; }
+}
+.object-cover[class*="cover-tuition"] { background: radial-gradient(ellipse at 43% 38%,#2d2c29,#0d0c0b 90%); text-decoration: none; }
+.object-cover .tu-sheet, .object-cover .tu-book { font-size: min(4.5cqw,6.55cqh); }
+.object-cover .tu-frame { font-size: min(4.48cqw,6.8cqh); }
+.object-cover .tu-swap > :first-child { display: none; }
+.object-cover .tu-seal { left: 2em; right: auto; bottom: .67em; }
+.object-cover .tu-proof { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .lit [class*="cover-tuition"] > :first-child { animation: tu-place .76s var(--ease) both; }
+  @keyframes tu-place { from { translate: 0 8%; scale: 1.09; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tu-scene [data-at] { transition: none !important; }
+}

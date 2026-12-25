@@ -1,0 +1,102 @@
+/* All dimensions come from the available stage, including on short phones. */
+.sg-stage { display: grid; place-items: center; color: white; }
+.sg-sample { position: absolute; right: 0; top: 0; color: #dedede; font: 400 12px/1.2 var(--text); z-index: 1; }
+.sg-set { display: grid; width: 19.5em; align-items: center; margin-top: 16px; gap: 1.42em; font-size: min(4.87cqw, 4.2cqh, 21px); }
+.sg-status { display: grid; align-items: center; }
+.sg-status > * { grid-area: 1/1; }
+.sg-status .rv { transition: transform .52s var(--e), opacity .19s; }
+.sg-line { text-align: center; font-weight: 500; }
+.sg-msg { width: fit-content; line-height: 1.3; padding: .59em .81em; background: #373739; color: white; border-radius: .95em .95em .95em .22em; }
+.sg-sent { justify-self: end; background: #11543f; border-radius: .95em .95em .22em .95em; }
+.sg-msg .i { width: 1.12em; height: .96em; color: #98d9ff; vertical-align: -.2em; display: inline-block; margin-left: .54em; }
+.sg-stock { color: #24241e; position: relative; }
+.sg-stock::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' d='M0 0h128v128H0z' filter='url(%23s)'/%3E%3C/svg%3E"); opacity: .18; mix-blend-mode: multiply; pointer-events: none; }
+
+/* Wire-bound sheet. Each loop runs through the punched top margin. */
+.sg-sheet { rotate: -2deg; width: 100%; background: #fbfaf4; padding: 1.36em 1.28em 1em; box-shadow: 0 .17em #d5d0c9, 0 .24em #ece8dd, 0 .68em 1.18em #0007; }
+.sg-loops { position: absolute; inset: .48em 1em auto; display: flex; justify-content: space-around; }
+.sg-loops i { position: relative; display: block; width: .43em; height: .43em; background: #282623; border-radius: 50%; }
+.sg-loops i::after { content: ""; position: absolute; top: -.92em; left: .08em; width: .26em; height: 1.16em; border-radius: .24em; background: linear-gradient(90deg,#62615c,#d5d4cf,#797973); box-shadow: .11em .05em .13em #0006; }
+.sg-day, .sg-last, .sg-pricing, .sg-limit { display: flex; align-items: baseline; justify-content: space-between; }
+.sg-day { font-size: .88em; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.sg-date { padding: .35em 0 .25em; border-bottom: .064em solid; font: 400 1.96em/1.22 var(--serif); }
+.sg-hour { display: grid; grid-template-columns: 28% 72%; align-items: center; border-bottom: .06em solid #b5b3aa; font-size: 1.11em; line-height: 1.15; color: #4e4d49; }
+.sg-hour > * { padding: .56em .78em; border-left: .06em solid #b5b3aa; color: #201f1a; }
+.sg-entry { display: grid; align-items: center; }
+.sg-entry span, .sg-entry b { grid-area: 1/1; width: fit-content; }
+.sg-old { position: relative; }
+.sg-old::after { content: ""; position: absolute; top: 53%; left: -6%; width: 112%; height: .12em; background: #02005C; rotate: -7deg; transform-origin: left; scale: 0 1; transition: scale .45s; }
+.sg-old.on::after { scale: 1; }
+.sg-new { color: #02005F; clip-path: inset(0 100% 0 0); transition: clip-path .82s; }
+.sg-new.on, .cover-salonday .sg-new { clip-path: inset(0); }
+.sg-slot:has(.sg-new.on) .sg-old, .cover-salonday .sg-old { opacity: 0; }
+
+/* A graphite membership pass. The gym's weight plate is printed into the card. */
+.stage-box:has(.sg-gym), .cover-gympass { background: radial-gradient(ellipse at 44% 37%,#fbfbf9,#dededb 78%,#cacac7); }
+.sg-gym .sg-sample, .sg-gym .sg-line { color: #272725; }
+.sg-gym .sg-set { font-size: min(4.87cqw,4.65cqh,24px); margin-top: 2.65em; }
+.sg-pass { position: relative; width: 100%; aspect-ratio: 1.585; border-radius: .78em; color: #fff; background: linear-gradient(134deg,#343538,#121315 60%); box-shadow: 0 .13em #070708, .16em .59em .89em #12121242; isolation: isolate; rotate: 2deg; }
+.sg-slot-hole { position: absolute; width: 3.6em; height: .54em; border-radius: .35em; top: .7em; left: 50%; translate: -50%; background: #e9e9e7; box-shadow: inset 0 .13em .09em #0009; }
+.sg-slot-hole::before { content: ""; position: absolute; bottom: .04em; width: 2.9em; height: 35em; left: .35em; background: repeating-linear-gradient(0deg,#1d1e20 0 .07em,#353538 .07em .115em); border-inline: .18em solid #252629; box-shadow: .13em .14em .32em #0004; border-radius: 0 0 .22em .22em; }
+.sg-weight { position: absolute; width: 37%; right: 3%; top: 9%; color: #656569; stroke: currentColor; fill: none; stroke-width: 3; z-index: -1; }
+.sg-weight text { stroke: none; fill: currentColor; font-size: 20px; font-weight: 700; }
+.sg-member { position: absolute; top: 11%; left: 7%; font: 700 2.8em/1 var(--text); letter-spacing: -.045em; text-transform: uppercase; }
+.sg-member span { display: block; margin-top: .18em; font-size: .42em; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.sg-number { position: absolute; left: 7%; bottom: 33%; font: 500 .83em/1.25 var(--text); letter-spacing: .14em; text-transform: uppercase; color: #dfdfdf; }
+.sg-limit { position: absolute; inset: auto 0 0; height: 26%; padding: 0 7%; background: #f9f8f4; border-radius: 0 0 .78em .78em; color: #161614; align-items: center; }
+.sg-roller { height: 1.28em; overflow: hidden; text-align: right; font-size: 1.27em; font-weight: 700; }
+.sg-roller span { display: block; line-height: 1.28; transition: transform .72s var(--e); }
+.sg-roller span:last-child { color: #02005D; }
+.sg-roller.on span, .cover-gympass .sg-roller span { transform: translateY(-100%); }
+
+/* A visit record and a folded voucher, printed on opposite sides of the crease. */
+.sg-offer .sg-set { font-size: min(4.84cqw,3.98cqh,20px); }
+.sg-fold { width: 100%; rotate: 2deg; position: relative; filter: drop-shadow(0 .66em .72em #0007); }
+.sg-visit { padding: 1.25em 1.32em 1.5em; background: #f0dfce; }
+.sg-last { font-size: .92em; border-bottom: 1px solid #886e5b; padding-bottom: .55em; }
+.sg-visit-line { margin-top: .94em; font: 400 1.38em/1.4 var(--serif); }
+.sg-shears { position: absolute; width: 25%; color: #4c3729; right: 6%; bottom: 15%; rotate: -20deg; }
+.sg-insert { text-align: center; background: linear-gradient(#e5dcd0,#fffbf5 .55em); padding: .84em 1.32em 1.25em; border-top: .09em dashed #927e6b; }
+.sg-saving { color: #020057; font: 400 2.87em/1.24 var(--serif); letter-spacing: -.04em; }
+.sg-pricing { margin: .52em 0 .65em; border-bottom: 1px solid #b7aa9e; padding-bottom: .64em; font-size: 1.06em; }
+.sg-pricing s { color: #625950; }
+.sg-pricing b { margin-left: .2em; font-size: 1.32em; }
+.sg-valid { font-size: .9em; }
+.sg-offer .sg-fold { translate: 0 24%; transition: translate .75s var(--e); }
+.sg-offer .sg-fold.on { translate: 0; }
+.sg-offer .sg-insert { transform-origin: center top; transform: perspective(35em) rotateX(96deg); transition: transform .86s var(--e); backface-visibility: hidden; }
+.sg-offer .sg-fold.on .sg-insert { transform: perspective(35em) rotateX(0); }
+
+.sg-offer .sg-status { transition: translate .75s var(--e); }
+.sg-offer .sg-fold:not(.on) + .sg-status { translate: 0 -4.7em; }
+@container (max-height: 350px) {
+  .sg-stage .sg-set { gap: 1em; }
+  .sg-diary .sg-sheet { padding-bottom: .6em; }
+  .sg-diary .sg-hour > * { padding-block: .44em; }
+  .sg-diary .sg-set { font-size: min(4.87cqw,4.42cqh); margin-top: 24px; }
+  .sg-offer .sg-set { font-size: min(4.84cqw,4.55cqh); }
+  .sg-offer .sg-visit { padding-block: .74em 1em; }
+  .sg-offer .sg-visit-line { margin-top: .58em; }
+  .sg-offer .sg-insert { padding-block: .58em .62em; }
+  .sg-offer .sg-saving { line-height: 1.16; }
+  .sg-offer .sg-pricing { margin: .36em 0 .44em; padding-bottom: .47em; }
+  .sg-offer .sg-fold:not(.on) + .sg-status { translate: 0 -3.4em; }
+}
+
+/* Same objects on the shelf. */
+:is(.cover-salonday,.cover-gympass,.cover-salonvisit) { display: grid; place-items: center; text-decoration: none; }
+.cover-salonday, .cover-salonvisit { background: radial-gradient(ellipse at 44% 40%,#292825,#10100f 80%); }
+.cover-salonday .sg-sheet { width: 19.5em; font-size: min(4.62cqw, 5.38cqh); rotate: -4deg; }
+.cover-gympass .sg-pass { width: 19.5em; font-size: min(4.64cqw, 6.25cqh); rotate: -5deg; top: -.97em; }
+.cover-salonvisit .sg-fold { width: 19.5em; font-size: min(4.65cqw, 5.52cqh); rotate: -4deg; }
+.cover-salonvisit .sg-last, .cover-salonvisit .sg-pricing { margin: .34em 0; padding-bottom: .45em; }
+.cover-salonvisit .sg-visit { padding-block: .59em 1.15em; }
+.cover-salonday .sg-hour > * { padding-block: .42em; }
+@container (max-width: 186px) {
+  :is(.cover-salonday,.cover-gympass,.cover-salonvisit) .object-play { width: 26px; height: 26px; right: 4px; bottom: 4px; }
+  .cover-gympass .sg-limit { padding-right: 14%; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lit :is(.cover-salonday,.cover-gympass,.cover-salonvisit) > :first-child { animation: sg-enter .83s var(--ease) both; }
+  @keyframes sg-enter { from { transform: translateY(7%) scale(1.1); } }
+}

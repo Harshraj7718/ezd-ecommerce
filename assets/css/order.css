@@ -1,0 +1,76 @@
+/* One order, shown as a bottom sheet on phones or in the page on /order/. */
+html.order-open { overflow: hidden; }
+#order-sheet {
+  position: fixed; inset: 0; margin: auto auto 0; padding: 0;
+  width: min(100%, 500px); max-width: none; max-height: calc(100dvh - 14px);
+  background: transparent; color: var(--fg); border: none;
+  border-radius: 26px 26px 0 0; overscroll-behavior: contain;
+}
+#order-sheet::backdrop { background: rgb(0 0 0 / .68); }
+.checkout {
+  padding: 18px 20px; font: 400 16px/1.45 var(--text);
+  color: var(--fg); overflow-wrap: anywhere;
+}
+#order-sheet .checkout { padding-bottom: calc(18px + env(safe-area-inset-bottom)); border-radius: inherit; }
+.checkout-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#order-title { font: 400 30px/1.2 var(--serif); letter-spacing: normal; margin: 0; }
+.checkout-intro { color: var(--muted); margin: 6px 0 16px; font-size: 15px; }
+#order-items { border-block: 1px solid var(--line); }
+#order-items li { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+#order-items li + li { border-top: 1px solid var(--line); }
+#order-items li > span:nth-child(2) { flex: 1; }
+#order-items .catalog-art { flex: none; }
+#order-items b { display: block; font: 400 18px/1.15 var(--display); }
+#order-items small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
+#order-items label { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.checkout input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--red); cursor: pointer; margin: 0; }
+.checkout-check { display: flex; gap: 12px; align-items: center; min-height: 52px; cursor: pointer; }
+.checkout details { padding: 0; border-top: 1px solid var(--line); }
+.checkout details[open] { padding-bottom: 14px; }
+.checkout summary {
+  display: flex; align-items: center; min-height: 48px; padding: 0; gap: 6px;
+  cursor: pointer; list-style: none; font: 400 17px/1.2 var(--display);
+}
+.checkout summary::-webkit-details-marker { display: none; }
+.checkout summary span { font: 400 14px var(--text); color: var(--muted); }
+.checkout summary::after {
+  content: ""; margin: 0 6px 0 auto; width: 10px; height: 10px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg);
+}
+.checkout details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.checkout details label { display: block; font-size: 15px; margin-bottom: 6px; }
+#biz, #note, #preview {
+  display: block; width: 100%; padding: 10px 12px; color: var(--fg);
+  background: var(--panel-2); border-radius: 10px; font: 400 16px/1.45 var(--text);
+}
+#biz, #note { border: 1px solid var(--line); margin: 0; resize: vertical; }
+#biz, #preview { margin-bottom: 12px; }
+#preview { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+#copy-status { margin-left: 10px; color: var(--muted); font-size: 14px; }
+.checkout-send { padding-top: 16px; border-top: 1px solid var(--line); }
+#send { width: 100%; font-size: 17px; min-height: 50px; }
+.checkout-send p { color: var(--muted); font-size: 13px; margin-top: 10px; text-align: center; }
+#order-root > .checkout { width: min(620px, 100% - 32px); margin: 32px auto; }
+
+@media (min-width: 560px) {
+  #order-sheet { margin: auto; border-radius: 26px; max-height: calc(100dvh - 40px); }
+  .checkout { padding: 24px 28px; }
+}
+
+#order-sheet #order-items { max-height: min(31dvh, 300px); overflow-y: auto; }
+#order-sheet #order-items :focus-visible { outline-offset: -3px; }
+@media (max-width: 559px) {
+  #order-root > .checkout { margin: 16px auto; padding: 14px 16px; }
+  #order-root > .checkout #order-title { font-size: 28px; }
+  #order-items li { gap: 8px; }
+  #order-items b { font-size: 16px; }
+  #order-items .catalog-art { width: 46px; height: 46px; }
+}
+@media (max-width: 559px) and (max-height: 639px) {
+  #order-root > .checkout { margin-block: 8px; padding-block: 12px; }
+  .checkout-intro { margin-bottom: 9px; }
+  .checkout-check, .checkout summary { min-height: 44px; }
+  #order-items li { padding-block: 8px; }
+  .checkout-send { padding-top: 10px; }
+  #send { min-height: 44px; }
+}

@@ -15,15 +15,17 @@ window.EZD = {
     { id: "ecommerce",  sign: "Shop", name: "E-commerce",  open: true  },
     { id: "restaurant", sign: "Food", name: "Restaurants", open: false },
     { id: "clinic",     sign: "Care", name: "Clinics",     open: false },
-    { id: "realestate", sign: "Homes", name: "Real estate", open: false }
+    { id: "realestate", sign: "Homes", name: "Real estate", open: false },
+    { id: "salons", sign: "Salon or gym", name: "Salons and gyms", open: false },
+    { id: "coaching", sign: "Coaching or tuition", name: "Coaching and tuition", open: false }
   ],
 
   // Demo colours, all from the red theme: [background, deep shade, text on background, label colour]
   colors: {
-    red:    ["#010042", "#010022", "#0A0A0A", "#010028"],
-    flame:  ["#020063", "#01002D", "#0A0A0A", "#010028"],
-    amber:  ["#020177", "#01002F", "#0A0A0A", "#010028"],
-    silver: ["#E6E6E9", "#010030", "#0A0A0A", "#010028"]
+    red:    ["#010042", "#010022", "#FFFFFF", "#010042"],
+    flame:  ["#020063", "#01002D", "#0A0A0A", "#01002D"],
+    amber:  ["#020177", "#01002F", "#0A0A0A", "#01002F"],
+    silver: ["#E6E6E9", "#010042", "#0A0A0A", "#010042"]
   },
 
   products: [
@@ -35,34 +37,66 @@ window.EZD = {
       line: "Answers customers, shows products and takes the order on WhatsApp.",
       before: "Messages wait until morning. By then the customer has bought from someone else.",
       after: "Every message gets a reply straight away, day or night.",
-      need: "Your product list, prices and delivery rules",
+      need: "Your WhatsApp account, product photos, live stock, prices, matching items, payment options and delivery times",
       get: "An assistant on your WhatsApp that talks, sells and passes orders to you",
-      beats: ["A customer asks a question at 11:40 pm", "The AI checks stock and replies", "You wake up to a confirmed order"],
-      scene: "chat",
+      beats: ["A customer asks a question at 11:40 pm", "The AI checks stock and offers the full set", "You wake up to a confirmed order"],
+      scene: "shopChat",
       demo: {
-        title: "Your shop", sub: "Replies day and night", clock: [11, 40],
-        msgs: [
-          ["c", "Hi, do you have this red kurta in size M?"],
-          ["a", "Yes, size M is available. It costs ₹899 and arrives in 3 days.", "kurta"],
-          ["c", "Can I pay cash on delivery?"],
-          ["a", "Yes, you can. Please send your address and I'll book the order."],
-          ["c", "Flat 12, Andheri West, Mumbai"],
-          ["a", "Order confirmed. 1 red kurta, size M, ₹899, cash on delivery."]
-        ],
-        acts: [[1900, "Understood the question"], [2700, "Checked stock: 14 left"], [6000, "Checked the payment rule"], [10200, "Saved the order"]]
+        question: "Got the grey zip hoodie in L?",
+        reply: "Yes. ₹2,499 in L, delivered in 3 days.",
+        offer: "Matching sweats are ₹1,999. Want both?",
+        answer: "Yes, both in L. Cash on delivery.",
+        saved: "Order confirmed · ₹4,498"
       }
     },
     {
-      id: "product-photo", sign: "Photo", industry: "ecommerce", name: "Product Photography",
-      color: "silver", icon: "camera", price: null, days: null,
-      problem: "A photoshoot costs too much for every new product",
-      line: "Turns one phone photo into clean, ready-to-post product pictures.",
-      before: "Book a studio, a model and a photographer for every new design.",
-      after: "Click one photo on your phone and get a full set of pictures.",
-      need: "One clear phone photo of each product",
-      get: "Studio, festive, outdoor and close-up pictures",
-      beats: ["You click one photo on your phone", "The AI builds new backgrounds and light", "You get a full set of product pictures"],
-      scene: "photo", demo: {}
+      id: "outfit-builder", sign: "Fit", industry: "ecommerce", name: "Outfit Builder",
+      color: "flame", icon: "outfit", price: null, days: null,
+      problem: "Shoppers buy one thing and leave",
+      line: "Builds a full outfit around what the shopper likes.",
+      aliases: ["Complete the look", "Style a hoodie", "Matching clothes", "Cross-sell"],
+      before: "Someone likes a hoodie but has to hunt for trousers and shoes to match.",
+      after: "They see a matching outfit in stock, check the total and choose whether to add all three items.",
+      need: "Your catalogue, prices, live stock, product photos, matching rules and access to the shopping cart",
+      get: "An outfit suggestion with item prices and a button to add the whole look",
+      beats: ["A shopper picks a hoodie", "Matching sweats and sneakers appear", "The shopper adds the full outfit"],
+      scene: "outfit",
+      demo: {
+        question: "What goes with this hoodie?",
+        items: [
+          ["Grey hoodie", 2499, "hoodie-cut"],
+          ["Black sweatpants", 1999, "sweats-cut"],
+          ["White sneakers", 1499, "sneaker-cut"]
+        ]
+      }
+    },
+    {
+      id: "drop-alerts", sign: "Drops", industry: "ecommerce", name: "Drop Alerts",
+      color: "red", icon: "bell", price: null, days: null,
+      problem: "New stock lands and nobody knows",
+      line: "Tells shoppers who signed up the moment a drop goes live.",
+      aliases: ["New arrivals", "Stock alerts", "Product launch", "Restock notifications"],
+      before: "A shopper asks when a jacket will arrive. You have to find their message again on launch day.",
+      after: "Shoppers who opted in get a WhatsApp alert when the jacket goes live. Stock updates when a shopper confirms an order.",
+      need: "Sign-ups with WhatsApp consent, live stock, your drop times and access to save orders",
+      get: "WhatsApp alerts for new drops and an order record for each confirmed purchase",
+      beats: ["A shopper opts in to alerts", "The jacket goes live at 7 pm", "The shopper confirms a size M"],
+      scene: "launchAlert",
+      demo: { photo: "camo-shop.jpg", time: "7 pm", stock: 12, size: "M" }
+    },
+    {
+      id: "instagram-dm", sign: "DM", industry: "ecommerce", name: "Instagram DM Seller",
+      color: "red", icon: "camera", price: null, days: null,
+      problem: "People comment price and disappear",
+      line: "Answers a price question in a direct message and takes the order.",
+      aliases: ["Instagram comments", "Price in DM", "Instagram seller", "Social selling"],
+      before: "A shopper asks for a price under a post and waits for you to see it.",
+      after: "They get the price privately, choose an available size and confirm their order.",
+      need: "Your Instagram business account, product posts, prices, live stock and order system",
+      get: "Replies to product questions and a record of each confirmed order",
+      beats: ["A shopper comments on a post", "They get the price in a DM", "They confirm the size and order"],
+      scene: "directSale",
+      demo: { post: "Pink hoodie", photo: "pink-shop.jpg", price: "₹2,499", size: "M" }
     },
     {
       id: "cart-recovery", sign: "Cart", industry: "ecommerce", name: "Cart Recovery",
@@ -71,79 +105,27 @@ window.EZD = {
       line: "Reminds customers about their cart and helps them finish the order.",
       before: "The customer leaves. You never find out why.",
       after: "A polite reminder goes out and any doubt gets answered.",
-      need: "Access to your store's cart details and offer rules",
+      need: "Carts, payment updates, WhatsApp consent, your size chart and exchange rules",
       get: "Automatic follow-ups on the carts people left behind",
       beats: ["A customer leaves without paying", "The AI sends a friendly reminder", "The customer comes back and pays"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Cart reminder",
-        msgs: [
-          ["n", "Riya left 1 item in the cart"],
-          ["a", "Hi Riya, your white sneakers are still in your cart. Any question before you order?", "shoe"],
-          ["c", "Will size 6 fit me? I wear 37"],
-          ["a", "Yes, 37 is size 6. If it doesn't fit, exchange is free for 7 days."],
-          ["c", "Ok great, ordering now"],
-          ["n", "Payment received: ₹1,499"]
-        ],
-        acts: [[1400, "Noticed the empty checkout"], [2200, "Waited, then sent one reminder"], [6000, "Checked the size chart"], [9600, "Marked the cart as recovered"]]
-      }
+      scene: "basket",
+      demo: { item: "White sneakers", price: "₹1,499", size: "6" }
     },
     {
-      // Hidden from the site. To bring it back: show one finished ad with someone really using the cream, then delete "hide: true".
-      hide: true,
-      id: "ugc-ads", sign: "Video", industry: "ecommerce", name: "UGC Ad Generator",
-      color: "flame", icon: "video", price: null, days: null,
-      problem: "I need new video ads every week",
-      line: "Makes short, creator-style video ads from your product details.",
-      before: "Find creators, send samples, wait for the video, then ask for changes.",
-      after: "Share the product and get several ad versions to choose from.",
-      need: "Product photos and the main benefits",
-      get: "Short vertical video ads with different openings to test",
-      beats: ["You share the product and its benefits", "The AI writes and creates the video", "You get versions to test as ads"],
-      scene: "reel",
+      id: "size-finder", sign: "Size", industry: "ecommerce", name: "Size Finder",
+      color: "silver", icon: "ruler", price: null, days: null,
+      problem: "People ask about size, then don't buy",
+      line: "Suggests a size from your chart and the fit the shopper wants.",
+      aliases: ["Size guide", "Size chart", "Sizing help", "Loose fit", "What size should I buy?"],
+      before: "Someone who usually wears M wants a loose hoodie but can't tell which size to buy.",
+      after: "They see a suggested size in stock, the garment measurement and a button to add it to their cart.",
+      need: "Your size chart, live stock, exchange rules and access to the shopping cart",
+      get: "A size suggestion based on the shopper's usual size, preferred fit and your measurements",
+      beats: ["The shopper usually wears M", "They choose a loose fit", "They add the hoodie in L"],
+      scene: "measure",
       demo: {
-        lines: [["Opening", "My skin felt dry every winter."], ["Product", "Then I tried this face cream."], ["Ending", "Get yours today."]],
-        hooks: ["Opens with a problem", "Opens with a question", "Opens with the product"]
-      }
-    },
-    {
-      id: "sales-analytics", sign: "Sales", industry: "ecommerce", name: "Sales & Analytics",
-      color: "amber", icon: "chart", price: null, days: null,
-      problem: "I don't know why sales went up or down",
-      line: "Ask about your sales in normal words and get a clear answer.",
-      before: "Open five reports, export to Excel, still guess the reason.",
-      after: "Ask one question and read one simple answer.",
-      need: "Access to your sales and stock data",
-      get: "Daily numbers, reasons and what to do next",
-      beats: ["You ask a question in normal words", "The AI reads your sales data", "You get the reason and the next step"],
-      scene: "chart",
-      demo: {
-        q: "Why were sales low on Thursday?",
-        bars: [["Mon", 62], ["Tue", 70], ["Wed", 74], ["Thu", 31], ["Fri", 68], ["Sat", 92], ["Sun", 86]], low: 3,
-        a: "Your best seller, the red kurta in M, was out of stock from 2 pm.",
-        todo: "Order 40 pieces in M before Saturday", why: "Size M: 40 sold last week, 0 in stock now"
-      }
-    },
-    {
-      id: "competitor-ads", sign: "Rivals", industry: "ecommerce", name: "Competitor Ad Intelligence",
-      color: "red", icon: "eye", price: null, days: null,
-      problem: "I want to know what ads my competitors run",
-      line: "Watches competitor ads and tells you what they are pushing.",
-      before: "Scroll social media for hours and take screenshots.",
-      after: "Get a short summary of what changed and ideas you can use.",
-      need: "Names of the brands you compete with",
-      get: "A regular report on their ads, offers and new angles",
-      beats: ["You give us the brand names", "The AI watches their public ads", "You get a summary with ideas"],
-      scene: "board",
-      demo: {
-        title: "Ads found this week",
-        rows: [
-          ["video", "Brand A", "Video ad, festive sale", "Reading", "Running 9 days"],
-          ["camera", "Brand B", "Photo ad, free shipping", "Reading", "Running 14 days"],
-          ["video", "Brand C", "Customer review video", "Reading", "Running 41 days"],
-          ["tag", "Brand A", "Buy 2 get 1", "Reading", "Stopped at 6 days"]
-        ],
-        note: "Brand C's review video has run for 41 days, the longest of the four. Try one for your top product."
+        photo: "hoodie-cut", usual: "M", fit: "Loose fit", suggested: "L",
+        chest: { M: 112, L: 118, XL: 124 }
       }
     },
     {
@@ -153,22 +135,24 @@ window.EZD = {
       line: "Handles price offers for you and never goes below your limit.",
       before: "The same bargaining, message after message, all day.",
       after: "The AI replies to offers inside the limits you set.",
-      need: "Your lowest price and discount rules",
+      need: "Your catalogue, stock, minimum prices, discounts, delivery fees and dispatch cutoffs",
       get: "Offers answered, deals closed, and nothing sold below your limit",
       beats: ["A buyer asks for a lower price", "The AI checks the limit you set", "The deal closes at a price you like"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Offer desk",
-        msgs: [
-          ["c", "Can you give 2 bags for ₹2,000?"],
-          ["a", "For 2 bags the best I can do is ₹2,200, with free delivery.", "bag"],
-          ["c", "Make it ₹2,150?"],
-          ["a", "₹2,200 is our best price for two. I can ship today if you confirm."],
-          ["c", "Ok, done"],
-          ["n", "Deal closed at ₹2,200"]
-        ],
-        acts: [[1900, "Read the offer: ₹2,000"], [2700, "Checked your limit: ₹2,200"], [6000, "Stayed inside the limit"], [9600, "Closed the deal"]]
-      }
+      scene: "bargain",
+      demo: { item: "Two handbags", offer: "₹2,000", limit: "₹2,200" }
+    },
+    {
+      id: "product-photo", sign: "Photo", industry: "ecommerce", name: "Product Photography",
+      color: "silver", icon: "camera", price: null, days: null,
+      problem: "A photoshoot costs too much for every new product",
+      line: "Turns one phone photo into clean, ready-to-post product pictures.",
+      before: "Book a studio, a model and a photographer for every new design.",
+      after: "Click one photo on your phone and get a full set of pictures.",
+      need: "One clear phone photo of each product",
+      get: "Studio, street, drop-day and close-up pictures",
+      beats: ["You click one photo on your phone", "The AI builds new backgrounds and light", "You get a full set of product pictures"],
+      scene: "studio",
+      demo: { shots: ["White", "Soft grey", "Black", "Detail"] }
     },
     {
       id: "social-media", sign: "Social", industry: "ecommerce", name: "Social Media Marketing",
@@ -177,14 +161,56 @@ window.EZD = {
       line: "Plans, writes and schedules your posts. You just approve.",
       before: "Post once, get busy, then go silent for three weeks.",
       after: "A full week is ready in one go and waits for your yes.",
-      need: "Your brand details and product photos",
+      need: "Your brand details, approved photos, offers, customer quotes and access to schedule posts",
       get: "A weekly plan with captions and pictures",
-      beats: ["You share your products and style", "The AI fills your week with posts", "You read them, approve, and they go out on time"],
-      scene: "calendar",
-      demo: { posts: [["Mon", "New arrival", "red"], ["Tue", "Styling tip", "amber"], ["Wed", "Review", "silver"], ["Thu", "Behind the scenes", "flame"], ["Fri", "Weekend offer", "red"], ["Sat", "Reel", "amber"]], open: { post: 4, text: "Two red handbags for ₹2,200, this Saturday and Sunday only. Free delivery. Message us to order yours." } }
+      beats: ["You share your products and style", "The AI fills your week with posts", "You approve and they go out on time"],
+      scene: "feed",
+      demo: {
+        posts: [["Mon", "hoodie-shop"], ["Tue", "shoe"], ["Wed", "folded"], ["Thu", "kurta-shop"], ["Fri", "bag"], ["Sat", "camo-shop.jpg"]],
+        caption: "This weekend, get free delivery on two red handbags."
+      }
     },
     {
-      id: "seo-audit", sign: "Search", industry: "ecommerce", name: "SEO Audit",
+      id: "marketplace-listing", sign: "Listing", industry: "ecommerce", name: "Marketplace Listing",
+      color: "amber", icon: "list", price: null, days: null,
+      problem: "Listing products one by one takes forever",
+      line: "Writes the title, points and details for your online listings.",
+      before: "Type the same details again for every marketplace.",
+      after: "Give a photo and a few words. The listing writes itself.",
+      need: "A product photo, fabric, fit, sizes and the care instructions you checked on the label",
+      get: "Complete listings ready to check and upload",
+      beats: ["You give a photo and a few words", "The AI writes the full listing", "You check it and upload"],
+      scene: "catalogue",
+      demo: {
+        input: "Red cotton kurta, M to XXL. I checked the label: machine wash.",
+        title: "Women's Red Printed Cotton Kurta, M to XXL",
+        points: ["Printed cotton in red", "Sizes M, L, XL and XXL", "Machine washable"]
+      }
+    },
+    {
+      id: "lead-generation", hidden: true, sign: "Leads", industry: "ecommerce", name: "Lead Generation",
+      color: "silver", icon: "users", price: null, days: null,
+      problem: "I need more people to sell to",
+      line: "Finds likely buyers and sorts them so you call the best ones first.",
+      before: "Buy a random list and call everyone on it.",
+      after: "Start your day with a short list of good matches.",
+      need: "Your ideal buyer profile and access to buyer enquiries and shop details",
+      get: "A sorted list of leads with the reason each one fits",
+      beats: ["You describe your ideal customer", "The AI finds and scores matches", "You call the best leads first"],
+      scene: "board",
+      demo: {
+        title: "Boutiques that may buy wholesale",
+        rows: [
+          ["users", "Store in Jaipur", "22 Dec · “Need 80 cotton kurtas”", "Checking", "Top match"],
+          ["users", "Boutique in Pune", "Sells cotton kurtas", "Checking", "Good match"],
+          ["users", "Boutique in Indore", "Two ethnic wear shops", "Checking", "Good match"],
+          ["users", "Shop in Nagpur", "Sells footwear only", "Checking", "Not a match"]
+        ],
+        note: "Call Jaipur first. The buyer asked for 80 kurtas."
+      }
+    },
+    {
+      id: "seo-audit", hidden: true, sign: "Search", industry: "ecommerce", name: "SEO Audit",
       color: "flame", icon: "search", price: null, days: null,
       problem: "My website doesn't show up on Google",
       line: "Checks your website and lists what to fix, in order.",
@@ -192,41 +218,47 @@ window.EZD = {
       after: "A clear list, starting with the fixes that matter most.",
       need: "Your website address",
       get: "A score, a list of problems and how to fix each one",
-      beats: ["You give us your website address", "The AI checks every page", "You get a fix list, with the words ready to use"],
+      beats: ["You give us your website address", "The AI checks every page", "You get a fix list, biggest first"],
       scene: "audit",
-      demo: { score: 58, rows: [["12 pages have no title", "Fix first"], ["Pictures load slowly", "Fix second"], ["8 links are broken", "Fix third"], ["Mobile view is good", "All good"]],
-        page: ["Red cotton kurta page", "Title now: empty", "Red Cotton Kurta for Women, M to XXL | Your Shop"] }
-    },
-    {
-      id: "lead-generation", sign: "Leads", industry: "ecommerce", name: "Lead Generation",
-      color: "silver", icon: "users", price: null, days: null,
-      problem: "I need more people to sell to",
-      line: "Finds likely buyers and sorts them so you call the best ones first.",
-      before: "Buy a random list and call everyone on it.",
-      after: "Start your day with a short list of good matches.",
-      need: "Who your ideal customer is",
-      get: "A sorted list of leads with the reason each one fits",
-      beats: ["You describe your ideal customer", "The AI finds and scores matches", "You call the best leads first"],
-      scene: "board",
       demo: {
-        title: "Boutiques that may buy wholesale",
-        rows: [
-          ["users", "Store in Jaipur", "22 Dec: “Need a supplier for 200 cotton kurtas”", "Checking", "Strong match"],
-          ["users", "Boutique in Pune", "Sells cotton kurtas", "Checking", "Good match"],
-          ["users", "Shop in Nagpur", "Sells footwear only", "Checking", "Not a match"],
-          ["users", "Boutique in Indore", "Two branches", "Checking", "Good match"]
-        ],
-        note: "3 good leads are ready. Start with Jaipur: they are asking for a supplier now."
+        score: 58, rows: [["12 pages have no title", "Fix first"], ["Pictures load slowly", "Fix next"], ["8 links are broken", "Fix next"], ["Mobile view is good", "All good"]],
+        page: "/red-cotton-kurta", suggestedTitle: "Red Cotton Kurta for Women | M to XXL"
       }
     },
     {
-      id: "order-management", sign: "Orders", industry: "ecommerce", name: "Order Management",
+      id: "cod-check", sign: "Cash", industry: "ecommerce", name: "COD Confirmation",
+      color: "silver", icon: "cash", price: null, days: null,
+      problem: "Cash on delivery parcels keep coming back",
+      line: "Asks buyers to confirm cash on delivery orders before you ship.",
+      before: "You pay to send the parcel, then pay again to bring it back.",
+      after: "You see which buyers confirmed, asked for changes or haven’t replied.",
+      need: "Access to edit new orders, your pricing and COD rules, and WhatsApp consent at checkout",
+      get: "A list of COD orders confirmed by the customer",
+      beats: ["A cash on delivery order comes in", "The AI checks the order and address", "You pack only what is confirmed"],
+      scene: "parcel",
+      demo: { item: "Red handbag", address: "Kothrud, Pune", price: 1100 }
+    },
+    {
+      id: "returns", sign: "Swap", industry: "ecommerce", name: "Returns & Exchange",
+      color: "flame", icon: "repeat", price: null, days: null,
+      problem: "Every size exchange takes ten messages",
+      line: "Handles returns and size exchanges by your rules.",
+      before: "Long chats about size, pickup and refund, one customer at a time.",
+      after: "The customer gets an answer and the pickup gets booked.",
+      need: "Orders with delivery dates and addresses, your returns policy, live stock and courier booking access",
+      get: "Exchanges sorted, with a list you can check",
+      beats: ["A customer wants a different size", "The AI checks your rules and stock", "The pickup is booked"],
+      scene: "exchange",
+      demo: { item: "Red cotton kurta", from: "M", to: "L", pickup: "Tomorrow, 10 am to 1 pm" }
+    },
+    {
+      id: "order-management", hidden: true, sign: "Orders", industry: "ecommerce", name: "Order Management",
       color: "red", icon: "box", price: null, days: null,
       problem: "Orders from different places get mixed up",
       line: "Brings all orders into one list and updates customers by itself.",
       before: "Orders in WhatsApp, the website and a notebook.",
       after: "One list. Everyone knows what to pack today.",
-      need: "The places you receive orders from",
+      need: "Access to incoming orders, buyer messages, packing updates and dispatch controls",
       get: "One order list, automatic updates and alerts for problems",
       beats: ["Orders come in from everywhere", "The AI sorts and updates each one", "You see one clean list"],
       scene: "board",
@@ -238,35 +270,17 @@ window.EZD = {
           ["box", "Order 1043", "From marketplace", "New", "Address missing"],
           ["chat", "Order 1044", "From WhatsApp", "New", "Packed"]
         ],
-        note: "Order 1043: dispatch on hold until the buyer replies. We have asked for the address, so you don't need to do anything yet."
+        note: "Order 1043 · Address requested. Dispatch on hold until the buyer replies."
       }
     },
     {
-      id: "marketplace-listing", sign: "Listing", industry: "ecommerce", name: "Marketplace Listing",
-      color: "amber", icon: "list", price: null, days: null,
-      problem: "Listing products one by one takes forever",
-      line: "Writes the title, points and details for your online listings.",
-      before: "Type the same details again for every marketplace.",
-      after: "Give a photo and a few words. The listing writes itself.",
-      need: "A photo and basic product details",
-      get: "Complete listings ready to check and upload",
-      beats: ["You give a photo and a few words", "The AI writes the full listing", "It asks you when it is not sure"],
-      scene: "listing",
-      demo: {
-        input: "red cotton kurta, M to XXL",
-        title: "Women's Red Printed Cotton Kurta, Regular Fit, 3/4 Sleeve",
-        points: ["Soft, breathable cotton for daily wear", "Sizes M, L, XL and XXL", "Machine washable"],
-        ask: { before: 2, q: "Does the wash label say machine wash?" }
-      }
-    },
-    {
-      id: "price-monitoring", sign: "Prices", industry: "ecommerce", name: "Supplier & Price Monitoring",
+      id: "price-monitoring", hidden: true, sign: "Prices", industry: "ecommerce", name: "Supplier & Price Monitoring",
       color: "red", icon: "scale", price: null, days: null,
       problem: "Supplier prices change and I find out late",
       line: "Tracks supplier prices and tells you when one goes up or down.",
       before: "You notice the new price after placing the order.",
       after: "You get an alert the day it changes.",
-      need: "Your supplier list and the items you buy",
+      need: "Your supplier quotes, the items you buy and access to price updates",
       get: "Price alerts and a simple comparison",
       beats: ["You share suppliers and items", "The AI checks their prices", "You hear about changes the same day"],
       scene: "board",
@@ -282,394 +296,421 @@ window.EZD = {
       }
     },
     {
-      id: "cod-check", sign: "Cash", industry: "ecommerce", name: "COD Confirmation",
-      color: "silver", icon: "cash", price: null, days: null,
-      problem: "Cash on delivery parcels keep coming back",
-      line: "Confirms every cash on delivery order before you ship it.",
-      before: "You pay to send the parcel, then pay again to bring it back.",
-      after: "Orders get a yes, a change or a cancel before the parcel leaves.",
-      need: "Your new orders with permission to edit them, COD rules and a yes to WhatsApp at checkout",
-      get: "A list of COD orders confirmed by the customer",
-      beats: ["A cash on delivery order comes in", "The AI checks the order and address", "You pack only what is confirmed"],
-      scene: "chat",
+      id: "sales-analytics", hidden: true, sign: "Sales", industry: "ecommerce", name: "Sales & Analytics",
+      color: "amber", icon: "chart", price: null, days: null,
+      problem: "I don't know why sales went up or down",
+      line: "Ask about your sales in normal words and get a clear answer.",
+      before: "Open five reports, export to Excel, still guess the reason.",
+      after: "Ask one question and read one simple answer.",
+      need: "Access to your sales and stock data",
+      get: "Daily numbers, reasons and what to do next",
+      beats: ["You ask a question in normal words", "The AI reads your sales data", "You get the reason and the next step"],
+      scene: "chart",
       demo: {
-        title: "Your shop", sub: "Order check", clock: [5, 20],
-        msgs: [
-          ["n", "New cash order: 2 red handbags, ₹2,200"],
-          ["a", "Hi Kavya, please check your order: 2 bags, ₹2,200, cash on delivery to Kothrud, Pune. Shall we send it?", "bag"],
-          ["c", "Only 1 please. And it is flat 304"],
-          ["a", "Changed to 1 bag, ₹1,100, to flat 304, Kothrud, Pune. Shall we send it?"],
-          ["c", "Yes send"],
-          ["n", "Confirmed by customer: 1 bag, ₹1,100"]
-        ],
-        acts: [[900, "Saw the new cash order"], [3694, "Asked before packing"], [8423, "Fixed the order and address"], [11677, "Marked it confirmed"]]
+        q: "Why were sales low on Thursday?",
+        bars: [["Mon", 62], ["Tue", 70], ["Wed", 74], ["Thu", 31], ["Fri", 68], ["Sat", 92], ["Sun", 86]], low: 3,
+        a: "The red kurta in size M sold out at 2 pm.",
+        todo: "Size M sold 40 last week. Stock now 0. Reorder 40 for one week."
       }
     },
     {
-      id: "returns", sign: "Swap", industry: "ecommerce", name: "Returns & Exchange",
-      color: "flame", icon: "repeat", price: null, days: null,
-      problem: "Every size exchange takes ten messages",
-      line: "Handles returns and size exchanges by your rules.",
-      before: "Long chats about size, pickup and refund, one customer at a time.",
-      after: "The customer gets an answer and the pickup gets booked.",
-      need: "Your order list, exchange rules, stock and courier account",
-      get: "Exchanges sorted, with a list you can check",
-      beats: ["A customer wants a different size", "The AI checks your rules and stock", "The pickup is booked"],
-      scene: "chat",
+      id: "ugc-ads", hidden: true, sign: "Video", industry: "ecommerce", name: "UGC Ad Generator",
+      color: "flame", icon: "video", price: null, days: null,
+      problem: "I need new video ads every week",
+      line: "Makes short, creator-style video ads from your product details.",
+      before: "Find creators, send samples, wait for the video, then ask for changes.",
+      after: "Share the product and get several ad versions to choose from.",
+      need: "Product photos and the main benefits",
+      get: "Short vertical video ads with different openings to test",
+      beats: ["You share the product and its benefits", "The AI writes and creates the video", "You get versions to test as ads"],
+      scene: "reel",
       demo: {
-        title: "Your shop", sub: "Returns and exchange", clock: [1, 5],
-        msgs: [
-          ["c", "The kurta is too tight, I need L"],
-          ["a", "Day 3 of 7. L is in stock. Is the tag on?", "kurta"],
-          ["c", "Yes it is"],
-          ["a", "Pickup can be tomorrow, 10 am to 1 pm, from the same address. Is that ok?"],
-          ["c", "Ok"],
-          ["n", "Exchange booked: M to L, pickup tomorrow"]
+        lines: [["Opening", "My skin felt dry every winter."], ["Product", "Then I tried this face cream."], ["Ending", "Get yours today."]],
+        hooks: ["Opens with a problem", "Opens with a question", "Opens with the product"]
+      }
+    },
+    {
+      id: "competitor-ads", hidden: true, sign: "Rivals", industry: "ecommerce", name: "Competitor Ad Intelligence",
+      color: "red", icon: "eye", price: null, days: null,
+      problem: "I want to know what ads my competitors run",
+      line: "Watches competitor ads and tells you what they are pushing.",
+      before: "Scroll social media for hours and take screenshots.",
+      after: "Get a short summary of what changed and ideas you can use.",
+      need: "Names of the brands you compete with",
+      get: "A regular report on their ads, offers and new angles",
+      beats: ["You give us the brand names", "The AI watches their public ads", "You get a summary with ideas"],
+      scene: "board",
+      demo: {
+        title: "Ads found this week",
+        rows: [
+          ["video", "Brand A", "Video ad, festive sale", "Reading", "New offer"],
+          ["camera", "Brand B", "Photo ad, free shipping", "Reading", "Running 30 days"],
+          ["video", "Brand C", "Customer review video", "Reading", "New angle"],
+          ["tag", "Brand A", "Buy 2 get 1", "Reading", "Stopped"]
         ],
-        acts: [[0, "Found the order"], [1, "Checked the 7-day rule and stock"], [3, "Found a pickup time"], [5, "Booked the pickup"]]
+        note: "Idea for you: review videos are running the longest. Try one for your top product."
       }
     },
 
     /* ---------------- RESTAURANTS ---------------- */
     {
-      id: "order-taking", industry: "restaurant", name: "Order-taking Agent",
+      id: "order-taking", sign: "Kitchen", industry: "restaurant", name: "Order-taking Agent",
       color: "red", icon: "bowl", price: null, days: null,
       problem: "We miss orders when the kitchen is busy",
-      line: "Takes food orders on chat and sends them to your kitchen.",
-      before: "The phone rings, nobody is free and the order is lost.",
-      after: "Every order is taken, repeated back and sent to the kitchen.",
-      need: "Your menu, prices and delivery area",
-      get: "An agent that takes and confirms orders",
-      beats: ["A hungry customer sends a message", "The AI takes the order from your menu", "The kitchen gets a clear ticket"],
-      scene: "chat",
+      line: "Turns a confirmed food order into a kitchen ticket.",
+      before: "A cook has to piece together the order, spice level and delivery address from messages.",
+      after: "The customer confirms the details and the kitchen gets one printed ticket.",
+      need: "Your menu, prices, delivery area, past orders and access to your kitchen ticket system",
+      get: "Confirmed orders with quantities, preparation notes and delivery details",
+      beats: ["A customer orders dinner", "They confirm the spice level and address", "The kitchen ticket prints"],
+      scene: "kitchen",
       demo: {
-        title: "Your restaurant", sub: "Taking orders",
-        msgs: [
-          ["c", "2 paneer tikka and 4 butter naan please"],
-          ["a", "Got it. Would you like the paneer mild, medium or spicy?"],
-          ["c", "Medium. Deliver to Sector 21"],
-          ["a", "That's in our area. Which flat and building?"],
-          ["c", "Flat 502, Sunrise Heights"],
-          ["a", "Going to flat 502, Sunrise Heights, Sector 21. Total ₹720, about 40 minutes. Shall I confirm?"],
-          ["c", "Yes"],
-          ["n", "Ticket sent to the kitchen, with the full address"]
-        ],
-        acts: [[1, "Matched items to the menu"], [3, "Checked the delivery area"], [5, "Confirmed the full address"], [7, "Sent the kitchen ticket"]]
+        messages: ["2 paneer tikka and 4 butter naan please", "Medium spice, to Flat 302 like last time?", "Yes"],
+        time: "6:14 PM", items: [[2, "Paneer tikka", "Medium"], [4, "Butter naan"]],
+        address: ["Flat 302", "Lotus Apartments", "Sector 21"], total: 720,
+        photo: "paneer-tikka"
       }
     },
     {
-      id: "restaurant-support", industry: "restaurant", name: "Customer Support Agent",
-      color: "amber", icon: "headset", price: null, days: null,
-      problem: "The same questions come in all day long",
-      line: "Answers questions on timing, menu, bookings and order status.",
-      before: "Staff leave the counter to answer the same five questions.",
-      after: "Common questions are answered. Special ones come to you.",
-      need: "Your menu, timings and house rules",
-      get: "Quick answers for guests and fewer calls for staff",
-      beats: ["A guest asks a question", "The AI answers from your details", "Your team steps in only when needed"],
-      scene: "chat",
-      demo: {
-        title: "Your restaurant", sub: "Guest support",
-        msgs: [
-          ["c", "Are you open on Sunday? Do you have Jain food?"],
-          ["a", "Yes, 12 pm to 11 pm on Sunday. We have 9 Jain dishes."],
-          ["c", "Can we bring our own cake?"],
-          ["a", "Yes, you can bring a cake. There is no extra charge."],
-          ["c", "Can you keep it in your fridge till 8?"],
-          ["a", "I'll ask the manager about fridge space and message you."],
-          ["n", "Three questions answered. Only cake storage needs you."]
-        ],
-        acts: [[1, "Checked timings and menu"], [3, "Read your cake rule"], [5, "Did not guess on storage"], [6, "Asked the manager"]]
-      }
-    },
-    {
-      id: "review-request", industry: "restaurant", name: "Review Request",
-      color: "amber", icon: "star", price: null, days: null,
-      problem: "Happy guests leave and never write a review",
-      line: "Thanks guests after the bill and asks for a Google review.",
-      before: "Guests say it was great, then forget.",
-      after: "Guests who said yes to messages get one polite note with your link.",
-      need: "Your billing list, access to your Google reviews and guests who said yes to messages",
-      get: "One polite ask per guest, and a reply written for you to approve",
-      beats: ["A guest pays the bill", "The AI says thank you and sends your link", "A reply is ready for your yes"],
-      scene: "chat",
-      demo: {
-        title: "Your restaurant", sub: "Thank you message", clock: [9, 35],
-        msgs: [
-          ["n", "Bill paid: table 6, Rohan"],
-          ["a", "Hi Rohan, thank you for eating with us tonight. How was it? If you have a minute, tell others on Google: <u>yourrestaurant.example/review</u>"],
-          ["c", "Biryani was too good, will do"],
-          ["a", "Thank you, Rohan. The kitchen will love hearing that."],
-          ["n", "Next day, 11:20 am"],
-          ["r", "Came with family on Thursday. The biryani was too good and the staff were kind.", "Google review by Rohan"],
-          ["n", "Reply ready for your yes: “Thank you, Rohan. See you soon for more biryani!”"]
-        ],
-        acts: [[0, "Saw the paid bill"], [1, "Sent one message with your link"], [5, "Saw the new review"], [6, "Wrote a reply for you"]]
-      }
-    },
-    {
-      id: "catering-quote", industry: "restaurant", name: "Catering Quote",
-      color: "flame", icon: "bowl", price: null, days: null,
-      problem: "I lose party orders while I am serving",
-      line: "Works out a party order from your rates and brings it to you.",
-      before: "A big enquiry waits till after lunch. By then they have booked elsewhere.",
-      after: "They get a price in a minute and you get the order to approve.",
-      need: "Your package rates, smallest order and delivery rules",
-      get: "Party enquiries with the price worked out, ready for you to approve",
-      beats: ["A big enquiry comes in at lunch time", "The AI works out the price from your rates", "You approve the order"],
-      scene: "chat",
-      demo: {
-        title: "Your restaurant", sub: "Party orders", clock: [1, 10],
-        msgs: [
-          ["c", "Need your ₹250 lunch package for 80 people, 12 of them Jain"],
-          ["a", "68 regular and 12 Jain at ₹250 each is ₹20,000, before delivery. Which date, and where should it go?"],
-          ["c", "5 January by 1 pm, our office in Andheri"],
-          ["a", "Noted. I will check the kitchen for 5 January and confirm here."],
-          ["n", "Please approve: 68 regular and 12 Jain, 5 January, 1 pm, Andheri, ₹20,000 plus delivery"]
-        ],
-        acts: [[0, "Read the order"], [1, "Worked out the price"], [3, "Noted the date and address"], [4, "Sent it to you to approve"]]
-      }
-    },
-    {
-      id: "table-booking", industry: "restaurant", name: "Table Booking",
+      id: "table-booking", sign: "Tables", industry: "restaurant", name: "Table Booking",
       color: "silver", icon: "calendar", price: null, days: null,
       problem: "We lose table bookings when the phone is busy",
-      line: "Books tables on chat and offers another time when you are full.",
-      before: "The phone is busy at 8 pm, so the group goes somewhere else.",
-      after: "Guests get a table or the next best time in seconds.",
-      need: "A booking diary your team and the AI can both update, plus your timings and rules",
-      get: "A booking list your team can open any time",
-      beats: ["A guest asks for a table", "The AI offers the times that are free", "The table is booked with a note"],
-      scene: "chat",
+      line: "Books a free table and records special requests.",
+      before: "A family calls during the dinner rush and nobody picks up.",
+      after: "A guest chooses an available time in chat. The booking and birthday note go straight into your diary.",
+      need: "Your live booking diary, floor plan, table sizes, opening hours and booking rules",
+      get: "A confirmed table, time, party size and any notes for your team",
+      beats: ["A family asks for six seats", "They choose an earlier time", "Table 4 is booked for a birthday"],
+      scene: "floorplan",
       demo: {
-        title: "Your restaurant", sub: "Table booking", clock: [6, 12],
-        msgs: [
-          ["c", "Table for 6 on Sunday, 8 pm?"],
-          ["a", "Sunday 8 pm is full for 6. I have 7:15 pm or 9:00 pm. Which one suits you?"],
-          ["c", "7:15. It is a birthday"],
-          ["a", "Lovely. What name should I put it under?"],
-          ["c", "Farah"],
-          ["n", "Booked: Farah, table for 6, Sunday 7:15 pm, birthday"]
-        ],
-        acts: [[900, "Opened Sunday's tables"], [3564, "Found two free times"], [8150, "Added the birthday note"], [11035, "Booked the table"]]
+        request: "Table for six on Sunday at 8?",
+        offer: "8 pm is full. How about 7:15 or 9?",
+        reply: "7:15 please. It’s a birthday!",
+        booking: "Table 4 booked · Sunday, 7:15 pm"
+      }
+    },
+    {
+      id: "catering-quote", sign: "Cater", industry: "restaurant", name: "Catering Quote",
+      color: "flame", icon: "bowl", price: null, days: null,
+      problem: "I lose party orders while I am serving",
+      line: "Prices a group lunch for your kitchen to approve.",
+      before: "An office needs a price while you’re serving lunch.",
+      after: "Your kitchen gets the headcount, menu split and food total. You confirm availability and delivery before it goes out.",
+      need: "Your packages, rates, minimum order, delivery rules and kitchen contact",
+      get: "An itemised quote with the delivery place and time, ready for your approval",
+      beats: ["An office needs 80 lunches", "The bot prices 68 regular and 12 Jain meals", "You check the date and delivery fee"],
+      scene: "lunchquote",
+      demo: {
+        request: "80 lunches, 12 of them Jain please.",
+        slot: "5 January · 1 pm", place: "Lake Plaza, Andheri East",
+        meals: [["Regular", 68, 250], ["Jain", 12, 250]]
+      }
+    },
+    {
+      id: "restaurant-support", sign: "Guests", industry: "restaurant", name: "Customer Support Agent",
+      color: "amber", icon: "headset", price: null, days: null,
+      problem: "The same questions come in all day long",
+      line: "Answers menu questions and passes special requests to staff.",
+      before: "Staff leave the counter to answer the same five questions.",
+      after: "Guests get answers from your menu and opening hours. Staff handle requests that need a decision.",
+      need: "Your menu, timings, house rules and a staff contact for special requests",
+      get: "Answers for guests and a message to your team when a guest needs help",
+      beats: ["A guest asks about Sunday lunch", "The bot checks your menu and hours", "The manager gets a cake request"],
+      scene: "guestchat",
+      demo: {
+        photo: "paneer-tikka",
+        messages: ["Is this on the Sunday menu?", "Yes, paneer tikka from noon.", "Can you keep our cake chilled?", "I’ve asked the manager. I’ll let you know here."]
+      }
+    },
+    {
+      id: "review-request", sign: "Stars", industry: "restaurant", name: "Review Request",
+      color: "amber", icon: "star", price: null, days: null,
+      problem: "Guests forget to review their meal",
+      line: "Sends one review link to guests who opt in at billing.",
+      before: "Guests have feedback but don’t know where to leave it.",
+      after: "After payment, each guest who agreed gets one WhatsApp message with your Google review link.",
+      need: "Paid bill records, permission to contact each guest, your WhatsApp account and Google review link",
+      get: "One invitation per opted-in guest and a record of who received it",
+      beats: ["A guest pays and opts in", "They get a link by WhatsApp", "They choose to leave a review"],
+      scene: "mealreview",
+      demo: {
+        items: [["Paneer tikka", 2, 280], ["Butter naan", 4, 40]],
+        invite: "How was dinner?", review: "The naan came out piping hot. Our tikka took a while."
+      }
+    },
+    {
+      id: "bring-back-regulars", sign: "Regulars", industry: "restaurant", name: "Bring Back Regulars",
+      color: "red", icon: "repeat", price: null, days: null,
+      problem: "Our regulars haven’t been in for a while",
+      line: "Reminds regulars about a reward they’re close to earning.",
+      before: "Guests lose track of the stamps they’ve earned.",
+      after: "Regulars who signed up for offers get a reminder. Their next paid lunch earns another stamp.",
+      need: "Your visit and payment records, stamp rules, WhatsApp access and current opt-ins for offers",
+      get: "A reminder for eligible guests and an updated stamp card after payment",
+      beats: ["A regular last ate here 24 days ago", "They get the reminder they asked for", "A paid lunch earns the sixth stamp"],
+      scene: "lunchclub",
+      demo: {
+        days: 24, reward: "Free chai", offer: "Free chai with your next lunch!",
+        total: 6
       }
     },
 
     /* ---------------- CLINICS ---------------- */
     {
-      id: "appointments", industry: "clinic", name: "Appointment Management",
-      color: "flame", icon: "calendar", price: null, days: null,
-      problem: "The front desk spends all day booking and moving slots",
-      line: "Books and moves appointments, and reminds patients when the next visit is due.",
-      before: "Calls on hold, double bookings and empty slots.",
-      after: "Patients choose a free slot and get a reminder.",
-      need: "Doctor timings, slot length, your list of due visits and patients who said yes to messages",
-      get: "A booking assistant and a clean daily schedule",
-      beats: ["A patient asks for an appointment", "The AI offers free slots only", "The booking and reminder are done"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Appointments",
-        msgs: [
-          ["c", "I need to see the dentist tomorrow"],
-          ["a", "Free slots tomorrow: 10:30 am, 1:00 pm or 5:30 pm. Which one suits you?"],
-          ["c", "5:30 pm"],
-          ["a", "Booked for 5:30 pm. I'll remind you two hours before."],
-          ["n", "Reminder set for 3:30 pm"]
-        ],
-        acts: [[1900, "Opened the doctor's calendar"], [2700, "Found 3 free slots"], [6000, "Booked 5:30 pm"], [8400, "Set a reminder"]]
-      },
-      // A second demo for the same product. The buttons above the demo switch between them.
-      examples: [
-        { label: "New patient" },
-        { label: "Returning patient",
-          beats: ["A cleaning visit is due", "The AI sends one friendly reminder", "The next visit is booked"],
-          demo: {
-            title: "Your clinic", sub: "Visit reminder", clock: [6, 5],
-            msgs: [
-              ["n", "Cleaning due: Mr. Iyer"],
-              ["a", "Hello Mr. Iyer, it has been 6 months since your last cleaning. Shall I book the next one?"],
-              ["c", "Yes, any Saturday"],
-              ["a", "This Saturday has 11:00 am or 12:30 pm free. Which one suits you?"],
-              ["c", "11"],
-              ["n", "Booked: Mr. Iyer, Saturday 11:00 am"]
-            ],
-            acts: [[900, "Found the visits that are due"], [3486, "Sent one reminder"], [8007, "Checked Saturday's free slots"], [11178, "Booked 11:00 am"]]
-          } }
-      ]
-    },
-    {
-      id: "patient-enquiry", industry: "clinic", name: "Patient Enquiry System",
-      color: "red", icon: "question", price: null, days: null,
-      problem: "Patients call to ask about fees, timing and reports",
-      line: "Answers everyday questions and passes medical ones to your staff.",
-      before: "Reception answers the same calls again and again.",
-      after: "Everyday questions are handled. Medical questions go to a person.",
-      need: "Your services, fees and timings",
-      get: "An enquiry assistant that knows when to call a human",
-      beats: ["A patient asks about the clinic", "The AI answers from your details", "Medical questions go to your staff"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Patient enquiries",
-        msgs: [
-          ["c", "What is the consultation fee?"],
-          ["a", "The consultation fee is ₹500. We are open 9 am to 8 pm, Monday to Saturday."],
-          ["c", "Should I stop my medicine before the test?"],
-          ["a", "That needs a doctor's answer. I've asked our staff to call you."],
-          ["n", "Passed to clinic staff"]
-        ],
-        acts: [[1900, "Found the fee and timings"], [5400, "Spotted a medical question"], [6200, "Did not guess an answer"], [8400, "Asked staff to call back"]]
-      }
-    },
-    {
-      id: "missed-call", industry: "clinic", name: "Missed Call",
+      id: "missed-call", sign: "Calls", industry: "clinic", name: "Missed Call",
       color: "red", icon: "phone", price: null, days: null,
       problem: "The phone rings while the front desk is busy",
-      line: "Messages callers you missed and offers a free slot.",
+      line: "Offers times on WhatsApp when a caller presses 1 after a missed call.",
       before: "The call rings out and the patient tries another clinic.",
-      after: "The patient gets a message right away and picks a time.",
-      need: "A “press 1 for WhatsApp” option on your number, and a booking diary the AI can update",
-      get: "A helper that answers missed calls and books the slot",
-      beats: ["Nobody picks up, so the patient presses 1", "The AI sends two free times right away", "The slot is booked and your desk knows"],
-      scene: "chat",
-      demo: {
-        title: "Your dental clinic", sub: "Missed call helper", clock: [4, 10],
-        msgs: [
-          ["n", "Missed call from Anita. She pressed 1 for WhatsApp"],
-          ["a", "Hi Anita, sorry we missed your call. The dentist is free today at 5:15 pm or 6:40 pm. Would you like one?"],
-          ["c", "5:15 please, I have a toothache"],
-          ["a", "Booked for 5:15 pm today. See you soon, Anita."],
-          ["n", "Front desk told: Anita, toothache, 5:15 pm"]
-        ],
-        acts: [[0, "Saw the missed call"], [1, "Sent today's free slots"], [3, "Booked 5:15 pm"], [4, "Told the front desk"]]
-      }
+      after: "The caller picks a time on WhatsApp and it goes straight into the diary.",
+      need: "A “press 1 for WhatsApp” option on your line and a booking diary the bot and reception can both update",
+      get: "Confirmed appointments in your front desk diary",
+      beats: ["The call rings out and the caller presses 1", "The caller picks a time on WhatsApp", "The slot fills in your diary"],
+      scene: "clinicCall",
+      demo: { caller: "07", offer: "Sorry we missed you. 5:15 or 6:40 pm today?", reply: "5:15 please.", slot: "5:15 pm" }
     },
     {
-      id: "waiting-list", industry: "clinic", name: "Waiting List",
+      id: "appointments", sign: "Book", industry: "clinic", name: "Appointment Management",
+      aliases: ["Checkup Reminder", "Check-up reminder", "Check up reminder"],
+      color: "flame", icon: "calendar", price: null, days: null,
+      problem: "Your front desk spends hours moving bookings",
+      line: "Moves appointments and resets the reminder for the new time.",
+      before: "Changing one visit takes three phone calls.",
+      after: "The patient picks a free time and receives an updated appointment card.",
+      need: "A shared diary, clinic hours, visit lengths, reminder times and permission to message patients on WhatsApp",
+      get: "Bookings, changes and reminders tied to the same diary",
+      beats: ["A patient asks for a later visit", "They accept an open evening slot", "The card and reminder update together"],
+      scene: "clinicCard",
+      demo: { request: "Can we move my visit to the evening?", offer: "5:30 pm is free. Shall I book it?", reply: "Yes, please.", day: "14", month: "May", before: "11:00 am", after: "5:30 pm", reminder: "3:30 pm" }
+    },
+    {
+      id: "waiting-list", sign: "Slots", industry: "clinic", name: "Waiting List",
       color: "silver", icon: "users", price: null, days: null,
       problem: "Cancelled slots stay empty while patients wait",
-      line: "Offers a cancelled slot to the next patient who asked for one.",
-      before: "Someone cancels, and nobody has time to call the others.",
-      after: "The next patient hears first and your desk makes the change.",
-      need: "Your booking list and cancellations as they happen",
-      get: "Fewer empty slots, with your front desk in control",
-      beats: ["A patient asks for an earlier slot", "A slot opens and the AI asks them", "Your front desk approves and the slot is filled"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Waiting list", clock: [12, 20],
-        msgs: [
-          ["c", "Anything before Friday? My back hurts"],
-          ["a", "Your Friday 11 am booking is safe. I will message you if an earlier slot opens."],
-          ["n", "Cancelled: today, 4:00 pm"],
-          ["a", "A 4:00 pm slot opened today. Would you like it?"],
-          ["c", "Yes please!"],
-          ["k", "Move this patient from Friday 11 am to today 4:00 pm?", "Front desk screen"],
-          ["a", "Done. You are booked for today, 4:00 pm. Your Friday slot is now free."],
-          ["n", "Cancelled slot filled: today, 4:00 pm"]
-        ],
-        chapters: [2, 5],
-        acts: [[1, "Kept the Friday booking"], [3, "Offered the cancelled slot"], [5, "Asked your front desk"], [7, "Moved the booking"]]
-      }
+      line: "Offers a cancelled slot to the next person on your waiting list.",
+      before: "Someone cancels and nobody has time to call the others.",
+      after: "The next patient gets the offer. Reception approves the change.",
+      need: "A shared diary, a waiting list with permission to send WhatsApp messages and reception approval for swaps",
+      get: "A waiting list that fills gaps with your front desk in control",
+      beats: ["The 4 pm visit is cancelled", "The next patient accepts the offer", "Reception approves the swap"],
+      scene: "clinicDiary",
+      demo: { old: "R K", next: "S P", offer: "4 pm today just opened up. Want it?", reply: "Yes, I can be there." }
+    },
+    {
+      id: "patient-enquiry", sign: "Help", industry: "clinic", name: "Patient Enquiry System",
+      color: "red", icon: "question", price: null, days: null,
+      problem: "Patients call to ask about hours and fees",
+      line: "Answers routine questions and passes medical ones to staff.",
+      before: "Reception answers the same calls all day.",
+      after: "Patients get the hours and fees right away. Staff handle medical questions.",
+      need: "Clinic hours, fees and a staff contact for callback requests",
+      get: "Replies based on your clinic information and a callback queue for staff",
+      beats: ["A patient asks about Saturday hours", "The bot checks your opening times", "A medical question goes to your staff"],
+      scene: "clinicDesk",
+      demo: { ask: "Are you open on Saturday?", hours: "Yes, from 9 am to 2 pm.", question: "Can I ask a medical question?", answer: "I’ll ask our clinic staff to call you." }
+    },
+    {
+      id: "treatment-follow-up", sign: "Visits", industry: "clinic", name: "Treatment Follow-up",
+      color: "red", icon: "calendar", price: null, days: null,
+      problem: "The next visit is still unbooked",
+      line: "Books the next visit in a plan your clinic has already set.",
+      before: "Staff have to check each plan and chase the next booking.",
+      after: "The patient confirms a time and the visit appears on the plan.",
+      need: "Visit dates set by your staff, a shared diary and permission to send WhatsApp reminders",
+      get: "A booking for the next visit and an updated plan for reception",
+      beats: ["Visit two is due", "The patient accepts a free time", "Visit two of three is booked"],
+      scene: "clinicPlan",
+      demo: { offer: "Your next visit is due. Does 10 am on 21 May work?", reply: "Yes, book it please.", date: "21 May", time: "10 am" }
     },
 
     /* ---------------- REAL ESTATE ---------------- */
     {
-      id: "lead-qualification", industry: "realestate", name: "Lead Qualification",
-      color: "amber", icon: "home", price: null, days: null,
-      problem: "Too many enquiries, very few serious buyers",
-      line: "Asks the right questions and tells you who is ready to buy.",
-      before: "Your team calls everyone, and most were only looking.",
-      after: "Serious buyers come first, with their needs already noted.",
-      need: "Your projects and the questions you ask buyers",
-      get: "Sorted leads with budget, area and timing",
-      beats: ["Someone enquires about a flat", "The AI asks budget, area and timing", "You call the serious buyers first"],
-      scene: "chat",
-      demo: {
-        title: "Your agency", sub: "New enquiry",
-        msgs: [
-          ["c", "I'm looking for a 2-bedroom flat"],
-          ["a", "Happy to help. Which area, and what budget do you have in mind?"],
-          ["c", "Thane, up to 90 lakh"],
-          ["a", "When do you plan to buy, and is a home loan approved?"],
-          ["c", "Next month. Loan is approved"],
-          ["n", "Sent to your broker<br>Budget: ₹90 lakh, 2-bedroom in Thane<br>Timing: next month<br>Loan: approved, the buyer says"]
-        ],
-        acts: [[1, "Started the conversation"], [2, "Noted area and budget"], [4, "Noted timing and loan"], [5, "Sent it all to your broker"]]
-      }
-    },
-    {
-      id: "follow-up", industry: "realestate", name: "Follow-up Automation",
-      color: "silver", icon: "repeat", price: null, days: null,
-      problem: "We forget to follow up and lose the deal",
-      line: "Follows up with each lead on time until they reply.",
-      before: "Good leads go cold because everyone is busy.",
-      after: "Each lead gets the right message on the right day.",
-      need: "Your lead list and message style",
-      get: "Automatic follow-ups, and an alert when someone replies",
-      beats: ["A lead goes quiet", "The AI follows up on the right day", "You get an alert when they reply"],
-      scene: "board",
-      demo: {
-        title: "Follow-ups for this week",
-        rows: [
-          ["home", "Mr. Shah", "Visited on Sunday", "Waiting", "Message sent"],
-          ["home", "Neha", "Asked for price list", "Waiting", "Replied"],
-          ["home", "Imran", "Quiet for 5 days", "Waiting", "Message sent"],
-          ["home", "Mrs. Rao", "Wants a second visit", "Waiting", "Visit booked"]
-        ],
-        note: "Neha replied: “Can I see the flat on Saturday at 11?” Call her today to fix the visit."
-      }
-    },
-    {
-      id: "flat-shortlist", industry: "realestate", name: "Flat Shortlist",
+      id: "flat-shortlist", sign: "Flats", industry: "realestate", name: "Flat Shortlist",
       color: "flame", icon: "pin", price: null, days: null,
-      problem: "I waste Sundays showing flats over budget",
-      line: "Checks the full price and the must-haves before anyone travels.",
-      before: "A long drive, a nice flat, and then the budget comes up.",
-      after: "Buyers only see flats that fit what they told you.",
-      need: "Your flat list with full prices and parking, kept up to date",
-      get: "Visits only for flats that fit, with the buyer’s needs noted",
-      beats: ["A buyer says what they want", "The AI compares it with your flat list", "Your agent gets a buyer who fits"],
-      scene: "chat",
+      problem: "We show buyers flats they can’t afford",
+      line: "Checks the full price, including parking, before a buyer travels.",
+      before: "You drive across town before the buyer hears the full price.",
+      after: "The buyer picks from flats that meet their budget and must-haves.",
+      need: "Available flats, locations, sizes, parking costs and all other charges",
+      get: "A shortlist for the buyer with the full price of each flat",
+      beats: ["A buyer sets a ₹90 lakh limit", "The ₹92 lakh flat drops out", "The buyer gets two matches"],
+      scene: "flatPrints",
       demo: {
-        title: "Your agency", sub: "Flat search", clock: [7, 30],
-        msgs: [
-          ["c", "2BHK in Thane under 90 lakh, with parking"],
-          ["a", "One fits: a 2BHK in Thane, ₹88 lakh including parking. Shall I ask if it is free to see?"],
-          ["c", "Yes please"],
-          ["a", "I will ask our agent Vikram and message you here."],
-          ["n", "Vikram told: buyer for the 2BHK in Thane, ₹88 lakh including parking"]
-        ],
-        acts: [[0, "Noted area, budget and parking"], [1, "Left out a flat at ₹92 lakh"], [2, "Noted the yes to the 2BHK"], [4, "Told your agent"]]
+        ask: "2 BHK in Thane, under ₹90 lakh with parking.",
+        reply: "These two fit. Both prices include parking.",
+        flats: [["A", 92], ["B", 88], ["C", 86]]
       }
     },
     {
-      id: "rent-reminder", industry: "realestate", name: "Rent Reminder",
+      id: "lead-qualification", sign: "Buyers", industry: "realestate", name: "Lead Qualification",
+      color: "amber", icon: "home", price: null, days: null,
+      problem: "I don’t know which buyers to call first",
+      line: "Records each buyer’s budget, loan status and plans before you call.",
+      before: "You spend the first call asking the same questions every time.",
+      after: "You know who wants to move soon and which flats to suggest.",
+      need: "Your listings, screening questions, priorities and sales team contact",
+      get: "A buyer enquiry card with the answers they gave and who should call first",
+      beats: ["A buyer asks about a 2 BHK", "The buyer shares their plans", "The agent sees who to call first"],
+      scene: "buyerFile",
+      demo: {
+        ask: "Is the 2 BHK in Thane still available?",
+        reply: "₹90 lakh. Loan approved. Buying next month.",
+        answers: [["Looking for", "2 BHK in Thane"], ["Budget", "Up to ₹90 lakh"], ["Buying in", "One month"], ["Loan approved?", "Buyer says yes"]]
+      }
+    },
+    {
+      id: "rent-reminder", sign: "Rent", industry: "realestate", name: "Rent Reminder",
       color: "silver", icon: "bell", price: null, days: null,
       problem: "Asking for rent every month is awkward",
-      line: "Reminds tenants before rent is due and brings you the odd request.",
-      before: "You call, they say tomorrow, and you call again.",
-      after: "Tenants get a polite reminder. You only step in when needed.",
-      need: "Your rent dates, payment link and tenants who said yes to messages",
-      get: "Polite reminders and a list of the new dates you agreed",
-      beats: ["Rent is due tomorrow", "The AI sends one polite reminder", "The owner approves the new date"],
-      scene: "chat",
+      line: "Reminds tenants when rent is due and passes requests for more time to you.",
+      before: "You chase payments and try to remember who asked to pay later.",
+      after: "You approve a new date and the reminder moves with it.",
+      need: "A rent diary we can update, tenants’ WhatsApp consent and the owner’s approval contact",
+      get: "Rent reminders and a record of the date changes you approve",
+      beats: ["Rent is due tomorrow", "The tenant asks for two days", "You approve the new date"],
+      scene: "rentSlip",
       demo: {
-        title: "Your agency", sub: "Rent reminder", clock: [7, 15],
-        msgs: [
-          ["n", "Rent due tomorrow: flat 1204, ₹28,000"],
-          ["a", "Hi Arjun, a small reminder: ₹28,000 rent for flat 1204 is due tomorrow. You can pay here: <u>your payment link</u>"],
-          ["c", "Salary comes on the 3rd, can I pay then?"],
-          ["a", "I will ask the owner and message you."],
-          ["k", "Arjun, flat 1204, asks to pay on the 3rd. Allow it?", "Owner's phone"],
-          ["a", "The owner is fine with the 3rd. I will remind you that morning."],
-          ["n", "New date saved: the 3rd"]
-        ],
-        chapters: [1, 4],
-        acts: [[0, "Found rent that is due"], [1, "Sent one reminder"], [4, "Asked the owner first"], [6, "Saved the new date"]]
+        ask: "A reminder that rent is due tomorrow.",
+        reply: "My salary comes on the 3rd. Can I pay then?",
+        amount: "₹28,000", flat: "Flat 1204", oldDate: "1 Jun", newDate: "3 Jun"
       }
+    },
+    {
+      id: "follow-up", sign: "Visits", industry: "realestate", name: "Follow-up Automation",
+      color: "silver", icon: "repeat", price: null, days: null,
+      problem: "We forget to follow up after visits",
+      line: "Checks in after each viewing and alerts your agent when the buyer replies.",
+      before: "A buyer wants a second look but nobody checks back.",
+      after: "Your agent sees the reply and can arrange a return visit.",
+      need: "Opted-in buyers, visit records, message templates, follow-up dates and your agent’s contact",
+      get: "Scheduled messages that stop on reply, with the buyer’s answer sent to your agent",
+      beats: ["Flat B is due for a follow-up", "The bot checks in", "Your agent sees the reply"],
+      scene: "visitBook",
+      demo: {
+        ask: "Would you like another look at Flat B?",
+        reply: "Yes, could I bring my family on Saturday?",
+        visits: [["A", "Mon", "Closed"], ["B", "Tue", "Due today"], ["C", "Wed", "Tomorrow"]]
+      }
+    },
+    {
+      id: "site-visit-booking", sign: "Visit", industry: "realestate", name: "Site Visit Booking",
+      color: "flame", icon: "calendar", price: null, days: null,
+      problem: "It takes too many calls to fix a visit",
+      line: "Books a free slot and sends the buyer a pin for the meeting point.",
+      before: "The buyer and agent keep calling to agree on a time and where to meet.",
+      after: "Both have the same time and a pin for the right gate.",
+      need: "Your listings, meeting pins, agent calendars we can update and permission to message buyers",
+      get: "A calendar booking for the agent and the confirmed time and meeting point for the buyer",
+      beats: ["The buyer requests a visit", "The agent’s calendar is free", "The buyer gets the time and pin"],
+      scene: "siteKeys",
+      demo: {
+        ask: "Could I see Flat B on Saturday at 11 am?",
+        reply: "Booked for 11 am. Meet at the east gate.",
+        flat: "Flat B", day: "Saturday", time: "11:00 am", gate: "East gate"
+      }
+    },
+
+    /* ---------------- SALONS AND GYMS ---------------- */
+    {
+      id: "chair-booking", sign: "Chair", industry: "salons", name: "Chair Booking",
+      color: "silver", icon: "calendar", price: null, days: null,
+      aliases: ["salon", "hairdresser", "waitlist", "cancellation", "appointment", "stylist"],
+      problem: "A last-minute cancellation leaves a chair empty",
+      line: "Offers a cancelled appointment to someone waiting.",
+      before: "A client cancels at lunchtime. Your stylist loses an hour while the front desk is busy.",
+      after: "The next person waiting gets an offer for a service that fits. The bot checks the opening again before it books.",
+      need: "Your live salon diary, service lengths, stylist availability and a waiting list of clients who asked for alerts",
+      get: "The new booking in your diary and a confirmation for the client",
+      beats: ["A client cancels the 4 pm slot", "The next client accepts the opening", "The stylist’s diary updates"],
+      scene: "salonday",
+      demo: {
+        date: "Tuesday, 12 Jan", chair: 2,
+        old: "Haircut", service: "Wash & trim",
+        offer: "A 4 pm slot just opened. Want it?", reply: "Yes please, a wash and trim."
+      }
+    },
+    {
+      id: "membership-renewal", sign: "Pass", industry: "salons", name: "Membership Renewal",
+      color: "red", icon: "repeat", price: null, days: null,
+      aliases: ["gym", "fitness", "member", "payment", "expiry", "subscription"],
+      problem: "My team chases gym renewals by hand",
+      line: "Extends a gym pass once payment clears.",
+      before: "Members pay, then wait for someone at the desk to update their pass.",
+      after: "A member gets your payment link on request. The expiry date changes once your payment provider confirms the renewal.",
+      need: "Your membership records, renewal terms, payment links and access to payment confirmations",
+      get: "An updated pass for the member and the new expiry date in your records",
+      beats: ["A member asks for one more month", "They get a payment link", "Payment extends the pass to February"],
+      scene: "gympass",
+      demo: {
+        number: "0486", expires: "31 Jan 2027", renewed: "28 Feb 2027",
+        request: "Can I renew for one more month?", link: "Pay for February"
+      }
+    },
+    {
+      id: "come-back-offer", sign: "Return", industry: "salons", name: "Come Back Offer",
+      color: "flame", icon: "tag", price: null, days: null,
+      aliases: ["salon", "return", "offer", "discount", "haircut", "repeat visit"],
+      problem: "Clients forget to book their next trim",
+      line: "Sends a timed offer to clients who asked for one.",
+      before: "Tracking who is due for a trim means paging through old appointments.",
+      after: "Six weeks after a haircut, a client who opted in gets your offer and a booking link. Anyone who opted out or already booked is skipped.",
+      need: "Your visit history, current bookings, offer rules, booking link, WhatsApp access and marketing opt-ins",
+      get: "One offer per eligible client and a record of who received it",
+      beats: ["Six weeks pass since a haircut", "The client opted in to offers", "They get the offer and a booking link"],
+      scene: "salonvisit",
+      demo: {
+        last: "2 Nov", service: "Haircut", interval: "6 weeks ago",
+        visit: "14–19 Dec", price: 600, discount: 20
+      }
+    },
+
+    /* ---------------- COACHING AND TUITION ---------------- */
+    {
+      id: "admission-enquiry", sign: "Apply", industry: "coaching", name: "Admission Enquiry",
+      color: "red", icon: "list", price: null, days: null,
+      problem: "Course enquiries get lost in WhatsApp",
+      line: "Fills an enquiry form with the class, subject and best time to call.",
+      before: "Someone has to find the right chat before calling a parent back.",
+      after: "Your team opens the form and knows what the parent wants and when to call.",
+      need: "Your courses, batch timings, enquiry form and a place to save callback requests",
+      get: "One form for each enquiry, ready for the admissions team",
+      beats: ["A parent asks for weekend maths", "The class and batch go on the form", "The team gets a callback time"],
+      scene: "tuitionForm",
+      demo: { ask: "Do you teach Class 10 maths on weekends?", callback: "Please call me at 6 pm.", grade: "10", subject: "Maths", batch: "Weekend", time: "6 pm" }
+    },
+    {
+      id: "trial-class", sign: "Trial", industry: "coaching", name: "Trial Class",
+      color: "flame", icon: "calendar", price: null, days: null,
+      problem: "Trial seats fill up while you’re teaching",
+      line: "Offers a trial class and saves a seat when the parent confirms.",
+      before: "Two families ask for the last seat at the same time.",
+      after: "The trial timetable updates as soon as a seat is taken.",
+      need: "Your trial timetable, class sizes and access to a shared booking register",
+      get: "A confirmed trial booking and an updated count for the teacher",
+      beats: ["One seat is free on Wednesday", "The parent accepts the 5 pm trial", "Seat eight fills and the class closes"],
+      scene: "tuitionTrial",
+      demo: { offer: "One seat left for Wednesday’s 5 pm maths trial. Want it?", reply: "Yes, please book it.", day: "Wed", time: "5 pm", seats: 8 }
+    },
+    {
+      id: "fee-reminder", sign: "Fees", industry: "coaching", name: "Fee Reminder",
+      color: "silver", icon: "cash", price: null, days: null,
+      problem: "You spend evenings checking who has paid",
+      line: "Reminds parents when fees are due and sends a receipt after payment.",
+      before: "You check the register by hand before sending each reminder.",
+      after: "Once your payment system confirms the money has come in, reminders stop.",
+      need: "Your fee register, due dates, permission to message parents and payment confirmations from your payment system",
+      get: "Reminders for unpaid fees and receipts for confirmed payments",
+      beats: ["A parent gets a fee reminder", "The payment system confirms the amount", "The receipt goes out and reminders stop"],
+      scene: "tuitionFee",
+      demo: { month: "June", amount: 2500, due: "5 June", receipt: "084" }
     }
   ],
 
   icons: {
+    book: '<path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/>',
+    ruler: '<path d="M2 16 16 2l6 6L8 22zM6 12l2 2m2-6 2 2m2-6 2 2"/>',
+    outfit: '<path d="M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/>',
     phone: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2C10.500 21 3 13.500 3 5a2 2 0 012-2z"/>',
     star: '<path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17l-5.600 3.200 1.200-6.300L3 9.600l6.300-.8z"/>',
     cash: '<rect x="2" y="6" width="20" height="12" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.1M18 12h.1"/>',
@@ -705,5 +746,40 @@ window.EZD = {
   }
 };
 
-// Products with "hide: true" stay in this file but are not shown anywhere on the site
-EZD.products = EZD.products.filter((p) => !p.hide);
+// Apply visibility once so the picker, search, order and Ezu share the same catalogue.
+window.EZD.products = window.EZD.products.filter((product) => !product.hidden);
+
+window.EZD.faq = () => [
+  [
+    "Do I need to know anything about AI or computers?",
+    "No. If you can use WhatsApp, you can use this. We set everything up and train you before handing it over."
+  ],
+  [
+    "Do I get it immediately after ordering?",
+    "No. A team first talks to you, agrees exactly what will be built, then builds and tests it for your business. You get the delivery time before work starts."
+  ],
+  [
+    "How much does it cost?",
+    "It depends on the product and any special changes. We agree the price with you before work starts. You pay 50% to start and 50% on delivery."
+  ],
+  [
+    "Will the AI do things without asking me?",
+    "It follows the rules you give it, such as your lowest price or your delivery area. When something falls outside those rules, it passes the matter to a person."
+  ],
+  [
+    "Can I order more than one product?",
+    "Yes. Add as many as you like to one order. Many of them work well together, for example Product Photography with Marketplace Listing."
+  ],
+  [
+    "Can it be changed to suit my business?",
+    "Yes. Every product is fitted to your details. Bigger special requirements cost extra, and we tell you first."
+  ],
+  [
+    "Who builds the products?",
+    "EzyDhandha runs the store and looks after your order. Zariva AI is the technology company that builds, connects and tests the products."
+  ],
+  [
+    "My industry is not on the list. Can you still help?",
+    "Send us a message about your problem. We are opening new industries one by one, and what owners ask for helps us choose."
+  ]
+];
