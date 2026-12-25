@@ -71,7 +71,7 @@
   function demo(p) {
     const shop = shops[p.industry];
     const heading = home ? '<h2>Watch it <em>work</em></h2>' :
-      `<div><h1>${shop.title}</h1><span>${D.industries.find(i => i.id === industry).open ? "Open now" : "Opening next"}</span></div>`;
+      `<h1>${shop.title}</h1>`;
     return `<section id="demo" class="demo wrap" aria-labelledby="demo-name">
       <div class="demo-title">${heading}
         <div class="seg" role="group" aria-label="View">

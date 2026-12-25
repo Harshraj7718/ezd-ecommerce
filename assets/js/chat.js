@@ -71,8 +71,7 @@
     realestate: /real ?estate|property|properties|\bbroker/,
     ecommerce: /e[ -]?commerce|online (shop|store|brand|business)|cloth|boutique|fashion|\bkurta|hoodie|streetwear|sneaker|jewel/
   };
-  const later = /school|college|factory|manufactur|agency owner|professional services/;
-  const otherTrades = /\bhotel|travel|transport|farm|garage|lawyer|accountant|\bpharmacy|laundry|photographer/;
+  const otherTrades = /school|college|factory|manufactur|agency owner|professional services|\bhotel|travel|transport|farm|garage|lawyer|accountant|\bpharmacy|laundry|photographer/;
 
   // Things that are clearly not about this store
   const offTopic = /weather|\bnews\b|cricket|football|\bipl\b|movie|\bsongs?\b|\bpoem|\bessay|\bjokes?\b|\bstory\b|recipe|politic|president|prime minister|election|capital of|homework|\bmaths?\b|translate|horoscope|bitcoin|crypto|stock market|\bcode\b|python|javascript|\bfever\b|medicine|what is love|girlfriend|boyfriend|chatgpt|\bcelebrity|who (won|invented|discovered)|\d ?[-+*x/] ?\d/;
@@ -129,12 +128,10 @@
     return f ? f[1] : "";
   };
   const soon = () => "It is not an instant download. " + faq("Do I get it").replace(/^No\. /, "");
-  const opens = (i) => `${i.name} ${i.id === "realestate" ? "opens" : "open"} next.`;
   const demo = (p) => ({ label: "Watch the demo", go: p.id });
   const add = (p) => ({ label: "Add to order", add: p.id });
   const see = (label, href) => ({ label, href });
   const team = (q) => ({ label: "Ask the team", ask: q });
-  const status = (p) => ind(p.industry).open ? "" : `${opens(ind(p.industry))} You can watch the demo now and ask the team about it.`;
   const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
   const does = (p) => /^Ask\b/.test(p.line) ? `With <b>${p.name}</b> you can ${low(p.line)}` : `<b>${p.name}</b> ${low(p.line)}`;
   const card = (p, story) => ({
@@ -144,7 +141,7 @@
       p.id === "appointments"
         ? "For example, when a returning patient’s checkup is due, it can send a reminder with their permission and offer free slots."
         : `You get ${low(p.get)}.`,
-      status(p) || say("ask", ["Want to see it working?", "Shall I show you the demo?", "The demo is short. Want a look?"])
+      say("ask", ["Want to see it working?", "Shall I show you the demo?", "The demo is short. Want a look?"])
     ],
     acts: [demo(p), add(p)],
     chips: ["What does it cost?", "What do you need from me?", "What changes for me?"],
@@ -169,21 +166,21 @@
     order: () => ({ text: ["Add the bots you want and send your order on WhatsApp. Our team will contact you to set up a call and agree a price for your business.", "Once you approve, we build and test the bots, then train your team."], acts: [see("See all bots", "#products"), see("Go to your order", "#order")] }),
     sample: () => ({ text: ["The demos use sample data. They show how each product works, not a real customer's results."], acts: [see("Watch the demos", "#demo")] }),
     demo: () => ({ text: ["Every product has a short demo. Pick a problem in the list and press play."], acts: [see("Watch the demos", "#demo")] }),
-    industries: () => ({ text: ["<b>E-commerce</b> is open now. <b>Restaurants, clinics, real estate, salons and gyms, and coaching and tuition</b> open next, and you can already watch their demos.", "Manufacturing, agencies and professional services come after these."], chips: D.industries.map((i) => i.name) }),
+    industries: () => ({ text: ["Choose a business to see its demos."], chips: D.industries.map((i) => i.name) }),
     products: () => ({ text: [`We have ${products.length} bots. Choose your business to see the ones that fit.`], acts: [see("See all bots", "#products")], chips: D.industries.map(i => i.name) }),
     self: () => ({ text: ["I’m <b>Ezu</b>, the store’s AI guide.", "I know this website well and nothing else. For anything more, our team is on WhatsApp."], acts: [team("")], chips: ["What do you sell?", "How do I order?"] }),
     about: () => ({ text: ["EzyDhandha is an online store for AI agents and automations. Tell us what slows your business down, watch a short demo, and our team builds it for you.", "And I am Ezu. I show people around."], chips: ["What do you sell?", "How do I order?"] })
   };
-  const trade = (id) => ({ text: [ind(id).open ? `Good news, ${ind(id).name} is open now. What would you like help with?` : `${opens(ind(id))} These demos are ready to watch now:`], acts: shelf(id), small: true, industry: id });
+  const trade = (id) => ({ text: [`Which demo would you like to see for <b>${ind(id).name.toLowerCase()}</b>?`], acts: shelf(id), small: true, industry: id });
   const adding = q => /^(please )?add\b|\badd (it|this|that)\b|\bto (?:(?:my|the) (?:order|cart)|cart)\b|\b(want|like) to (buy|order)\b|i want (it|this)\b/.test(q);
   const forProduct = (p, topic, q) => {
     if (topic === "demo") return { text: [`Here is the short demo of <b>${p.name}</b>.`], acts: [demo(p)], product: p };
     if (/what (do|will) i get|\bgive(s)? me\b|\bincluded?\b/.test(q)) return { text: [`With <b>${p.name}</b> you get: ${p.get}.`], acts: [demo(p)], product: p };
     if (/what.*(need|want|give|require|provide)|(need|want) from me|\brequire/.test(q)) return { text: [`For <b>${p.name}</b>, you give us: ${p.need.charAt(0).toLowerCase() + p.need.slice(1)}.`, "We set everything up and train you."], acts: [demo(p)], product: p };
     if (/before|\bafter\b|what changes|benefit|how (will|does|can) it help|\bwhy\b/.test(q)) return { text: [`<b>Before:</b> ${p.before}`, `<b>After:</b> ${p.after}`], acts: [demo(p)], product: p };
-    if (topic === "price") return { text: [`The price of <b>${p.name}</b> depends on your business. Our team will arrange a call and agree a quote with you before work starts.`, status(p)], acts: [add(p), team(`I would like to know about ${p.name}.`)], product: p };
+    if (topic === "price") return { text: [`The price of <b>${p.name}</b> depends on your business. Our team will arrange a call and agree a quote with you before work starts.`], acts: [add(p), team(`I would like to know about ${p.name}.`)], product: p };
     if (topic === "time") return { text: [p.days ? `<b>${p.name}</b> is ready in about ${p.days} days.` : soon()], product: p };
-    if (adding(q)) return { text: [`Press the button to add <b>${p.name}</b> to your order.`, status(p)], acts: [add(p)], product: p };
+    if (adding(q)) return { text: [`Press the button to add <b>${p.name}</b> to your order.`], acts: [add(p)], product: p };
     return null;
   };
   const sorry = (raw) => ({ text: [say("sorry", ["That one is outside my little world. I only know EzyDhandha: our products, demos, prices and ordering.", "I wish I could help with that, but I only know this website. Ask me about our products, prices or ordering.", "I would only be guessing there. EzyDhandha is what I know well: products, demos, prices and ordering."])], chips: ["What do you sell?", "How much does it cost?", "How do I order?"], miss: true });
@@ -253,7 +250,6 @@
       }
     }
     if (trd && (!topic || ["choose", "products", "industries", "about", "demo"].includes(topic))) return trade(trd);
-    if (later.test(q)) return { text: ["Manufacturing, agencies and professional services come after restaurants, clinics and real estate.", faq("My industry")], acts: [team(raw.trim())] };
     if (otherTrades.test(q)) return { text: [faq("My industry")], acts: [team(raw.trim())] };
     if (topic) return replies[topic]();
     return sorry(raw);
@@ -369,8 +365,10 @@
       // Recreate actions and suggestions from the current catalog. Storage
       // supplies no URLs, callbacks, product objects or button definitions.
       const r = D.answer(t.question, ctx);
+      // Refresh old launch announcements without losing the conversation.
       if (r.product?.id === t.product && Array.isArray(t.lines) && t.lines.length > 0 && t.lines.length <= 8 &&
-          t.lines.every(line => typeof line === "string" && line.length <= 1500)) r.text = t.lines;
+          t.lines.every(line => typeof line === "string" && line.length <= 1500 &&
+            !/\bopen(?:s|ing)? (?:now|next)\b|professional services come after/i.test(line))) r.text = t.lines;
       render(r);
       record(t.question, r);
     }
