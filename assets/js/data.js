@@ -15,7 +15,8 @@ window.EZD = {
     { id: "ecommerce",  sign: "Shop", name: "E-commerce",  open: true  },
     { id: "restaurant", sign: "Food", name: "Restaurants", open: false },
     { id: "clinic",     sign: "Care", name: "Clinics",     open: false },
-    { id: "realestate", sign: "Homes", name: "Real estate", open: false }
+    { id: "realestate", sign: "Homes", name: "Real estate", open: false },
+    { id: "salons", sign: "Salon or gym", name: "Salons and gyms", open: false }
   ],
 
   // Demo colours, all from the red theme: [background, deep shade, text on background, label colour]
@@ -606,10 +607,65 @@ window.EZD = {
         reply: "Booked for 11 am. Meet at the east gate.",
         flat: "Flat B", day: "Saturday", time: "11:00 am", gate: "East gate"
       }
+    },
+
+    /* ---------------- SALONS AND GYMS ---------------- */
+    {
+      id: "chair-booking", sign: "Chair", industry: "salons", name: "Chair Booking",
+      color: "silver", icon: "calendar", price: null, days: null,
+      aliases: ["salon", "hairdresser", "waitlist", "cancellation", "appointment", "stylist"],
+      problem: "A last-minute cancellation leaves a chair empty",
+      line: "Offers a cancelled appointment to someone waiting.",
+      before: "A client cancels at lunchtime. Your stylist loses an hour while the front desk is busy.",
+      after: "The next person waiting gets an offer for a service that fits. The bot checks the opening again before it books.",
+      need: "Your live salon diary, service lengths, stylist availability and a waiting list of clients who asked for alerts",
+      get: "The new booking in your diary and a confirmation for the client",
+      beats: ["A client cancels the 4 pm slot", "The next client accepts the opening", "The stylist’s diary updates"],
+      scene: "salonday",
+      demo: {
+        date: "Tuesday, 12 Jan", chair: 2,
+        old: "Haircut", service: "Wash & trim",
+        offer: "A 4 pm slot just opened. Want it?", reply: "Yes please, a wash and trim."
+      }
+    },
+    {
+      id: "membership-renewal", sign: "Pass", industry: "salons", name: "Membership Renewal",
+      color: "red", icon: "repeat", price: null, days: null,
+      aliases: ["gym", "fitness", "member", "payment", "expiry", "subscription"],
+      problem: "My team chases gym renewals by hand",
+      line: "Extends a gym pass once payment clears.",
+      before: "Members pay, then wait for someone at the desk to update their pass.",
+      after: "A member gets your payment link on request. The expiry date changes once your payment provider confirms the renewal.",
+      need: "Your membership records, renewal terms, payment links and access to payment confirmations",
+      get: "An updated pass for the member and the new expiry date in your records",
+      beats: ["A member asks for one more month", "They get a payment link", "Payment extends the pass to February"],
+      scene: "gympass",
+      demo: {
+        number: "0486", expires: "31 Jan 2027", renewed: "28 Feb 2027",
+        request: "Can I renew for one more month?", link: "Pay for February"
+      }
+    },
+    {
+      id: "come-back-offer", sign: "Return", industry: "salons", name: "Come Back Offer",
+      color: "flame", icon: "tag", price: null, days: null,
+      aliases: ["salon", "return", "offer", "discount", "haircut", "repeat visit"],
+      problem: "Clients forget to book their next trim",
+      line: "Sends a timed offer to clients who asked for one.",
+      before: "Tracking who is due for a trim means paging through old appointments.",
+      after: "Six weeks after a haircut, a client who opted in gets your offer and a booking link. Anyone who opted out or already booked is skipped.",
+      need: "Your visit history, current bookings, offer rules, booking link, WhatsApp access and marketing opt-ins",
+      get: "One offer per eligible client and a record of who received it",
+      beats: ["Six weeks pass since a haircut", "The client opted in to offers", "They get the offer and a booking link"],
+      scene: "salonvisit",
+      demo: {
+        last: "2 Nov", service: "Haircut", interval: "6 weeks ago",
+        visit: "14–19 Dec", price: 600, discount: 20
+      }
     }
   ],
 
   icons: {
+    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/>',
     ruler: '<path d="M2 16 16 2l6 6L8 22zM6 12l2 2m2-6 2 2m2-6 2 2"/>',
     outfit: '<path d="M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/>',
     phone: '<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2C10.500 21 3 13.500 3 5a2 2 0 012-2z"/>',

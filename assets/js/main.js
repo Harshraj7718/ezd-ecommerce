@@ -8,7 +8,8 @@
     ecommerce: { path: "online-shops", title: "Online shops", label: "Online shop", icon: "cart", color: "red" },
     restaurant: { path: "restaurants", title: "Restaurants", label: "Restaurant", icon: "bowl", color: "flame" },
     clinic: { path: "clinics", title: "Clinics", label: "Clinic", icon: "medical", color: "silver" },
-    realestate: { path: "real-estate", title: "Real estate", label: "Real estate", icon: "home", color: "amber" }
+    realestate: { path: "real-estate", title: "Real estate", label: "Real estate", icon: "home", color: "amber" },
+    salons: { path: "salons-and-gyms", title: "Salons and gyms", label: "Salon or gym", icon: "scissors", color: "red" }
   };
   D.icons.medical = '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>';
   D.icons.menu = '<path d="M3 6h18M3 12h18M3 18h18"/>';

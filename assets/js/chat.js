@@ -10,6 +10,9 @@
 
   /* ---------- what people call each product: [pattern, points] ---------- */
   const names = {
+    "chair-booking": [[/chair booking|salon (appointment|booking|slot)|haircut|salon.*cancel|barber.*slot/, 8]],
+    "membership-renewal": [[/membership|gym pass|renew.*gym/, 7]],
+    "come-back-offer": [[/come ?back offer|salon (offer|visit)|bring back (a )?(salon|gym)|salon.*(return|offer|back)/, 8]],
     "site-visit-booking": [[/site visits?|property (visits?|viewings?|tours?)|book .*viewing|visit a flat|schedule a viewing|tour a flat/, 7]],
     "treatment-follow-up": [[/treatment (plan|follow|visit|reminder)|next treatment|course of visits|visit (two|2) of|treatment.*booking/, 8]],
     "bring-back-regulars": [[/regulars?|repeat (guests?|diners?)|stamp card|returning diners?|bring .* (guests?|diners?) back/, 7]],
@@ -58,13 +61,14 @@
     "rent-reminder": [[/\brent\b|tenants?/, 4]]
   };
   const trades = {
+    salons: /\bsalons?\b|barber|haircut|\bgyms?\b|fitness studio/,
     restaurant: /restaurant|\bcafe\b|\bfood\b|\bdhaba\b|\bbakery\b|cloud kitchen/,
     clinic: /clinic|doctor|hospital|dentist|dental|\bpatients?\b/,
     realestate: /real ?estate|property|properties|\bbroker/,
     ecommerce: /e[ -]?commerce|online (shop|store|brand|business)|cloth|boutique|fashion|\bkurta|hoodie|streetwear|sneaker|jewel/
   };
   const later = /school|education|coaching|college|tuition|factory|manufactur|agency owner|professional services/;
-  const otherTrades = /salon|\bgym\b|\bhotel|travel|transport|farm|garage|lawyer|accountant|\bpharmacy|laundry|photographer/;
+  const otherTrades = /\bhotel|travel|transport|farm|garage|lawyer|accountant|\bpharmacy|laundry|photographer/;
 
   // Things that are clearly not about this store
   const offTopic = /weather|\bnews\b|cricket|football|\bipl\b|movie|\bsongs?\b|\bpoem|\bessay|\bjokes?\b|\bstory\b|recipe|politic|president|prime minister|election|capital of|homework|\bmaths?\b|translate|horoscope|bitcoin|crypto|stock market|\bcode\b|python|javascript|\bfever\b|medicine|what is love|girlfriend|boyfriend|chatgpt|\bcelebrity|who (won|invented|discovered)|\d ?[-+*x/] ?\d/;
@@ -161,7 +165,7 @@
     order: () => ({ text: ["Add the bots you want and send your order on WhatsApp. Our team will contact you to set up a call and agree a price for your business.", "Once you approve, we build and test the bots, then train your team."], acts: [see("See all bots", "#products"), see("Go to your order", "#order")] }),
     sample: () => ({ text: ["The demos use sample data. They show how each product works, not a real customer's results."], acts: [see("Watch the demos", "#demo")] }),
     demo: () => ({ text: ["Every product has a short demo. Pick a problem in the list and press play."], acts: [see("Watch the demos", "#demo")] }),
-    industries: () => ({ text: ["<b>E-commerce</b> is open now. <b>Restaurants, clinics and real estate</b> open next, and you can already watch their demos.", "Education, manufacturing, agencies and professional services come after these."], chips: D.industries.map((i) => i.name) }),
+    industries: () => ({ text: ["<b>E-commerce</b> is open now. <b>Restaurants, clinics, real estate, salons and gyms</b> open next, and you can already watch their demos.", "Education, manufacturing, agencies and professional services come after these."], chips: D.industries.map((i) => i.name) }),
     products: () => ({ text: [`We have ${products.length} bots. Choose your business to see the ones that fit.`], acts: [see("See all bots", "#products")], chips: D.industries.map(i => i.name) }),
     self: () => ({ text: ["I am <b>Ezu</b>, a small flying bot. Not a human, but I try to be good company.", "I know this website well and nothing else. For anything more, our team is on WhatsApp."], acts: [team("")], chips: ["What do you sell?", "How do I order?"] }),
     about: () => ({ text: ["EzyDhandha is an online store for AI agents and automations. Tell us what slows your business down, watch a short demo, and our team builds it for you.", "And I am Ezu. I show people around."], chips: ["What do you sell?", "How do I order?"] })
