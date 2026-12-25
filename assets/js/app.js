@@ -34,8 +34,10 @@
         <a href="/bots/" style="--t:#F2F2F2;--i:#171717"><span>${D.icon("list")}</span>All</a>
         ${kinds.map(k => `<a href="/${k[3]}/" style="--t:${k[5]};--i:${k[6]}"><span>${D.icon(k[4])}</span>${k[1]}</a>`).join("")}
       </nav>
+      <div class="ha-hero">
       <ul class="ha-banners" aria-label="Featured">${banners.map(([t, s, to, img]) =>
-        `<li><a href="${to}"><span><small>${s}</small><b>${t}</b><u>Watch demos</u></span><img src="/assets/img/${img}" alt=""></a></li>`).join("")}</ul>
+        `<li><a href="${to}"><span><small>${s}</small><b>${t}</b><u>Watch demos</u></span><img src="/assets/img/${img}" alt=""></a></li>`).join("")}</ul></div>
+      ${D.promo()}
       ${section("Categories", "/bots/", "See all", `<ul class="ha-cats">${kinds.map(k => `<li><a href="/bots/?c=${k[0]}">
         <h3>${D.icon(k[4])}<span>${k[2]}</span>›</h3><div>${of(k[0]).slice(0, 3).map(p => `<figure>${pic(p)}<figcaption>${p.name}</figcaption></figure>`).join("")}</div></a></li>`).join("")}</ul>`)}
       ${section("Start here", "/bots/", "See all", `<ul class="ha-strip">${["whatsapp-sales", "order-taking", "missed-call", "flat-shortlist", "chair-booking", "trial-class"].map(D.byId).map(small).join("")}</ul>`)}

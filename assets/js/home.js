@@ -63,7 +63,7 @@
           <ul>${list.map(([id, s]) => `<li><a href="/${s.path}/">${D.icon(s.icon)}<span>${s.title}</span><small>${count(id)}</small></a></li>`).join("")}
             <li><a href="/bots/">${D.icon("list")}<span>See all bots</span><small>${D.products.length}</small></a></li></ul>
         </div>
-        <div class="hs-slides" id="hs-slides">${slides.map((s, i) => `<div class="hs-slide" ${i ? "hidden" : ""}>
+        <div class="hs-slides" id="hs-slides">${D.promoStrip()}${slides.map((s, i) => `<div class="hs-slide" ${i ? "hidden" : ""}>
             <div class="hs-copy">${i ? "<h2>" : "<h1>"}${s.title}<span>${s.gold}</span>${i ? "</h2>" : "</h1>"}<p>${s.text}</p>
               <div class="hs-actions"><a class="hs-btn" href="${s.to}">Watch demos</a><a class="hs-btn hs-line" href="/bots/">All ${D.products.length} bots</a></div></div>
             ${s.art}</div>`).join("")}
@@ -126,8 +126,6 @@
     });
     const cats = $("#hs-cats"), side = $("#hs-side");
     cats.onclick = () => {
-      // on small screens the list opens; on wide screens it is already there, so move to it
-      if (getComputedStyle(cats).getPropertyValue("--fixed").trim()) return side.querySelector("a").focus();
       const open = side.classList.toggle("open");
       cats.setAttribute("aria-expanded", open);
     };
