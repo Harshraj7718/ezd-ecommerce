@@ -111,7 +111,8 @@
 
   const dock = `<div class="dock" id="dock">
     <button class="btn ask-us" id="ask" aria-expanded="false" aria-controls="chat">Ask Ezu</button>
-    <button class="btn primary order-now" id="add">Order now</button>
+    ${page === "order" ? '<a href="/bots/" class="btn ghost" id="add">Browse bots</a>' :
+      '<button class="btn primary order-now" id="add">Order now</button>'}
     </div><div class="toast" id="toast" role="status"></div>`;
   const footer = `<footer class="store-foot"><div class="wrap">${logo}
     <nav aria-label="Footer"><a href="/bots/">All bots</a><a href="/how-it-works/">How it works</a><a href="/order/">Your order</a></nav>

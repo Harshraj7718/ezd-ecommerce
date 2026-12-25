@@ -11,6 +11,7 @@
 .buy-tap { background: var(--red); color: white; padding: 9px 19px; border-radius: 22px; font-size: 15px; font-weight: 600; }
 .sell-text { display: block; width: fit-content; padding: 9px 13px; color: #fff; border-radius: 16px 16px 16px 4px; background: #323234; font-size: clamp(14px,4.2cqw,17px); }
 .sell-text.reply { justify-self: end; background: #15553f; margin-left: auto; border-radius: 16px 16px 4px; }
+.sell-text .read-status { white-space: nowrap; }
 .sell-text .i { display: inline-block; color: #9cdefd; width: 17px; height: 14px; vertical-align: middle; margin-left: 6px; }
 .shop-thread { display: grid; min-height: 0; width: min(100%,435px); grid-template-rows: auto minmax(0,1fr); gap: 10px; }
 .shop-thread-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #ffffff36; padding-bottom: 9px; font-size: 18px; font-weight: 600; }
@@ -166,11 +167,15 @@
 .cover-parcel .address-label {font-size:min(7.8cqh,6.65cqw);line-height:1.31;}
 .cover-studio .studio-grid {gap:2px;}
 @media (prefers-reduced-motion:no-preference) {
- .lit .object-cover:not(.cover-kitchen,.cover-outfit)>:first-child {animation:place-product .8s cubic-bezier(.22,1,.36,1) both}
+ .lit .object-cover:not(.card-link,.cover-kitchen,.cover-outfit)>:first-child {animation:place-product .8s cubic-bezier(.22,1,.36,1) both}
 }
 .story-body .insta-photo,.object-cover.cover-directSale { background:#d4d4df; overflow:hidden; }
-.story-body .insta-photo { width:auto; aspect-ratio:2/3; max-width:100%; }
-.story-body .insta-photo img { height:calc(100% - 35px); object-fit:contain; }
+.story-body .insta-photo {
+  --icons:35px;
+  box-sizing:content-box; height:calc(100% - var(--icons)); padding-bottom:var(--icons);
+  width:auto; max-width:100%; aspect-ratio:1365 / 2048;
+}
+.story-body .insta-photo img { display:block; border-radius:0; }
 .social-actions { position:absolute; left:0; bottom:0; width:100%; height:35px; color:#141414; background:white; padding:6px; }
 .insta-photo>span { bottom:40px; font-size:13px; padding:5px 8px; }
 .cover-directSale .comment-sample { bottom:31%; }
@@ -184,7 +189,8 @@
 @container (max-height:365px) and (max-width:509px) {
   .social-order .story-body, .camo-launch .story-body { grid-template-columns:43% minmax(0,1fr); grid-template-rows:minmax(0,1fr); align-items:center; }
   .insta-photo > span { font-size:12px; left:4px; bottom:32px; padding:3px 6px; }
-  .insta-photo .social-actions { height:28px; }
+  .story-body .insta-photo { --icons:28px; }
+  .insta-photo .social-actions { height:var(--icons); }
   .launch-phone { padding:9px; }
   .launch-phone .sell-text { padding:5px 7px; font-size:13px; }
   .launch-stock { right:0; font-size:13px; padding:6px 9px; }

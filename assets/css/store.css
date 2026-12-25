@@ -434,7 +434,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 /* Shelf pictures use the actual pieces from the corresponding demo. */
 .object-card { color: var(--fg); }
 .object-cover { position: relative; display: block; height: 186px; border-radius: 18px; overflow: hidden; container-type: size; }
-.object-cover.card-link { overflow: visible; container-type: normal; }
+.object-cover.card-link { overflow: visible; container-type: normal; text-decoration: none; }
 .card-link > .object-cover { height: 100%; border-radius: inherit; }
 .object-cover:focus-visible { outline-offset: 3px; }
 .object-copy { display: flex; flex-direction: column; padding: 18px 8px 28px; }

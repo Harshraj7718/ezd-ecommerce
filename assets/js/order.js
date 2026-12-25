@@ -21,10 +21,10 @@
     <div class="checkout panel" id="order">
       <div class="checkout-head">
         <${title} id="order-title" tabindex="-1">Your order</${title}>
-        ${inline ? '<a href="/bots/">Browse bots</a>' :
+        ${inline ? "" :
           `<button type="button" class="icon-btn bare" id="order-close" aria-label="Close order" autofocus>${D.icon("close")}</button>`}
       </div>
-      <p class="checkout-intro">Our team will contact you to arrange a call and agree on a price for your business. No payment here.</p>
+      <p class="checkout-intro">Request a free quote. We’ll call to discuss price and timing.</p>
       <ul id="order-items" aria-label="Bots in your order"></ul>
       <label class="checkout-check"><input id="support" type="checkbox"> Ask about monthly support</label>
       <details id="order-details">
@@ -90,10 +90,10 @@
   }
 
   function row(p, suggestion = false) {
-    const open = D.industries.find((ind) => ind.id === p.industry).open;
-    return `<li style="${D.paint(p)}">
-      <span class="tile">${D.icon(p.icon)}</span>
-      <span><b>${p.name}</b><small>${open ? "Price agreed before we start" : "Opening next, ask us about it"}</small></span>
+    const industry = D.industries.find(ind => ind.id === p.industry);
+    return `<li>
+      <img class="catalog-art" src="/assets/img/cards/${p.id}.jpg" width="54" height="54" alt="" loading="lazy">
+      <span><b>${p.name}</b><small>${industry.id === "ecommerce" ? "Online shops" : industry.name}${industry.open ? "" : " · Opening&nbsp;next"}</small></span>
       ${suggestion ?
         `<label><input type="checkbox" value="${p.id}" aria-label="Include ${p.name}" ${cart.length || declined === p.id ? "" : "checked"}></label>` :
         `<button type="button" class="icon-btn bare" data-remove="${p.id}" aria-label="Remove ${p.name}">${D.icon("close")}</button>`}
@@ -105,7 +105,7 @@
     add.removeAttribute("aria-label");
     add.removeAttribute("aria-haspopup");
     if (inline) {
-      add.textContent = "Send on WhatsApp";
+      add.textContent = cart.length ? "Browse more bots" : "Browse bots";
     } else if (p && !cart.includes(p.id)) {
       add.textContent = `Add ${p.name}`;
       // Leave room on both sides of the label, including with fallback fonts.
@@ -117,7 +117,7 @@
       }
     } else {
       add.setAttribute("aria-haspopup", "dialog");
-      add.textContent = cart.length ? `Send order (${cart.length})` : "Order now";
+      add.textContent = cart.length ? `Review order (${cart.length})` : "Order now";
     }
   }
 
@@ -135,7 +135,7 @@
     items.innerHTML = cart.map((id) => row(D.byId(id))).join("") +
       (p && !cart.includes(p.id) ? row(p, true) : "");
     if (!items.children.length) {
-      items.innerHTML = '<li>No bots selected. You can ask our team to help you choose.</li>';
+      items.innerHTML = '<li>No bots selected. Ask us to help you choose or browse the demos.</li>';
     }
     renderAdd();
     renderMessage();
@@ -186,7 +186,7 @@
 
   cartButton.onclick = openOrder;
   add.onclick = () => {
-    if (inline) return send.click();
+    if (inline) return;
     const p = D.current();
     if (p && !cart.includes(p.id)) toggle(p.id);
     else openOrder(add);

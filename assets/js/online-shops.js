@@ -29,7 +29,11 @@
       <ul>${d.points.map((x,i)=>`<li ${card?"":at(4800+i*900)}>${x}</li>`).join("")}</ul>
       <strong ${card?"":at(9410)}>${D.icon("check")}Listed</strong>
     </div></div>`;
-  const bubble = (text, own=false) => `<span class="sell-text${own?" reply":""}">${text}${own?D.icon("ticks"):""}</span>`;
+  const bubble = (text, own=false) => {
+    const message = own ? text.replace(/\S+$/, word =>
+      `<span class="read-status">${word}${D.icon("ticks")}</span>`) : text;
+    return `<span class="sell-text${own?" reply":""}">${message}</span>`;
+  };
 
   // Each frame keeps the last two messages. Sharing a grid cell reserves the
   // tallest exchange so the product stays still when a new reply arrives.
