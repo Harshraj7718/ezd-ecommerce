@@ -12,9 +12,7 @@
   const at = (t) => `data-at="${Math.round(t)}"`;
 
   /* ---------- product photos (sources: assets/img/CREDITS.md) ---------- */
-  const pic = (file) => `<img class="ph ph-${file}" src="assets/img/${file}.webp" alt="" decoding="async">`;
-  // Fetch them early, so no demo starts with an empty frame
-  addEventListener("load", () => ["kurta-shop", "kurta-cut", "bag", "shoe", "cream", "folded", "festive", "outdoor"].forEach((f) => { new Image().src = `assets/img/${f}.webp`; }));
+  const pic = (file) => `<img class="ph ph-${file}" src="/assets/img/${file}.webp" alt="" decoding="async">`;
   const goods = { kurta: ["Red kurta", "Size M, ₹899", "kurta-shop"], shoe: ["White sneakers", "Size 6, ₹1,499", "shoe"], bag: ["Red handbag", "2 pieces, ₹2,200", "bag"] };
 
   /* ---------- shared pieces ---------- */
@@ -123,21 +121,24 @@
     audit(d) {
       const t0 = 1700, gap = 1300, fin = t0 + d.rows.length * gap;
       return {
-        beats: [0, 1200, fin], end: fin + 2000,
-        html: win("sc-audit sc-board", "yourshop.example", status([[0, "Opening the website"], [1200, "Checking every page"], [fin, "Fix list ready"]]), `
+        beats: [0, 1200, fin], end: fin + 4100,
+        html: win("sc-audit sc-board", "yourshop.example", status([[0, "Opening the website"], [1200, "Checking every page"], [fin, "Title suggested"]]), `
           <div class="load" data-prog data-from="1200" data-dur="${fin - 1200}"></div>
           <div class="gauge"><div class="ring" data-prog data-from="1500" data-dur="${fin - 1700}" style="--v:${d.score}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" pathLength="100"/></svg><b data-count="${d.score}" data-from="1500" data-dur="${fin - 1700}">0</b></div><span>Score out of 100</span></div>
-          <ul>${d.rows.map(([a, b], i) => `<li ${at(t0 + (i + 1) * gap - 350)} data-busy="${t0 + i * gap}"><span class="rt"><b>${a}</b></span><span class="res"><i class="spin"></i><em class="${/first/i.test(b) ? "warn" : ""}">${b}</em></span></li>`).join("")}</ul>`)
+          <ul>${d.rows.map(([a, b], i) => `<li ${at(t0 + (i + 1) * gap - 350)} data-busy="${t0 + i * gap}"><span class="rt"><b>${a}</b></span><span class="res"><i class="spin"></i><em class="${/first/i.test(b) ? "warn" : ""}">${b}</em></span></li>`).join("")}</ul>
+          <div class="title-fix rv" ${at(fin)}><small>${d.page}</small><b>Suggested page title</b><p>${d.suggestedTitle}</p></div>`)
       };
     },
 
     calendar(d) {
-      const pics = ["kurta-shop", "bag", "shoe", "folded", "bag", "cream"], fin = 8000;
+      const pics = ["kurta-shop", "bag", "shoe", "folded", "bag", "cream"], fin = 10900;
       return {
-        beats: [0, 1100, 6600], end: 10300,
-        html: win("sc-cal", "Content plan", status([[0, "Learning your style"], [1100, "Creating posts"], [6200, "Waiting for your yes"], [fin, "Week scheduled"]]), `
+        beats: [0, 1100, 6200], end: 13200,
+        html: win("sc-cal", "Content plan", status([[0, "Learning your style"], [1100, "Creating posts"], [6200, "Friday preview"], [9800, "Waiting for your yes"], [fin, "Week scheduled"]]), `
           <div class="days">${d.posts.map(([day, title], i) => `<div class="day"><div class="post" ${at(1900 + i * 750)} data-busy="${1200 + i * 750}"><i class="spin"></i><span class="pimg p${i}">${pic(pics[i])}</span></div><div class="meta"><span><b>${title}</b><small>${day}, ${["10 am", "1 pm", "6 pm"][i % 3]}</small></span><span class="mark" ${at(fin + 150 + i * 90)}>${icon("check")}</span></div></div>`).join("")}</div>
-          <div class="approve"><span>6 posts for next week</span><span class="go"><span class="btn-fake" ${at(fin)}><i>Approve week</i><em>${icon("check")}Approved</em></span><span class="cursor" data-at="6500" data-busy="7800"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11.500-6.800 1L16 21l-3 1.500-3.700-6.800L4 20z" fill="#0A0A0A" stroke="#fff" stroke-width="1.500"/></svg></span></span></div>`)
+          <div class="friday-post rv" ${at(6200)} data-off="9800"><span>${pic(pics[4])}</span>
+            <div><b>Friday · ${d.posts[4][1]}</b><p>${d.caption}</p></div></div>
+          <div class="approve"><span>6 posts for next week</span><span class="go"><span class="btn-fake" ${at(fin)}><i>Approve week</i><em>${icon("check")}Approved</em></span><span class="cursor" data-at="9800" data-busy="10700"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11.500-6.800 1L16 21l-3 1.500-3.700-6.800L4 20z" fill="#0A0A0A" stroke="#fff" stroke-width="1.500"/></svg></span></span></div>`)
       };
     },
 

@@ -1,8 +1,6 @@
 /* Ezu, the flying helper: a red and gold bot with feather wings, drawn in real 3D.
-   Ezu sits on the "Ask Ezu" button like a small bird: breathes, blinks, looks around, ruffles its feathers.
-   While the page scrolls Ezu takes off and flies beside it: hard wing strokes when you scroll fast,
-   a glide when you slow down. When the page stops, Ezu lands on the button again.
-   On phones it stays in the bottom bar, so it never covers the page. Tap it to open the chat.
+   The dock reserves a perch beside Ask Ezu. Ezu flaps with scrolling and looks
+   at the pointer without flying across controls or the demo.
    3D by three.js (https://threejs.org, MIT licence). Without it the page works the same, only without the bot. */
 (function () {
   const D = window.EZD;
@@ -20,7 +18,7 @@
     s.crossOrigin = "anonymous";
     s.onload = () => { try { start(window.THREE); } catch (e) { const f = $(".flyer"); if (f) f.remove(); } };
     document.head.append(s);
-  }, 900));
+  }, 120));
 
   /* ---------- the bot ---------- */
   function build(T, renderer) {
@@ -142,7 +140,6 @@
 
   /* ---------- flying ---------- */
   function start(T) {
-    const small = () => innerWidth < 700;
     const btn = document.createElement("button");
     btn.type = "button"; btn.className = "flyer"; btn.tabIndex = -1; btn.setAttribute("aria-hidden", "true");
     document.body.append(btn);
@@ -153,48 +150,36 @@
     const me = build(T, renderer), VIEW = 7; // the drawing is 7 units wide, the ball is 2
     cam.position.set(0, .35, VIEW / 2 / Math.tan(13 * Math.PI / 180));
     let size = 0;
-    const fitSize = () => { const s = innerWidth < 960 ? 106 : 224; if (s === size) return; size = s; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(s, s); Object.assign(renderer.domElement.style, { marginLeft: -s / 2 + "px", marginTop: -s / 2 - .35 / VIEW * s + "px" }); };
+    const fitSize = () => { const s = innerWidth < 960 ? 68 : 82; if (s === size) return; size = s; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(s, s); Object.assign(renderer.domElement.style, { marginLeft: -s / 2 + "px", marginTop: -s / 2 - .35 / VIEW * s + "px" }); };
 
-    const dust = document.createElement("canvas"); dust.className = "sparks"; dust.setAttribute("aria-hidden", "true"); document.body.append(dust);
-    const pen = dust.getContext("2d"); let bits = [], dirty = false;
-
-    const ball = () => size / VIEW; // radius of the ball on screen
-    const docked = () => innerWidth < 960;
-    // Where Ezu sits: on the button, in the bottom bar on phones, or on the top edge of the chat
     const home = () => {
-      if (D.chat.isOpen) { const r = $("#chat").getBoundingClientRect(); if (innerWidth < 621) return { x: r.left + 54, y: r.top + $("#chat header").offsetHeight / 2 + 6 }; return { x: r.right - 84, y: Math.max(66, r.top - ball() * .8) }; }
-      if (docked()) { const r = $("#dock").getBoundingClientRect(); return { x: 55, y: r.top + 40 }; }
-      const r = $("#ask").getBoundingClientRect(); return { x: r.left + r.width * .34, y: r.top - ball() * .9 };
-    };
-    // Where Ezu flies while the page scrolls: down the right edge, a little ahead of the scroll.
-    // On phones it flies inside the bottom bar, so it never covers the text.
-    const beside = (t) => {
-      if (docked()) return { x: 55 + Math.sin(t * 2.1) * 4, y: $("#dock").getBoundingClientRect().top + 44 + Math.sin(t * 3.3) * 2 + way * 2 };
-      const w = document.documentElement.clientWidth;
-      return { x: w - Math.max(62, Math.min(104, (w - 1184) / 4)) + Math.sin(t * .83) * 6, y: innerHeight * (.45 + way * .2) + Math.sin(t * 1.27) * innerHeight * .05 };
+      if (D.chat.isOpen) {
+        const r = $("#chat header").getBoundingClientRect();
+        return { x: r.left + 44, y: r.top + r.height / 2 + 4 };
+      }
+      const ask = $("#ask").getBoundingClientRect();
+      return { x: innerWidth < 960 ? 34 : ask.left - 50, y: ask.top + ask.height / 2 + 4 };
     };
 
     let still = calm;
     try { still = still || localStorage.getItem("ezd-still") === "1"; } catch (e) {}
-    let leg = null, ride = false, moved = -9, pace = 0, way = 0, seenY = scrollY, landed = false, base = home();
-    let x = innerWidth + 90, y = innerHeight * .3, vx = 0, vy = 0, beat = 0, amp = 1, fold = 0, crouch = 0, ruffle = 0, nextRuffle = 5, glide = 0, tired = 0, far = 1; // far: smaller in the air, so the wings fit beside the page
+    let ride = false, moved = -9, pace = 0, way = 0, seenY = scrollY, landed = true;
+    let {x, y} = home(), beat = 0, amp = 0, fold = .8, crouch = 0, ruffle = 0, nextRuffle = 5;
     let rx = 0, ry = 0, rz = 0, ex = 0, ey = 0, gx = 0, gy = 0, look = 0, tilt = 0, nextTilt = 3, blink = 2, twice = false, mood = "", moodT = 0;
     let mx = 0, my = 0, mouse = -9, last = 0, raf = 0, time = 0;
     addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; mouse = time; }, { passive: true });
 
-    // Take off towards a point on a curved path
-    const flyTo = (p, hop) => {
-      const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, side = Math.random() < .5 ? -1 : 1, bow = d * rnd(.1, .24) * side;
-      leg = { t: 0, d: clamp(.6 + d / 720, .8, 2.7), x0: x, y0: y, x1: p.x, y1: p.y, cx: x + dx / 2 - dy / d * bow, cy: clamp(y + dy / 2 + dx / d * bow - 40, 110, innerHeight - 90), wait: landed && !hop ? .26 : 0, len: d };
-      landed = false; glide = 0; tired = rnd(.5, .9);
-    };
     const draw = () => {
       btn.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
       me.bot.rotation.set(rx, ry, rz);
       me.eyes.position.set(ex * .1, ey * .07, 0);
       renderer.render(me.scene, cam);
     };
-    const rest = () => { fitSize(); base = home(); x = base.x; y = base.y; leg = null; ride = false; landed = true; fold = .8; ry = -.24; rx = .04; rz = .05; ex = -.3; ey = 0; me.bot.scale.set(1, 1, 1); me.eyes.scale.y = 1; me.eyes.children.forEach((e) => { if (e.isSprite) e.visible = true; }); me.pose(.6, 0, fold, 0, 0); draw(); };
+    const rest = () => {
+      fitSize(); ({x,y} = home()); ride = false; landed = true; fold = .8;
+      ry = -.24; rx = .04; rz = .05; ex = -.3; ey = 0;
+      me.bot.scale.set(1, 1, 1); me.bot.position.y = 0; me.pose(0, 0, fold, 0, 0); draw();
+    };
 
     function tick(now) {
       raf = requestAnimationFrame(tick);
@@ -208,48 +193,14 @@
       if (Math.abs(d) > .5) moved = t;
       pace = mix(pace, clamp(Math.abs(d) / dt / 1600, 0, 1), ease(7)); // how fast the page moves, 0 to 1
       way = mix(way, Math.abs(d) > .5 ? Math.sign(d) : 0, ease(3)); // 1 is down, -1 is up
-      if (t - moved < .4 && !busy) {
-        if (!ride) { ride = true; hover = { x, y }; if (landed) { crouch = 1; vy -= docked() ? 40 : 220; } } // push off
-        landed = false; leg = null;
-      } else if (ride) { ride = false; base = h; flyTo(h); leg.home = true; }
-      else if (!leg) {
-        const away = Math.hypot(h.x - base.x, h.y - base.y);
-        if (landed && away > 40) { base = h; flyTo(h); leg.home = true; } else if (landed) base = h; // the button or the chat moved
-        else { base = h; flyTo(h); leg.home = true; }
-      }
-
-      /* moving */
-      let tx, ty, going = 0, rise = 0;
-      if (ride) {
-        const b = beside(t), go = ease(docked() ? 6 : 2.4);
-        hover.x = mix(hover.x, b.x, go); hover.y = mix(hover.y, b.y, go); tx = hover.x; ty = hover.y;
-        going = .3 + pace * .6; rise = -way * .5; crouch = mix(crouch, 0, ease(14));
-      } else if (leg && leg.wait > 0) { leg.wait -= dt; crouch = mix(crouch, 1, ease(16)); tx = leg.x0; ty = leg.y0 + 4; }
-      else if (leg) {
-        crouch = mix(crouch, 0, ease(18));
-        leg.t = Math.min(1, leg.t + dt / leg.d);
-        const k = leg.t, u = k * k * (3 - 2 * k), q = 1 - u;
-        tx = q * q * leg.x0 + 2 * q * u * leg.cx + u * u * leg.x1; ty = q * q * leg.y0 + 2 * q * u * leg.cy + u * u * leg.y1;
-        going = Math.sin(Math.PI * k); rise = clamp((leg.t > .5 ? leg.y1 - leg.cy : leg.cy - leg.y0) / 200, -1, 1);
-        if (leg.t >= 1 && Math.hypot(tx - x, ty - y) < 9) { if (leg.home) { landed = true; crouch = .9; nextRuffle = rnd(.35, .9); } leg = null; }
-      } else if (landed) { crouch = mix(crouch, 0, ease(7)); tx = h.x; ty = h.y; }
-      else { tx = x; ty = y; const p = hover; tx = p.x; ty = p.y; }
-      if (leg) hover = { x: leg.x1, y: leg.y1 };
-      // Air is never still: small uneven drift, less when sitting
-      const air = landed ? 0 : docked() ? .25 : 1;
-      tx += air * (Math.sin(t * .9) * 5 + Math.sin(t * 2.17 + 1) * 3 + Math.sin(t * 3.7 + 4) * 1.4); ty += air * (Math.sin(t * 1.21 + 2) * 6 + Math.sin(t * 2.6) * 2.5);
-      const pull = landed ? 190 : 74, slow = landed ? 24 : 14;
-      vx += ((tx - x) * pull - vx * slow) * dt; vy += ((ty - y) * pull - vy * slow) * dt;
-      x += vx * dt; y += vy * dt;
-      const speed = Math.hypot(vx, vy);
-      btn.classList.toggle("fast", speed > 170);
-
-      /* wings: work hard to climb and to brake, rest on the glide, close when sitting */
-      if (leg && going > .75 && glide <= 0 && (tired -= dt) < 0 && leg.len > 380) { glide = rnd(.3, .55); tired = rnd(.5, .9); }
-      glide -= dt;
-      const brake = leg && leg.t > .74 && leg.t < 1 ? 1 : 0;
-      const effort = landed ? 0 : glide > 0 ? .12 : clamp(.56 + going * .3 - rise * .24 + brake * .25, .3, 1);
-      amp = mix(amp, landed ? 0 : effort, ease(glide > 0 ? 9 : 7));
+      ride = t - moved < .4 && !busy;
+      if (ride && landed) crouch = 1;
+      landed = !ride;
+      crouch = mix(crouch, 0, ease(9));
+      x = h.x + (ride ? Math.sin(t * 2.1) * 2 : 0);
+      y = h.y + (ride ? Math.sin(t * 3.3) * 2 + way * 2 : 0);
+      const effort = ride ? .35 + pace * .55 : 0;
+      amp = mix(amp, effort, ease(7));
       fold = mix(fold, landed ? (mood === "open" || mood === "talk" ? .55 : .92) : 0, ease(landed ? 4.5 : 11));
       beat += dt * mix(9, 21, effort) * (landed ? .25 : 1);
       nextRuffle -= dt; if (landed && nextRuffle < 0) { ruffle = 1; nextRuffle = rnd(6, 13); }
@@ -265,11 +216,9 @@
       ex = mix(ex, gx, ease(18)); ey = mix(ey, -gy, ease(18));
       if ((nextTilt -= dt) < 0) { nextTilt = rnd(2, 5.500); tilt = Math.random() < .5 ? 0 : rnd(-.2, .2); }
       if (mood === "listen") tilt = .16;
-      const fast = clamp(speed / 520, 0, 1);
-      ry = mix(ry, mix(gx * .62, clamp(vx / 620, -1, 1), fast), ease(5));
-      rx = mix(rx, mix(gy * .34, clamp(vy / 1500, -.3, .3) + .14 * going, fast) + (ride ? way * pace * .3 : 0) - brake * .3 + (mood === "talk" ? Math.sin(t * 7.5) * .07 : 0), ease(6));
-      rz = mix(rz, mix(tilt, clamp(-vx / 1500, -.42, .42), fast), ease(5));
-
+      ry = mix(ry, gx * .62, ease(5));
+      rx = mix(rx, gy * .34 + way * effort * .3 + (mood === "talk" ? Math.sin(t * 7.5) * .07 : 0), ease(6));
+      rz = mix(rz, tilt, ease(5));
 
       /* eyelids: soft blinks, sometimes two in a row */
       blink -= dt; if (blink < -.17) { twice = !twice && Math.random() < .22; blink = twice ? .09 : rnd(1.8, 5.500); }
@@ -280,32 +229,21 @@
 
       /* breathing, and a soft squash on take-off and landing */
       const breath = Math.sin(t * (landed ? 1.9 : 3.1)) * .011, squash = crouch * .1;
-      far = mix(far, ride && !docked() ? .74 : 1, ease(3));
-      me.bot.scale.set((1 + squash * .6 - breath * .4) * far, (1 - squash + breath) * far, (1 + squash * .6) * far);
+      me.bot.scale.set(1 + squash * .6 - breath * .4, 1 - squash + breath, 1 + squash * .6);
       me.bot.position.y = -squash * .8 - Math.cos(beat) * .09 * amp;
 
-      /* a little gold dust, mostly from hard wing strokes */
-      if (!docked() && bits.length < 60 && Math.random() < (fast > .3 ? .34 : ruffle > .4 ? .3 : .012)) bits.push({ x: x + rnd(-26, 26), y: y + rnd(-26, 18), vx: vx * .1 + rnd(-14, 14), vy: vy * .08 + rnd(4, 24), a: 1, r: rnd(.6, 1.7), d: rnd(.8, 1.7) });
-      if (bits.length || dirty) {
-        if (dust.width !== innerWidth || dust.height !== innerHeight) { dust.width = innerWidth; dust.height = innerHeight; }
-        pen.clearRect(0, 0, dust.width, dust.height); dirty = bits.length > 0;
-        const dark = document.documentElement.dataset.theme !== "light";
-        bits = bits.filter((b) => (b.a -= dt / b.d) > 0);
-        bits.forEach((b) => { b.vx += Math.sin(t * 3 + b.r * 9) * 22 * dt; b.x += b.vx * dt; b.y += b.vy * dt; pen.globalAlpha = b.a * .85; pen.fillStyle = dark ? "#FFD48A" : "#C9851E"; pen.beginPath(); pen.arc(b.x, b.y, b.r * (.5 + b.a / 2), 0, 7); pen.fill(); });
-      }
       draw();
     }
-    let hover = { x, y };
     const run = () => {
       cancelAnimationFrame(raf); raf = 0; fitSize();
-      if (still) { bits = []; pen.clearRect(0, 0, dust.width, dust.height); btn.classList.remove("fast"); me.bot.position.y = 0; rest(); }
+      if (still) rest();
       else if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); }
     };
     document.addEventListener("visibilitychange", run);
     addEventListener("resize", () => { fitSize(); if (still) rest(); });
     addEventListener("ezd-chat", (e) => {
       mood = e.detail; moodT = mood === "think" ? 2.4 : mood === "listen" ? 1.2 : 1.8;
-      if (still) rest();
+      if (still) requestAnimationFrame(rest);
     });
     btn.onclick = () => D.chat.isOpen ? D.chat.close() : D.chat.open();
 
@@ -316,7 +254,6 @@
     stop.onclick = () => { still = !still; try { localStorage.setItem("ezd-still", still ? "1" : "0"); } catch (e) {} label(); run(); };
     // Ezu's portrait for the chat header
     rest(); const face = $("#ezu-face"); face.src = renderer.domElement.toDataURL(); face.hidden = false;
-    if (!still) { x = innerWidth + 90; y = innerHeight * .3; landed = false; fold = 0; amp = 1; hover = { x, y }; } // flies in from the side
     run(); requestAnimationFrame(() => btn.classList.add("on"));
     D.flyer = { rest, look: () => ({ x, y, landed, ride, fold, amp, still }) };
   }

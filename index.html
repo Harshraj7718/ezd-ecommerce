@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EzyDhandha: business AI, ready to order</title>
-<meta name="description" content="An online store for AI agents and automations. Pick your industry, watch a short demo, and our team builds it into your business.">
-<meta property="og:title" content="EzyDhandha: business AI, ready to order">
-<meta property="og:description" content="Watch short demos of AI agents and automations, then order the ones your business needs.">
+<title>EzyDhandha | Business AI, ready to order</title>
+<meta name="description" content="Choose your business and watch a short demo. Pick the bots you need and get a quote tailored to your business.">
+<meta property="og:title" content="EzyDhandha | Business AI, ready to order">
+<meta property="og:description" content="Choose your business and watch a short demo. Pick the bots you need and get a quote tailored to your business.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ezydhandha-store.vercel.app/">
 <meta property="og:image" content="https://ezydhandha-store.vercel.app/assets/img/og.jpg">
@@ -14,288 +14,26 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700&family=Antic+Didone&family=Arizonia&family=Balthazar&family=Cinzel:wght@400..700&family=Gruppo&family=Italiana&family=Prata&family=Roboto:wght@400..700&family=Yeseva+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700&family=Antic+Didone&family=Arizonia&family=Balthazar&family=Italiana&family=Prata&family=Roboto:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/store.css">
+<link rel="stylesheet" href="/assets/css/order.css">
 <script>try{var s=localStorage.getItem("ezd-theme");if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
 </head>
-<body>
-<!-- Shading used by the sales chart in the demos -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="g-area" x2="0" y2="1"><stop offset="0" stop-color="#E51806" stop-opacity=".32"/><stop offset="1" stop-color="#E51806" stop-opacity="0"/></linearGradient>
-</defs></svg>
-<!-- the logo, drawn once and used in the header, the footer and the big name -->
-<svg class="defs-only" width="0" height="0" aria-hidden="true"><defs>
-  <symbol id="ezd-logo" viewBox="8 15 554 92"><path fill-rule="evenodd" d="M9.4 31.3H47.8V41.7H21.5V53.8H45.2V63.9H21.5V77.8H48V88.4H9.4ZM89.2 46.8C89.2 49.5 90 53.6 89.1 56.2C88.3 58.8 71.7 75 68.6 78.5L89.6 78.5L89.6 88.3L54.1 88.3C54 85.6 53.3 81.6 54.1 79C55.1 75.6 69.6 62.2 72.9 57.8C72.3 57.6 71.9 57.1 71.4 56.8C70.2 56.1 57 56.7 54.7 56.7L54.7 46.8L89.2 46.8ZM92.3 46.7L104.5 46.7L114.2 73.6C114.5 73.1 115.1 72.8 115.5 72.3C116.7 70.9 122.5 50.6 124.2 46.7L136.1 46.7C131 59.4 126.5 72.3 121.6 85C120 89 119 93.4 116.9 97.2C116 98.9 114.8 100.6 113.2 101.8C108.5 105.7 103.1 105.3 97.4 105.2L97.4 95.7C102 95.6 107.6 95 108.2 89.1C108.5 86.3 94.4 52.5 92.3 46.7ZM140.5 29.5C151.6 29.3 166.2 27.5 176.1 32.9C196.4 44 194 78.7 171.9 86.2C163.3 89.1 149.7 87.7 140.5 87.6L140.5 29.5ZM152.5 40.4L152.5 76.6C158.2 76.6 164.6 77.5 169.9 74.6C180.7 68.6 180.4 49.1 170.1 42.7C164.9 39.5 158.3 40.4 152.5 40.4ZM196 28.9L207.6 28.9L207.6 50.2C212.6 46.1 217.8 43.4 224.5 45.3C236 48.6 235.3 60.9 235.3 70.5C235.3 76.1 235.3 81.8 235.2 87.4L223.7 87.4C223.7 81.7 223.7 76.1 223.7 70.4C223.7 67.4 224.2 63.8 223.5 60.9C222.7 57.9 220.3 55.6 217.3 55.2C206.3 53.4 207.6 66.1 207.6 73C207.6 77.8 207.6 82.6 207.5 87.4L196 87.4L196 28.9ZM279.9 87L269.4 87L268 82.6C247.1 99.6 230.2 71.8 248.8 63.8C255 61.1 262.4 61.7 269 61.7C268.5 59.9 268.1 57.6 266.9 56C264.6 52.9 259.1 52.3 256 54.5C254.7 55.4 253.5 56.9 252.6 58.1L241.9 58.1C244.2 51.6 247.4 46.5 254.6 45C259 44 264.1 44.1 268.5 45.4C272.4 46.5 276.2 49.1 278 52.9C281.3 59.6 278.9 78.4 279.9 87ZM267.9 69.1C266.6 67.8 249.4 68.7 252.8 76.3C255.9 83.4 268.2 78.7 268.4 71.5C268.4 70.8 268.5 69.7 267.9 69.1ZM326.9 86.9L315.5 86.9C315.5 81.3 316.6 63.1 314.4 58.8C312.6 55.2 308.3 53.8 304.6 55.2C302.1 56.1 300.4 57.8 299.5 60.4C297.8 65.6 298.9 80.6 298.8 86.9L287.5 86.9L287.5 45.4L297.6 45.4C297.8 45.8 298.4 45.9 298.7 46.3C299.1 46.8 299.3 49.2 299.4 49.9C303.9 45.8 308.5 43.5 314.8 44.7C328 47.2 326.9 60.5 326.9 70.8C326.9 76.2 326.9 81.6 326.9 86.9ZM363.9 28.4L375.5 28.4L375.5 86.7L365.5 86.7C365.3 86.3 364.7 86.2 364.4 85.8C363.9 85.3 363.8 83 363.6 82.3C358.8 86.3 354.2 88.8 347.8 87.4C328.8 83.4 327.3 51.1 345.7 45.3C353.3 42.8 358.1 45.1 363.9 50L363.9 28.4ZM364.2 66.1C364.4 51.5 345.7 50.5 344.5 65C343.3 80.3 364 82.3 364.2 66.1ZM383.9 28.3L395.4 28.3L395.4 49.9C400.3 45.9 405 43.3 411.6 44.6C424.4 47.1 423.3 60 423.3 70C423.3 75.5 423.3 81.1 423.4 86.6L411.7 86.6C411.7 80.7 412.7 64.5 411.2 59.7C409.8 55.3 404.8 53.3 400.6 55.1C398.2 56.2 396.2 58.4 395.6 61C394.9 63.6 395.3 66.8 395.3 69.5C395.3 75.2 395.3 80.9 395.3 86.6L383.9 86.6L383.9 28.3ZM468.2 86.5L458.2 86.5L456.2 82.3C434.4 99.8 418.1 69.2 438.1 62.9C444.2 61 451 61.7 457.2 61.5C456.8 59.9 456.6 57.6 455.6 56.1C453.4 52.5 447.1 52.1 443.9 54.5C442.6 55.4 441.4 56.7 440.5 57.8L430.3 57.8C432.7 50.6 435.4 46.5 443.1 44.8C446.8 44 450.9 44.1 454.6 44.6C468.6 46.9 468.2 58.3 468.1 69.5C468.1 75.2 468 80.9 468.2 86.5ZM456 68.7C454.1 67.3 437.2 68.9 440.9 76.1C444.3 82.6 456.8 78.3 456.6 71C456.6 70.3 456.7 69.2 456 68.7ZM461.8 16.8H474C480 16.8 482.6 19.6 483.6 25.5L485.4 34.6C486 37.6 487.6 38.6 490.5 38.6H553C559.2 38.6 562 43.2 559.5 48.5L546.8 75C544.7 79.3 541.7 81 536.7 81H496.5C490.7 81 487.6 78.3 486.5 72.8L478.7 30C478.2 26.9 477 25.7 473.8 25.7H461.8A4.45 4.45 0 0 1 461.8 16.8ZM487.7 93.7a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0-15.6 0ZM519.6 93.7a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0-15.6 0Z"/><path class="code" fill="none" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" d="M510 52.6 500 59.5 510 66.4M531 52.6 541.3 59.5 531 66.4M526.3 48.6 514.7 70.8"/></symbol>
-  <linearGradient id="wm-base" x1="0" y1="0" x2="0" y2="1"><stop class="wb1"/><stop class="wb2" offset=".9"/></linearGradient>
-  <linearGradient id="wm-glow" x1="0" y1="0" x2="0" y2="1"><stop class="wg1" offset=".1"/><stop class="wg2" offset=".8"/></linearGradient>
-</defs></svg>
-<div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<a class="skip" href="#demo">Skip to the demos</a>
-
-<div class="announce" id="announce">
-  <p>The e-commerce shelf is open. Restaurants, clinics and real estate are next. <a href="#shops">See all four</a></p>
-  <button type="button" class="icon-btn bare" id="announce-close" aria-label="Close this message"></button>
-</div>
-
-<header class="head">
-  <a class="brand" href="#top" aria-label="EzyDhandha, back to top"><svg class="logo" viewBox="8 15 554 92" aria-hidden="true"><use href="#ezd-logo"/></svg></a>
-  <div class="seg head-seg" id="head-industries" role="group" aria-label="Choose your industry"></div>
-  <div class="head-end">
-    <button type="button" class="icon-btn" id="theme" aria-label="Switch between dark and light"></button>
-    <a class="icon-btn cart-btn" href="#order" id="cart-btn" aria-label="Your order, 0 items"><span id="cart-icon"></span><b class="count" id="cart-count" hidden>0</b></a>
-    <a class="btn primary head-cta" href="#order">Order now</a>
-  </div>
-</header>
-
-<nav class="subnav" aria-label="On this page">
-  <div class="wrap">
-    <a href="#demo">Live demos</a>
-    <a href="#products">Products</a>
-    <a href="#shops">Industries</a>
-    <a href="#how">How it works</a>
-    <a href="#order">Your order</a>
-    <a href="#faq">Questions</a>
-  </div>
-</nav>
-
-<main id="top">
-
-  <section class="hero glass"><div class="wrap">
-    <h1>Business AI, <em>ready to order</em></h1>
-    <p>EzyDhandha is an online store for AI agents and automations. Tell us what slows your business down, watch a short demo, and our team builds it for you.</p>
-  </div></section>
-
-  <section class="spec wrap" aria-label="At a glance">
-    <div><h2>What we sell</h2><p>AI agents and automations that do everyday business work</p></div>
-    <div><h2>Best for</h2><p>Owners who are busy, short on staff, or doing the same task every day</p></div>
-    <div><h2>You give us</h2><p>Your problem and basic details like products, prices and rules</p></div>
-    <div><h2>You get back</h2><p>Working AI, set up inside your business, with training</p></div>
-  </section>
-
-  <!-- ============ DEMO CONSOLE ============ -->
-  <section class="console" id="demo" tabindex="-1" aria-labelledby="demo-h">
-    <h2 id="demo-h" class="sr">Live demos</h2>
-    <div class="wrap console-grid cards">
-
-      <div class="panel picker">
-        <div class="panel-head"><h3>What is your problem?</h3></div>
-        <div class="seg wide" id="demo-industries" role="group" aria-label="Industry"></div>
-        <div class="picks" id="picks"></div>
-        <div class="picker-foot">
-          <div class="price-bar"><span id="price-label">Price</span><b id="price-value"></b></div>
-          <div class="foot-btns">
-            <button type="button" class="btn ghost" id="again"></button>
-            <button type="button" class="btn primary" id="add"></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel shop-window" id="window">
-        <div class="panel-head">
-          <h3 id="demo-name"></h3>
-          <div class="seg" role="group" aria-label="View">
-            <button type="button" data-view="demo" aria-pressed="true">Demo</button>
-            <button type="button" data-view="words" aria-pressed="false">In simple words</button>
-          </div>
-        </div>
-        <div id="view-demo">
-          <div class="stage-box">
-            <div class="stage" id="stage" role="img"></div>
-            <div class="controls">
-              <button type="button" class="icon-btn" id="play" aria-label="Play demo"></button>
-              <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Move through the demo">
-              <span class="time" id="time">0:00 / 0:00</span>
-              <span class="sample">Sample data</span>
-            </div>
-          </div>
-          <ol class="beats" id="beats"></ol>
-        </div>
-        <div id="view-words" class="words" hidden></div>
-        <div class="more">
-          <h4>Watch another demo</h4>
-          <div id="more"></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ WHAT IS IT ============ -->
-  <section class="band">
-    <div class="wrap pinned">
-      <div class="pin-head"><h2>What do we <em>actually</em> do?</h2></div>
-      <div>
-        <p class="read" id="read">We build digital helpers for your business. You choose one from the shelf like any online product. A real team sets it up, tests it and teaches you how to use it.</p>
-        <p class="lead">No searching for developers. No learning AI words. No juggling five software companies.</p>
-        <div class="defs cards">
-          <div class="def d1"><h3>An AI agent talks and decides</h3><p>It works like a trained assistant. It reads a message, checks your rules and replies or takes action.</p><p class="eg">A customer asks for a discount. The agent checks your limit and answers.</p></div>
-          <div class="def d2"><h3>An automation repeats a task</h3><p>It works like a machine that never forgets. When one thing happens, the next step runs by itself.</p><p class="eg">An order comes in. The list updates and the customer gets a message.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BIG WORDS: scroll goes through the word "selling" to the shelf ============ -->
-  <section class="state" id="state" aria-label="What changes for you">
-    <div class="state-pin">
-      <p class="sl">Less typing.</p>
-      <p class="sl">Less chasing.</p>
-      <p class="sl">More <b>selling</b>.</p>
-      <div class="state-fill glass"><p>Pick your first helper from the shelf</p></div>
-    </div>
-  </section>
-
-  <!-- ============ PRODUCTS ============ -->
-  <section class="band night" id="products">
-    <div class="wrap">
-      <h2>The <span class="nb">e-commerce</span> <em>shelf</em></h2>
-      <p class="lead">Take one, or a few together. Every product has a short demo you can watch first.</p>
-      <div class="shelf cards" id="shelf"></div>
-    </div>
-  </section>
-
-  <!-- ============ INDUSTRIES ============ -->
-  <section class="band night" id="shops">
-    <div class="wrap">
-      <h2>Find your kind of shop</h2>
-      <p class="lead">E-commerce is open now. You can already watch demos for the shops opening next.</p>
-    </div>
-    <div class="street" id="street"></div>
-    <div class="wrap">
-      <p class="fine">Education, manufacturing, agencies and professional services come after these.</p>
-    </div>
-  </section>
-
-  <!-- ============ COMPARISON ============ -->
-  <section class="band" id="compare">
-    <div class="wrap">
-      <h2>Software agency or EzyDhandha</h2>
-      <p class="lead">Getting software made usually starts with a long sales talk. Here it starts with a shelf.</p>
-      <div class="cards"><div class="table-box" tabindex="0" role="region" aria-label="Comparison table">
-        <table role="table">
-          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What happens</th><th scope="col" role="columnheader" class="us">EzyDhandha</th><th scope="col" role="columnheader">Usual software agency</th></tr></thead>
-          <tbody role="rowgroup">
-            <tr role="row"><th scope="row" role="rowheader">How you start</th><td role="cell" class="us">Browse the store and pick a product</td><td role="cell">Contact an agency and explain everything</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">What you see first</th><td role="cell" class="us">A ready listing and a demo</td><td role="cell">A sales conversation</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">What you buy</th><td role="cell" class="us">A packaged AI product, fitted to you</td><td role="cell">Development services</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Your next need</th><td role="cell" class="us">Add another product from the same store</td><td role="cell">Start a new project</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Who does the work</th><td role="cell" class="us">A delivery team takes up your order</td><td role="cell">Developers are assigned by hand</td></tr>
-          </tbody>
-        </table>
-      </div></div>
-      <p class="fine">This is not an instant download. A team meets you, agrees the scope with you, then builds and delivers.</p>
-    </div>
-  </section>
-
-  <!-- ============ STEPS ============ -->
-  <section class="band" id="how">
-    <div class="wrap pinned">
-      <div class="pin-head"><h2>From “I need help” to working AI</h2>
-      <p class="lead">Here is how it goes for an online clothing brand.</p></div>
-      <ol class="steps">
-        <li><h3>Visit the store</h3><p>The owner selects <span class="nb">E-commerce</span>.</p></li>
-        <li><h3>Pick products</h3><p>Product Photography, WhatsApp Sales Agent and Cart Recovery look useful.</p></li>
-        <li><h3>Send the order</h3><p>They add all three, send the order and talk through their needs with the team.</p></li>
-        <li><h3>We build it</h3><p>Research, design, development, connecting your tools, then testing.</p></li>
-        <li class="end"><h3>Get working AI</h3><p>We hand it over, train the staff and stay for support.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ ORDER ============ -->
-  <section class="band" id="order">
-    <div class="wrap">
-      <h2>Your order</h2>
-      <p class="lead">Choose what you need and send it to us on WhatsApp. You don't pay anything on this page.</p>
-      <div class="cards"><div class="order panel">
-        <div class="order-l">
-          <h3 id="order-count"></h3>
-          <ul id="order-items"></ul>
-          <div class="split">
-            <p class="split-t">How you pay</p>
-            <div class="split-bar"><span><b>50%</b> to start <em id="half-1"></em></span><span><b>50%</b> on delivery <em id="half-2"></em></span></div>
-            <p class="fine" id="order-total"></p>
-          </div>
-        </div>
-        <div class="order-r">
-          <label for="biz">Business name</label>
-          <input id="biz" type="text" autocomplete="organization" placeholder="Meera Fashions" maxlength="80">
-          <label for="note">Anything we should know?</label>
-          <textarea id="note" rows="3" maxlength="500" placeholder="We sell kurtas on WhatsApp and get about 50 messages a day"></textarea>
-          <label class="check"><input type="checkbox" id="support" checked><span>Tell me about monthly support too</span></label>
-          <p class="prev-t">Your message</p>
-          <pre id="preview"></pre>
-          <div class="foot-btns">
-            <button type="button" class="btn ghost" id="copy">Copy message</button>
-            <a class="btn primary" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>
-          </div>
-        </div>
-      </div></div>
-
-      <h3 class="cost-h">What you may pay for</h3>
-      <dl class="costs cards">
-        <div class="g-card"><dt>The product</dt><dd>A one-time cost to build and set it up. Buy one, or several together.</dd></div>
-        <div class="g-card"><dt>Special changes</dt><dd>Extra, only if you need something beyond the standard product.</dd></div>
-        <div class="g-card"><dt>Monthly support</dt><dd>For upkeep and technical help after delivery.</dd></div>
-        <div class="g-card"><dt>Hosting and AI usage</dt><dd>Running costs that depend on how much you use it.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section class="band" id="faq">
-    <div class="wrap faq">
-      <div><h2>Common questions</h2><p class="lead">Short answers in plain language.</p></div>
-      <div class="cards">
-        <details class="g-card" open><summary>Do I need to know anything about AI or computers?</summary><p>No. If you can use WhatsApp, you can use this. We set everything up and train you before handing it over.</p></details>
-        <details class="g-card"><summary>Do I get it immediately after ordering?</summary><p>No. A team first talks to you, agrees exactly what will be built, then builds and tests it for your business. You get the delivery time before work starts.</p></details>
-        <details class="g-card"><summary>How much does it cost?</summary><p>It depends on the product and any special changes. We agree the price with you before work starts. You pay 50% to start and 50% on delivery.</p></details>
-        <details class="g-card"><summary>Will the AI do things without asking me?</summary><p>It follows the rules you give it, such as your lowest price or your delivery area. When something falls outside those rules, it passes the matter to a person.</p></details>
-        <details class="g-card"><summary>Can I order more than one product?</summary><p>Yes. Add as many as you like to one order. Many of them work well together, for example Product Photography with Marketplace Listing.</p></details>
-        <details class="g-card"><summary>Can it be changed to suit my business?</summary><p>Yes. Every product is fitted to your details. Bigger special requirements cost extra, and we tell you first.</p></details>
-        <details class="g-card"><summary>Who builds the products?</summary><p>EzyDhandha runs the store and looks after your order. Zariva AI is the technology company that builds, connects and tests the products.</p></details>
-        <details class="g-card"><summary>My industry is not on the list. Can you still help?</summary><p>Send us a message about your problem. We are opening new industries one by one, and what owners ask for helps us choose.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="final glass">
-    <div class="wrap">
-      <h2><span>What should we take</span> <span>off your hands first?</span></h2>
-      <p>Watch a demo, or send us your problem in your own words.</p>
-      <div class="final-btns"><a class="btn ink" href="#order">Send your order</a><a class="btn ink-ghost" href="#demo">Watch a demo</a></div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top" aria-label="EzyDhandha, back to top"><svg class="logo" viewBox="8 15 554 92" aria-hidden="true"><use href="#ezd-logo"/></svg></a>
-        <p>The online store for business AI. Products are built and delivered by Zariva AI.</p>
-      </div>
-      <nav class="foot-cols" id="foot-cols" aria-label="All products"></nav>
-    </div>
-    <div class="foot-end">
-      <p>© 2026 EzyDhandha. All rights reserved.</p>
-      <div><span id="foot-time"></span><button type="button" id="to-top">Back to top<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button></div>
-    </div>
-  </div>
-  <div class="wordmark" id="wordmark" aria-hidden="true"><div><svg viewBox="8 15 554 92"><use href="#ezd-logo" fill="url(#wm-base)"/></svg><svg class="glow" viewBox="8 15 554 92"><use href="#ezd-logo" fill="url(#wm-glow)"/></svg></div></div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/js/data.js"></script>
-<script src="assets/js/demo.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/motion.js"></script>
-<script src="assets/js/chat.js"></script>
-<script src="assets/js/flyer.js"></script>
-<script src="assets/js/cursor.js"></script>
+<body data-page="home">
+<noscript><h1>EzyDhandha | Business AI, ready to order</h1><p>Choose your business and watch a short demo. Pick the bots you need and get a quote tailored to your business. Enable JavaScript to watch demos and choose your bots.</p></noscript>
+<div id="store"></div>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/demo.js"></script>
+<script src="/assets/js/pages.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/order.js"></script>
+<script src="/assets/js/motion.js"></script>
+<script src="/assets/js/chat.js"></script>
+<script src="/assets/js/flyer.js"></script>
+<script src="/assets/js/cursor.js"></script>
 </body>
 </html>
