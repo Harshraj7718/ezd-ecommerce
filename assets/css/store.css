@@ -2,10 +2,6 @@
 :root { --sub-h: 0px; --dock-h: calc(66px + env(safe-area-inset-bottom)); }
 body { padding-bottom: var(--dock-h); }
 html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
-.loader { animation-duration: 0s; animation-delay: .68s; }
-.loader i, .loader i:nth-child(n) { animation-duration: .44s; animation-delay: .16s; }
-.loader i:nth-child(3) { animation-delay: 0s; }
-.loader i:nth-child(even) { animation-delay: .08s; }
 .head { border-bottom: 1px solid var(--line); }
 .brand { width: fit-content; min-height: 44px; }
 .logo { width: 174px; max-width: 100%; height: auto; }

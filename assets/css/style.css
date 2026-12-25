@@ -433,13 +433,28 @@ details p { padding: 0 24px 22px 0; max-width: 66ch; color: var(--muted); }
 
 
 /* ============ PRELOADER ============
-   Five red panels cover the page, then slide up: the middle one first, the outer ones last.
+   The cart rolls in, then "Ezy" and "Dhandha" drop from above, and the screen fades away.
    CSS only, so the page always opens even if a script fails. */
-.loader { position: fixed; inset: 0; z-index: 200; display: flex; overflow: hidden; pointer-events: none; animation: loader-off 0s 2.6s forwards; }
-.loader i { flex: 1; margin: -20px -1px 0 0; background: #171717; border-left: 1px solid rgb(255 255 255 / .2); animation: panel-up 1s cubic-bezier(1, 0, .56, 1) 1.4s forwards; }
-.loader i:nth-child(3) { animation-delay: 1s; } .loader i:nth-child(2), .loader i:nth-child(4) { animation-delay: 1.2s; }
-@keyframes panel-up { to { transform: translateY(-101%); } }
-@keyframes loader-off { to { visibility: hidden; } }
+.loader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: #000000; pointer-events: none; animation: loader-off .45s ease 2.55s forwards; }
+.loader svg { width: min(78vw, 540px); height: auto; overflow: visible; }
+.loader svg > * { opacity: 0; }
+.ld-cart { animation: cart-in .9s cubic-bezier(.22, .9, .3, 1) .1s forwards; transform-box: fill-box; transform-origin: 50% 100%; }
+.ld-ezy { animation: word-drop .7s linear .95s forwards; }
+.ld-dhandha { animation: word-drop .7s linear 1.35s forwards; }
+@keyframes cart-in {
+  0% { opacity: 0; transform: translateX(-520px); } 15% { opacity: 1; }
+  70% { opacity: 1; transform: translateX(0) rotate(5deg); } 85% { transform: rotate(-3deg); }
+  100% { opacity: 1; transform: none; }
+}
+/* falls, lands, bounces once */
+@keyframes word-drop {
+  0% { opacity: 0; transform: translateY(-260px); animation-timing-function: cubic-bezier(.55, 0, 1, .6); }
+  20% { opacity: 1; }
+  60% { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  78% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.55, 0, 1, .6); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes loader-off { to { opacity: 0; visibility: hidden; } }
 
 /* ============ MOUSE EFFECT ============ */
 body > .cursor { position: fixed; left: -22px; top: -22px; z-index: 120; width: 44px; height: 44px; border-radius: 50%; pointer-events: none; will-change: transform; transform: scale(0);
