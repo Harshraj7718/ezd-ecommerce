@@ -27,6 +27,7 @@
     "cart-recovery": [[/\bcarts?\b/, 3], [/abandon/, 3], [/without paying|check ?out/, 2]],
     "sales-analytics": [[/analytic/, 3], [/\breports?\b|dashboard|\bprofit/, 2], [/sales (went|go|are|is|drop|down|up|fall|fell|low|data|number)/, 3], [/\bsales\b/, 1]],
     "buyer-offers": [[/bargain|negotiat|haggl/, 3], [/buyer offer|price offers?|lowest price/, 3]],
+    "instagram-dm": [[/\b(instagram|insta|ig) (dms?|direct messages?|comments?|seller|orders?)\b|\bdm seller\b|price in dm|social selling|comment.*price|price.*comment/, 8]],
     "social-media": [[/social media/, 3], [/instagram|facebook/, 2], [/\bposts?\b|\bposting\b|caption/, 2]],
     "seo-audit": [[/\bseo\b/, 3], [/google/, 2], [/\brank/, 2], [/website.*(show|find|found|visib)/, 2]],
     "lead-generation": [[/\bleads?\b/, 2], [/(find|get|need|want|more|new) (\w+ )?(buyers|customers|clients|people to sell)/, 3], [/generat/, 1]],

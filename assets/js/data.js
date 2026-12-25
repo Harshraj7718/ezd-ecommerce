@@ -38,18 +38,13 @@ window.EZD = {
       need: "Your WhatsApp account, product photos, live stock, prices, matching items, payment options and delivery times",
       get: "An assistant on your WhatsApp that talks, sells and passes orders to you",
       beats: ["A customer asks a question at 11:40 pm", "The AI checks stock and offers the full set", "You wake up to a confirmed order"],
-      scene: "chat",
+      scene: "shopChat",
       demo: {
-        title: "Your shop", sub: "Replies day and night", clock: [11, 40],
-        msgs: [
-          ["c", "Got the grey zip hoodie in L?"],
-          ["a", "Yes, L is in stock. It costs ₹2,499 and arrives in 3 days.", "hoodie"],
-          ["c", "Nice. Can I pay cash on delivery?"],
-          ["a", "Yes, you can. The matching sweatpants are ₹1,999. Want the full set?"],
-          ["c", "Yes, send both. Flat 12, Andheri West, Mumbai"],
-          ["a", "Order confirmed. Grey hoodie and sweatpants, size L, ₹4,498, cash on delivery."]
-        ],
-        acts: [[1350, "Read the question"], [3577, "Checked stock · 6 left"], [8210, "Offered the matching set"], [13095, "Saved the order"]]
+        question: "Got the grey zip hoodie in L?",
+        reply: "Yes. ₹2,499 in L, delivered in 3 days.",
+        offer: "Matching sweats are ₹1,999. Want both?",
+        answer: "Yes, both in L. Cash on delivery.",
+        saved: "Order confirmed · ₹4,498"
       }
     },
     {
@@ -83,9 +78,23 @@ window.EZD = {
       after: "Shoppers who opted in get a WhatsApp alert when the jacket goes live. Stock updates when a shopper confirms an order.",
       need: "Sign-ups with WhatsApp consent, live stock, your drop times and access to save orders",
       get: "WhatsApp alerts for new drops and an order record for each confirmed purchase",
-      beats: ["Four shoppers sign up", "WhatsApp alerts go out at 7 pm", "One shopper confirms a size M"],
-      scene: "drops",
-      demo: { photo: "camo-cut", time: "7 pm", stock: 12, size: "M" }
+      beats: ["A shopper opts in to alerts", "The jacket goes live at 7 pm", "The shopper confirms a size M"],
+      scene: "launchAlert",
+      demo: { photo: "camo-shop.jpg", time: "7 pm", stock: 12, size: "M" }
+    },
+    {
+      id: "instagram-dm", sign: "DM", industry: "ecommerce", name: "Instagram DM Seller",
+      color: "red", icon: "camera", price: null, days: null,
+      problem: "People comment price and disappear",
+      line: "Answers a price question in a direct message and takes the order.",
+      aliases: ["Instagram comments", "Price in DM", "Instagram seller", "Social selling"],
+      before: "A shopper asks for a price under a post and waits for you to see it.",
+      after: "They get the price privately, choose an available size and confirm their order.",
+      need: "Your Instagram business account, product posts, prices, live stock and order system",
+      get: "Replies to product questions and a record of each confirmed order",
+      beats: ["A shopper comments on a post", "They get the price in a DM", "They confirm the size and order"],
+      scene: "directSale",
+      demo: { post: "Black hoodie", photo: "black-hoodie-cut", price: "₹2,499", size: "M" }
     },
     {
       id: "cart-recovery", sign: "Cart", industry: "ecommerce", name: "Cart Recovery",
@@ -97,19 +106,8 @@ window.EZD = {
       need: "Carts, payment updates, WhatsApp consent, your size chart and exchange rules",
       get: "Automatic follow-ups on the carts people left behind",
       beats: ["A customer leaves without paying", "The AI sends a friendly reminder", "The customer comes back and pays"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Cart reminder",
-        msgs: [
-          ["n", "Riya left 1 item in the cart"],
-          ["a", "Hi Riya, your white sneakers are still in your cart. Any question before you order?", "shoe"],
-          ["c", "Will size 6 fit me? I wear 37"],
-          ["a", "Yes, 37 is size 6. If it doesn't fit, exchange is free for 7 days."],
-          ["c", "Ok great, ordering now"],
-          ["n", "Payment received: ₹1,499"]
-        ],
-        acts: [[900, "Saw the unpaid cart"], [3564, "Sent one reminder"], [8241, "Checked fit and exchange"], [11677, "Confirmed payment"]]
-      }
+      scene: "basket",
+      demo: { item: "White sneakers", price: "₹1,499", size: "6" }
     },
     {
       id: "size-finder", sign: "Size", industry: "ecommerce", name: "Size Finder",
@@ -122,7 +120,7 @@ window.EZD = {
       need: "Your size chart, live stock, exchange rules and access to the shopping cart",
       get: "A size suggestion based on the shopper's usual size, preferred fit and your measurements",
       beats: ["The shopper usually wears M", "They choose a loose fit", "They add the hoodie in L"],
-      scene: "sizing",
+      scene: "measure",
       demo: {
         photo: "hoodie-cut", usual: "M", fit: "Loose fit", suggested: "L",
         chest: { M: 112, L: 118, XL: 124 }
@@ -138,19 +136,8 @@ window.EZD = {
       need: "Your catalogue, stock, minimum prices, discounts, delivery fees and dispatch cutoffs",
       get: "Offers answered, deals closed, and nothing sold below your limit",
       beats: ["A buyer asks for a lower price", "The AI checks the limit you set", "The deal closes at a price you like"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Offer desk",
-        msgs: [
-          ["c", "Can you give 2 bags for ₹2,000?"],
-          ["a", "For 2 bags the best I can do is ₹2,200, with free delivery.", "bag"],
-          ["c", "Make it ₹2,150?"],
-          ["a", "₹2,200 is our best price for two. I can ship today if you confirm."],
-          ["c", "Ok, done"],
-          ["n", "Deal closed at ₹2,200"]
-        ],
-        acts: [[1000, "Read the ₹2,000 offer"], [3603, "Checked your ₹2,200 limit"], [8015, "Held the price at ₹2,200"], [11269, "Closed the deal"]]
-      }
+      scene: "bargain",
+      demo: { item: "Two handbags", offer: "₹2,000", limit: "₹2,200" }
     },
     {
       id: "product-photo", sign: "Photo", industry: "ecommerce", name: "Product Photography",
@@ -162,7 +149,8 @@ window.EZD = {
       need: "One clear phone photo of each product",
       get: "Studio, street, drop-day and close-up pictures",
       beats: ["You click one photo on your phone", "The AI builds new backgrounds and light", "You get a full set of product pictures"],
-      scene: "photo", demo: {}
+      scene: "studio",
+      demo: { shots: ["White", "Soft grey", "Black", "Detail"] }
     },
     {
       id: "social-media", sign: "Social", industry: "ecommerce", name: "Social Media Marketing",
@@ -174,10 +162,10 @@ window.EZD = {
       need: "Your brand details, approved photos, offers, customer quotes and access to schedule posts",
       get: "A weekly plan with captions and pictures",
       beats: ["You share your products and style", "The AI fills your week with posts", "You approve and they go out on time"],
-      scene: "calendar",
+      scene: "feed",
       demo: {
-        posts: [["Mon", "New arrival", "red"], ["Tue", "Styling tip", "amber"], ["Wed", "Review", "silver"], ["Thu", "Behind the scenes", "flame"], ["Fri", "Weekend offer", "red"], ["Sat", "Reel", "amber"]],
-        caption: "This weekend, get free delivery on two red handbags. Message us to order."
+        posts: [["Mon", "hoodie-shop"], ["Tue", "shoe"], ["Wed", "folded"], ["Thu", "kurta-shop"], ["Fri", "bag"], ["Sat", "camo-shop.jpg"]],
+        caption: "This weekend, get free delivery on two red handbags."
       }
     },
     {
@@ -190,7 +178,7 @@ window.EZD = {
       need: "A product photo, fabric, fit, sizes and the care instructions you checked on the label",
       get: "Complete listings ready to check and upload",
       beats: ["You give a photo and a few words", "The AI writes the full listing", "You check it and upload"],
-      scene: "listing",
+      scene: "catalogue",
       demo: {
         input: "Red cotton kurta, M to XXL. I checked the label: machine wash.",
         title: "Women's Red Printed Cotton Kurta, M to XXL",
@@ -245,19 +233,8 @@ window.EZD = {
       need: "Access to edit new orders, your pricing and COD rules, and WhatsApp consent at checkout",
       get: "A list of COD orders confirmed by the customer",
       beats: ["A cash on delivery order comes in", "The AI checks the order and address", "You pack only what is confirmed"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Order check", clock: [5, 20],
-        msgs: [
-          ["n", "New cash order: 2 red handbags, ₹2,200"],
-          ["a", "Hi Kavya, please check your order: 2 bags, ₹2,200, cash on delivery to Kothrud, Pune. Shall we send it?", "bag"],
-          ["c", "Only 1 please. And it is flat 304"],
-          ["a", "Changed to 1 bag, ₹1,100, to flat 304, Kothrud, Pune. Shall we send it?"],
-          ["c", "Yes send"],
-          ["n", "Confirmed by customer: 1 bag, ₹1,100"]
-        ],
-        acts: [[900, "Saw the new cash order"], [3694, "Asked before packing"], [8423, "Fixed the order and address"], [11677, "Marked it confirmed"]]
-      }
+      scene: "parcel",
+      demo: { item: "Red handbag", address: "Kothrud, Pune", price: 1100 }
     },
     {
       id: "returns", sign: "Swap", industry: "ecommerce", name: "Returns & Exchange",
@@ -269,19 +246,8 @@ window.EZD = {
       need: "Orders with delivery dates and addresses, your returns policy, live stock and courier booking access",
       get: "Exchanges sorted, with a list you can check",
       beats: ["A customer wants a different size", "The AI checks your rules and stock", "The pickup is booked"],
-      scene: "chat",
-      demo: {
-        title: "Your shop", sub: "Returns and exchange", clock: [1, 5],
-        msgs: [
-          ["c", "The kurta is too tight, I need L"],
-          ["a", "Day 3 of 7. L is in stock. Is the tag on?", "kurta"],
-          ["c", "Yes it is"],
-          ["a", "Pickup can be tomorrow, 10 am to 1 pm, from the same address. Is that ok?"],
-          ["c", "Ok"],
-          ["n", "Exchange booked: M to L, pickup tomorrow"]
-        ],
-        acts: [[900, "Found the order"], [3616, "Checked policy and stock"], [7716, "Found a pickup time"], [10892, "Booked the pickup"]]
-      }
+      scene: "exchange",
+      demo: { item: "Red cotton kurta", from: "M", to: "L", pickup: "Tomorrow, 10 am to 1 pm" }
     },
     {
       id: "order-management", hidden: true, sign: "Orders", industry: "ecommerce", name: "Order Management",
