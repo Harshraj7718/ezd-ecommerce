@@ -30,14 +30,14 @@
       m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
     };
     room.background = new T.Color("#1A0705");
-    lamp("#FFF4E4", 9, 5, 3, -4, 6, 4); lamp("#FFB46A", 6, 2, 6, 7, 1, 2); lamp("#FF3A1C", 4, 7, 3, 0, -6, 2);
+    lamp("#FFF4E4", 9, 5, 3, -4, 6, 4); lamp("#FFB46A", 6, 2, 6, 7, 1, 2); lamp("#0401DB", 4, 7, 3, 0, -6, 2);
     lamp("#FFFFFF", 5, 1.2, 5, -7, 0, 1); lamp("#FFD9A0", 3, 5, 3, 1, 3, -7);
     const pm = new T.PMREMGenerator(renderer);
     scene.environment = pm.fromScene(room, .03).texture;
     const key = new T.DirectionalLight("#FFF0DC", 2.2); key.position.set(-3, 5, 5); scene.add(key);
 
     const bot = new T.Group(); scene.add(bot);
-    const red = new T.MeshPhysicalMaterial({ color: "#C41405", metalness: .55, roughness: .24, clearcoat: 1, clearcoatRoughness: .08 });
+    const red = new T.MeshPhysicalMaterial({ color: "#02005F", metalness: .55, roughness: .24, clearcoat: 1, clearcoatRoughness: .08 });
     const gold = new T.MeshStandardMaterial({ color: "#F2B65A", metalness: 1, roughness: .2 });
     const glass = new T.MeshPhysicalMaterial({ color: "#070302", metalness: 0, roughness: .22, clearcoat: .35, clearcoatRoughness: .1, envMapIntensity: .4 });
     const add = (g, m, to = bot) => { const x = new T.Mesh(g, m); to.add(x); return x; };
@@ -73,7 +73,7 @@
     // Eyes
     const glow = document.createElement("canvas"); glow.width = glow.height = 64;
     const gg = glow.getContext("2d"), gr = gg.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, "rgba(255,190,110,.75)"); gr.addColorStop(1, "rgba(255,120,40,0)"); gg.fillStyle = gr; gg.fillRect(0, 0, 64, 64);
+    gr.addColorStop(0, "rgba(5,1,243,.75)"); gr.addColorStop(1, "rgba(255,120,40,0)"); gg.fillStyle = gr; gg.fillRect(0, 0, 64, 64);
     const glowMap = new T.CanvasTexture(glow), eyes = new T.Group(); glowMap.colorSpace = T.SRGBColorSpace; bot.add(eyes);
     [-.25, .25].forEach((x) => {
       const e = add(new T.SphereGeometry(1, 24, 16), new T.MeshBasicMaterial({ color: "#FFE9CC", toneMapped: false }), eyes);

@@ -72,7 +72,7 @@
 .swing-tag::before { content:""; position:absolute; width: 2px; background:#504029; height:46%; left:50%; bottom:88%; }
 .swing-tag small { font: 500 clamp(12px,12cqw,16px)/1.2 var(--text); color:#272727; }
 .swing-tag strong,.swing-tag s { font-size: clamp(14px,22cqw,28px); }
-.swing-tag strong { color:#be180f; }
+.swing-tag strong { color:#020061; }
 .offer-photo:not(.on) strong { visibility: hidden; }
 .offer-photo:not(.on) s { text-decoration: none; }
 .change-tag { position: relative; height: 100%; width: min(300px,95%); }
@@ -129,7 +129,7 @@
 .address-label div { font-size:.88em;text-transform:uppercase;padding-bottom:5%;border-bottom:1px dashed; }
 .address-label b,.address-label span { display:block; }
 .address-label [data-at]:not(.on):not(strong) { display:none; }
-.address-label strong { display:block; transform:rotate(-8deg); color:#bc1b11; border:2px solid;padding:0 3%;margin:7% auto 0;width:fit-content;text-transform:uppercase; }
+.address-label strong { display:block; transform:rotate(-8deg); color:#020061; border:2px solid;padding:0 3%;margin:7% auto 0;width:fit-content;text-transform:uppercase; }
 @container (max-height:360px) {
  .post-screen>b {font-size:14px}
  .live-listing {padding:3%;}

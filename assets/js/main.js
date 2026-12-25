@@ -35,7 +35,7 @@
     <img class="logo black-logo" alt="" width="554" height="92" src="/assets/logo-full-black.svg"></a>`;
   const nav = [...Object.values(shops), {path:"bots",title:"All bots"}, {path:"how-it-works",title:"How it works"}];
   const header = `<svg class="defs-only" width="0" height="0" aria-hidden="true"><defs>
-    <linearGradient id="g-area" x2="0" y2="1"><stop offset="0" stop-color="#E51806" stop-opacity=".32"/><stop offset="1" stop-color="#E51806" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-area" x2="0" y2="1"><stop offset="0" stop-color="#010042" stop-opacity=".32"/><stop offset="1" stop-color="#010042" stop-opacity="0"/></linearGradient>
     </defs></svg><a class="skip" href="#main">Skip to content</a>
     <header class="head">${logo}
       <nav id="nav" aria-label="Main">${nav.map(s => `<a href="/${s.path}/"${s.path === page ? ' aria-current="page"' : ""}>${s.title}</a>`).join("")}</nav>

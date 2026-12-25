@@ -21,11 +21,11 @@
     if (line.width !== innerWidth || line.height !== innerHeight) { line.width = innerWidth; line.height = innerHeight; }
     pen.clearRect(0, 0, line.width, line.height);
     path = path.filter((p) => now - p.t < LIFE);
-    pen.lineCap = "round"; pen.shadowColor = "#FF2E17"; pen.shadowBlur = 12;
+    pen.lineCap = "round"; pen.shadowColor = "#010042"; pen.shadowBlur = 12;
     for (let i = 1; i < path.length; i++) {
       const a = path[i - 1], b = path[i], k = Math.max(0, 1 - (now - b.t) / LIFE);
       pen.globalAlpha = k * .85; pen.lineWidth = .4 + k * 2.8;
-      pen.strokeStyle = k > .72 ? "#FFE3CF" : k > .4 ? "#FF8A3A" : "#FF2E17";
+      pen.strokeStyle = k > .72 ? "#C8C7FF" : k > .4 ? "#020059" : "#010042";
       pen.beginPath(); pen.moveTo(a.x, a.y); pen.lineTo(b.x, b.y); pen.stroke();
     }
     pen.globalAlpha = 1;

@@ -25,9 +25,9 @@
 .sg-entry { display: grid; align-items: center; }
 .sg-entry span, .sg-entry b { grid-area: 1/1; width: fit-content; }
 .sg-old { position: relative; }
-.sg-old::after { content: ""; position: absolute; top: 53%; left: -6%; width: 112%; height: .12em; background: #b31e11; rotate: -7deg; transform-origin: left; scale: 0 1; transition: scale .45s; }
+.sg-old::after { content: ""; position: absolute; top: 53%; left: -6%; width: 112%; height: .12em; background: #02005C; rotate: -7deg; transform-origin: left; scale: 0 1; transition: scale .45s; }
 .sg-old.on::after { scale: 1; }
-.sg-new { color: #bc1e0e; clip-path: inset(0 100% 0 0); transition: clip-path .82s; }
+.sg-new { color: #02005F; clip-path: inset(0 100% 0 0); transition: clip-path .82s; }
 .sg-new.on, .cover-salonday .sg-new { clip-path: inset(0); }
 .sg-slot:has(.sg-new.on) .sg-old, .cover-salonday .sg-old { opacity: 0; }
 
@@ -46,7 +46,7 @@
 .sg-limit { position: absolute; inset: auto 0 0; height: 26%; padding: 0 7%; background: #f9f8f4; border-radius: 0 0 .78em .78em; color: #161614; align-items: center; }
 .sg-roller { height: 1.28em; overflow: hidden; text-align: right; font-size: 1.27em; font-weight: 700; }
 .sg-roller span { display: block; line-height: 1.28; transition: transform .72s var(--e); }
-.sg-roller span:last-child { color: #bb1a0c; }
+.sg-roller span:last-child { color: #02005D; }
 .sg-roller.on span, .cover-gympass .sg-roller span { transform: translateY(-100%); }
 
 /* A visit record and a folded voucher, printed on opposite sides of the crease. */
@@ -57,7 +57,7 @@
 .sg-visit-line { margin-top: .94em; font: 400 1.38em/1.4 var(--serif); }
 .sg-shears { position: absolute; width: 25%; color: #4c3729; right: 6%; bottom: 15%; rotate: -20deg; }
 .sg-insert { text-align: center; background: linear-gradient(#e5dcd0,#fffbf5 .55em); padding: .84em 1.32em 1.25em; border-top: .09em dashed #927e6b; }
-.sg-saving { color: #b01c0d; font: 400 2.87em/1.24 var(--serif); letter-spacing: -.04em; }
+.sg-saving { color: #020057; font: 400 2.87em/1.24 var(--serif); letter-spacing: -.04em; }
 .sg-pricing { margin: .52em 0 .65em; border-bottom: 1px solid #b7aa9e; padding-bottom: .64em; font-size: 1.06em; }
 .sg-pricing s { color: #625950; }
 .sg-pricing b { margin-left: .2em; font-size: 1.32em; }

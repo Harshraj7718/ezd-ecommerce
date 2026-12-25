@@ -22,10 +22,10 @@ window.EZD = {
 
   // Demo colours, all from the red theme: [background, deep shade, text on background, label colour]
   colors: {
-    red:    ["#E51806", "#7A0A00", "#FFFFFF", "#E51806"],
-    flame:  ["#FF6F2C", "#A82C00", "#0A0A0A", "#A82C00"],
-    amber:  ["#FFA04D", "#B83A00", "#0A0A0A", "#B83A00"],
-    silver: ["#E6E6E9", "#C41304", "#0A0A0A", "#C41304"]
+    red:    ["#010042", "#010022", "#FFFFFF", "#010042"],
+    flame:  ["#020063", "#01002D", "#0A0A0A", "#01002D"],
+    amber:  ["#020177", "#01002F", "#0A0A0A", "#01002F"],
+    silver: ["#E6E6E9", "#010042", "#0A0A0A", "#010042"]
   },
 
   products: [

@@ -2,7 +2,7 @@
 .tu-scene, .object-cover[class*="cover-tuition"] {
   --tu-paper: #fffbeb;
   --tu-ink: #193b5d;
-  --tu-red: #b52516;
+  --tu-red: #0C0A56;
   --tu-print: ui-monospace, "SFMono-Regular", Menlo, monospace;
   display: grid; place-items: center; line-height: 1.25;
 }
@@ -64,7 +64,7 @@
 .tu-row .tu-swap { position: relative; }
 .tu-row .tu-swap > :last-child::before {
   content: ""; position: absolute; top: 50%; left: 50%; width: 4.6em; height: 1.91em;
-  border: .15em solid #ff765e; border-radius: 48% 54% 52% 44%; transform: translate(-50%,-50%) rotate(-7deg);
+  border: .15em solid #7A78FE; border-radius: 48% 54% 52% 44%; transform: translate(-50%,-50%) rotate(-7deg);
 }
 .tu-written { font: 1.53em/1.2 var(--script); text-align: center; rotate: -3deg; padding-top: .27em; }
 .tu-chalk-stick { position: absolute; bottom: 0; left: 1.5em; width: 2.42em; height: .35em; background: linear-gradient(#fffcf0,#d9d6ce 55%,#a2a195); border-radius: .08em; rotate: 2deg; }

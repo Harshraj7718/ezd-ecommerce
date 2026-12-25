@@ -19,7 +19,7 @@
 .rs-book .rs-plan { width: min(100%, 2.75em + 57cqh); justify-self: center; }
 .rs-plan text { fill: white; font: 600 21px var(--text); stroke: none; }
 .rs-six { transition: fill .45s, stroke .45s; }
-.rs-six.on, .cover-floorplan .rs-six { fill: #d31c0b; stroke: #ff6a50; }
+.rs-six.on, .cover-floorplan .rs-six { fill: #02016B; stroke: #5C5AFE; }
 
 /* The kitchen gets an itemised estimate, not an order confirmation. */
 .rs-stage .rs-print { font-size: min(4.92cqw, 4.02cqh, 20px); }
@@ -28,7 +28,7 @@
 .rs-items { display: grid; gap: .37em; padding: .82em 0; margin: .84em 0 .55em; border-block: 1px solid #89877d; }
 .rs-items > div { display: grid; grid-template-columns: 34% 40% 1fr; }
 .rs-items b { text-align: right; }
-.rs-cost b { color: #bd190a; font-size: 1.65em; }
+.rs-cost b { color: #02005D; font-size: 1.65em; }
 .rs-approval { margin-top: .65em; font-size: .9em; }
 
 /* Menu support. Use the restaurant's existing food photo as the incoming attachment. */
@@ -44,7 +44,7 @@
   mask: conic-gradient(from -45deg at bottom,#000 90deg,transparent 0) bottom center/.5em .27em repeat-x, linear-gradient(#000 0 0) top center/100% calc(100% - .22em) no-repeat; }
 .rs-bill .rs-meta { font-size: .9em; border-bottom-style: dashed; margin-bottom: .55em; }
 .rs-balance { border-top: .08em dashed; margin-top: .48em; padding-top: .38em; font-size: 1.35em; font-weight: 700; }
-.rs-stamp { position: absolute; bottom: .5em; right: 37%; color: #bf1f10; border: .13em double; padding: .12em .24em; font-size: 1.45em; font-weight: 700; text-transform: uppercase; line-height: 1; rotate: -10deg; background: #faf7ee; }
+.rs-stamp { position: absolute; bottom: .5em; right: 37%; color: #020062; border: .13em double; padding: .12em .24em; font-size: 1.45em; font-weight: 700; text-transform: uppercase; line-height: 1; rotate: -10deg; background: #faf7ee; }
 .rs-review .rs-stamp, .rs-regulars .rs-imprints div:last-child span { opacity: 0; scale: 1.7; transition: scale .27s cubic-bezier(.5,.2,.42,1.48),opacity .22s; }
 .rs-review .rs-stamp.on, .rs-regulars .rs-imprints div:last-child span.on { opacity: 1; scale: 1; }
 .rs-consent { font-size: .85em; text-align: center; color: #d1cfca; padding: .8em 0; border-bottom: 1px solid #ffffff45; }
@@ -64,7 +64,7 @@
 .rs-imprints { display: grid; grid-template-columns: repeat(3,1fr); justify-items: center; gap: .57em; margin: .76em 0; }
 .rs-imprints div { position: relative; display: grid; place-items: center; width: 3.69em; aspect-ratio: 1; border: .09em dashed #7c6545; border-radius: 50%; color: #756241; }
 .rs-imprints span { position: absolute; inset: -.1em; background: #ead5ae; border-radius: 50%; color: #2d281f; }
-.rs-imprints div:last-child span { color: #c41e0f; }
+.rs-imprints div:last-child span { color: #020165; }
 .rs-reward { border-top: .1em solid; padding-top: .55em; font-weight: 600; }
 
 /* Keep type readable above the player when the picture is under 340px tall. */

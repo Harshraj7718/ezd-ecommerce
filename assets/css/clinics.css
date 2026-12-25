@@ -1,7 +1,7 @@
 /* Clinic props. One em is 1/20 of a paper sheet, including its margins. */
 .care, .object-cover[class*="cover-clinic"] {
   --care-ink: #182e35;
-  --care-red: #bd2017;
+  --care-red: #0C0B5B;
   --care-rule: #bbc3c0;
   --care-print: ui-monospace, "SFMono-Regular", Menlo, monospace;
   display: grid;
@@ -54,11 +54,11 @@
 @keyframes care-ring { to {scale: 1.23;opacity: 0} }
 .care-caller { font-size: 1.65em; margin-bottom: .22em; }
 .care-phone .care-swap { text-align: center; }
-.care-phone .care-swap > b { color: #ff897d; }
+.care-phone .care-swap > b { color: #9694FE; }
 .care-keys { margin-top: auto; font-size: .87em; }
 .care-keys > span:first-child { display: flex; justify-content: space-between; }
 .care-keys .i, .care-keys b { display: grid; place-items: center; margin: 0 auto .55em; width: 3.45em; height: 3.45em; color: white; border-radius: 50%; background: #188358; padding: .82em; }
-.care-keys .i:first-child { background: #db302a; rotate: 136deg; }
+.care-keys .i:first-child { background: #1B1996; rotate: 136deg; }
 .care-keys b { background: white; color: var(--care-ink); font-size: 1.25em; width: 2.2em; height: 2.2em; padding: 0; }
 
 /* Clinic appointment card. */

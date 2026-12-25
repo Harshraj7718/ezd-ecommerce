@@ -216,7 +216,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .friday-post p { margin-top: 6px; }
 .title-fix { inset: auto 16px 22px; box-shadow: 0 0 52px #0009; }
 .title-fix p { font-size: 20px; color: #fff; }
-.title-fix small { color: #F0DDD8; }
+.title-fix small { color: #CFCEEB; }
 
 
 /* Keep the guide in its own space, including when the chat is open. */
@@ -243,7 +243,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   .bub { max-width: 92%; }
 }
 @media (max-width: 620px) {
-  [data-theme="dark"] .chat { background: rgb(20 15 15 / .97); }
+  [data-theme="dark"] .chat { background: rgb(8 6 6 / .97); }
   [data-theme="light"] .chat { background: rgb(255 255 255 / .97); }
 }
 
@@ -253,7 +253,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .rawshot.hood .item-pic img { width: calc(var(--w) * 1.6426); translate: -48.97% -54.76%; }
 .rawshot.hood::before { background-image: url(../img/hoodie-shop.webp); filter: blur(16px) brightness(.22); }
 .street { background: linear-gradient(rgb(40 16 6 / .12), rgb(30 10 4 / .42)), url(../img/street.webp) 50% 60% / cover; }
-.drop { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .3) 0 2px, transparent 2px 13px), radial-gradient(ellipse 72% 62% at 50% 42%, #FF3A1E, #A80F05 46%, #1A0302 88%); }
+.drop { background: repeating-linear-gradient(90deg, rgb(0 0 0 / .3) 0 2px, transparent 2px 13px), radial-gradient(ellipse 72% 62% at 50% 42%, #0401E0, #02004E 46%, #1A0302 88%); }
 .drop .item-pic img { filter: drop-shadow(0 16px 18px rgb(0 0 0 / .6)); }
 .close.hood .item-pic { transform-origin: 50% 24%; }
 
@@ -345,10 +345,10 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .alert-signups li, .size-chart li { border-top: 1px solid var(--rule); display: grid; align-items: center; font-variant-numeric: tabular-nums; }
 
 .sc-alerts .win-b { grid-template-rows: minmax(0,1fr) auto; }
-.alert-product { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 5px; padding: 11px 0; background: radial-gradient(ellipse at 50% 36%, #ffad72 0%, #fc3913 39%, #940a00 68%, #400700 105%); box-shadow: inset 0 1px 1px #ffb99b66; }
+.alert-product { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 5px; padding: 11px 0; background: radial-gradient(ellipse at 50% 36%, #ffad72 0%, #0401C2 39%, #010040 68%, #010026 105%); box-shadow: inset 0 1px 1px #ffb99b66; }
 .alert-photo { position: relative; width: 95%; }
-.alert-clock { font-weight: 600; border-radius: 30px; padding: 4px 11px; background: #290400a8; transition: color .3s, background .3s; }
-.alert-clock.on { color: #a91201; background: white; }
+.alert-clock { font-weight: 600; border-radius: 30px; padding: 4px 11px; background: #01001Fa8; transition: color .3s, background .3s; }
+.alert-clock.on { color: #02004C; background: white; }
 .alert-clock.on span, .alert-clock:not(.on) b, .alert-stock b:not(.on), .sc-alerts .shop-choice b:not(.on) { display: none; }
 .alert-stock { display: flex; align-items: center; gap: 7px; }
 .alert-stock b { font-size: 19px; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -521,8 +521,8 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 #chat header { padding-left: 16px; }
 #picks.expanded, #nav.expanded { box-shadow: none; max-height: min(68svh, 510px); overflow: auto; }
 #picks a[aria-current] > .i:first-child { color: var(--accent-t); }
-#demo .demo-title h1 { color: #ff533f; text-shadow: 0 0 12px #e5180644; }
-[data-theme="light"] #demo .demo-title h1 { color: #b21c10; text-shadow: none; }
+#demo .demo-title h1 { color: #3532FE; text-shadow: 0 0 12px #01004244; }
+[data-theme="light"] #demo .demo-title h1 { color: #02005A; text-shadow: none; }
 @media (min-width: 1101px) and (max-width: 1390px) {
   .head { grid-template-columns: 1fr auto; }
   #menu { display: grid; }
