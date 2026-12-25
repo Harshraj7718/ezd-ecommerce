@@ -34,7 +34,7 @@
 
   function guide() {
     return `<section class="wrap guide"><h1>How it works</h1>
-      <p class="lead">Choose a job you want help with. A bot can answer a customer using your rules or handle a routine task, like updating an order list.</p>
+      <p class="lead">See how a shop <a href="${D.link(D.byId("size-finder"))}">helps a customer pick a size</a> or a restaurant <a href="${D.link(D.byId("order-taking"))}">turns a message into a kitchen ticket</a>.</p>
       ${steps}
       <section id="payment"><h2>How you pay</h2>
         <p class="lead">Your quote depends on the bots you choose and the changes you need. Sending a request costs nothing.</p>
