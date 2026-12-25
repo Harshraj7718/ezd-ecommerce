@@ -10,6 +10,7 @@
 
   /* ---------- what people call each product: [pattern, points] ---------- */
   const names = {
+    "bring-back-regulars": [[/regulars?|repeat (guests?|diners?)|stamp card|returning diners?|bring .* (guests?|diners?) back/, 7]],
     "whatsapp-sales": [[/whatsapp/, 2], [/sales agent/, 3], [/chat ?bot/, 2], [/\b(night|late)\b/, 1], [/\b(reply|replies|answer)\b/, 1], [/\bmessages?\b/, 1]],
     "outfit-builder": [
       [/\boutfits?\b|complete (the|my) look|what (goes|pairs) with|style (my|a|this) (hoodie|look|shirt)/, 6],

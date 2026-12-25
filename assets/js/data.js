@@ -373,96 +373,83 @@ window.EZD = {
       id: "table-booking", sign: "Tables", industry: "restaurant", name: "Table Booking",
       color: "silver", icon: "calendar", price: null, days: null,
       problem: "We lose table bookings when the phone is busy",
-      line: "Books tables on chat and offers another time when you are full.",
-      before: "The phone is busy at 8 pm, so the group goes somewhere else.",
-      after: "Guests get a table or the next best time in seconds.",
-      need: "A live booking diary your team and the AI can update, plus table sizes, timings and rules",
-      get: "A booking list your team can open any time",
-      beats: ["A guest asks for a table", "The AI offers the times that are free", "The table is booked with a note"],
-      scene: "chat",
+      line: "Books a free table and records special requests.",
+      before: "A family calls during the dinner rush and nobody picks up.",
+      after: "A guest chooses an available time in chat. The booking and birthday note go straight into your diary.",
+      need: "Your live booking diary, floor plan, table sizes, opening hours and booking rules",
+      get: "A confirmed table, time, party size and any notes for your team",
+      beats: ["A family asks for six seats", "They choose an earlier time", "Table 4 is booked for a birthday"],
+      scene: "floorplan",
       demo: {
-        title: "Your restaurant", sub: "Table booking", clock: [6, 12],
-        msgs: [
-          ["c", "Table for 6 on Sunday, 8 pm?"],
-          ["a", "Sunday 8 pm is full for 6. I have 7:15 pm or 9:00 pm. Which one suits you?"],
-          ["c", "7:15. It is a birthday"],
-          ["a", "Lovely. What name should I put it under?"],
-          ["c", "Farah"],
-          ["n", "Booked: Farah, table for 6, Sunday 7:15 pm, birthday"]
-        ],
-        acts: [[900, "Opened Sunday's tables"], [3564, "Found two free times"], [8150, "Added the birthday note"], [11035, "Booked the table"]]
+        request: "Table for six on Sunday at 8?",
+        offer: "8 pm is full. How about 7:15 or 9?",
+        reply: "7:15 please. It’s a birthday!",
+        booking: "Table 4 booked · Sunday, 7:15 pm"
       }
     },
     {
       id: "catering-quote", sign: "Cater", industry: "restaurant", name: "Catering Quote",
       color: "flame", icon: "bowl", price: null, days: null,
       problem: "I lose party orders while I am serving",
-      line: "Works out a party order from your rates and brings it to you.",
-      before: "A big enquiry waits till after lunch. By then they have booked elsewhere.",
-      after: "Guests get an estimate and you check availability before confirming.",
-      need: "Your package rates, Jain menu, minimum order, delivery rules and kitchen contact",
-      get: "Party enquiries with the price worked out, ready for you to approve",
-      beats: ["A big enquiry comes in at lunch time", "The AI works out the price from your rates", "You check the date and delivery charge"],
-      scene: "chat",
+      line: "Prices a group lunch for your kitchen to approve.",
+      before: "An office needs a price while you’re serving lunch.",
+      after: "Your kitchen gets the headcount, menu split and food total. You confirm availability and delivery before it goes out.",
+      need: "Your packages, rates, minimum order, delivery rules and kitchen contact",
+      get: "An itemised quote with the delivery place and time, ready for your approval",
+      beats: ["An office needs 80 lunches", "The bot prices 68 regular and 12 Jain meals", "You check the date and delivery fee"],
+      scene: "lunchquote",
       demo: {
-        title: "Your restaurant", sub: "Party orders", clock: [1, 10],
-        msgs: [
-          ["c", "Can we get the ₹250 lunch package for 80 people, 12 Jain?"],
-          ["a", "That’s ₹20,000 plus delivery. Where and when do you need it?"],
-          ["c", "5 January by 1 pm. Office 302, Lake Plaza, Andheri East."],
-          ["a", "I’ll check with the kitchen and get back to you with the delivery charge."],
-          ["n", "For approval · 68 regular + 12 Jain, 5 Jan, 1 pm. ₹20,000 plus delivery."]
-        ],
-        acts: [[900, "Read the ₹250 package"], [3941, "Priced 80 lunches"], [6321, "Saved date and address"], [10899, "Asked for approval"]]
+        request: "80 lunches, 12 of them Jain please.",
+        slot: "5 January · 1 pm", place: "Lake Plaza, Andheri East",
+        meals: [["Regular", 68, 250], ["Jain", 12, 250]]
       }
     },
     {
       id: "restaurant-support", sign: "Guests", industry: "restaurant", name: "Customer Support Agent",
       color: "amber", icon: "headset", price: null, days: null,
       problem: "The same questions come in all day long",
-      line: "Answers questions about your menu, opening hours and house rules.",
+      line: "Answers menu questions and passes special requests to staff.",
       before: "Staff leave the counter to answer the same five questions.",
-      after: "Common questions are answered. Special ones come to you.",
+      after: "Guests get answers from your menu and opening hours. Staff handle requests that need a decision.",
       need: "Your menu, timings, house rules and a staff contact for special requests",
-      get: "Quick answers for guests and fewer calls for staff",
-      beats: ["A guest asks a question", "The AI answers from your details", "Your team steps in only when needed"],
-      scene: "chat",
+      get: "Answers for guests and a message to your team when a guest needs help",
+      beats: ["A guest asks about Sunday lunch", "The bot checks your menu and hours", "The manager gets a cake request"],
+      scene: "guestchat",
       demo: {
-        title: "Your restaurant", sub: "Guest support",
-        msgs: [
-          ["c", "Are you open on Sunday? Do you have Jain food?"],
-          ["a", "Yes, 12 pm to 11 pm on Sunday. We have 9 Jain dishes."],
-          ["c", "Can we bring our own birthday cake?"],
-          ["a", "Yes, you can bring your own cake."],
-          ["c", "Could you keep it chilled until 8 pm?"],
-          ["a", "I'll check that with the manager and message you."],
-          ["n", "Three questions answered. Only cake storage needs you."]
-        ],
-        acts: [[3798, "Checked hours and menu"], [8392, "Checked the cake policy"], [10321, "Noted the fridge request"], [14539, "Asked the manager"]]
+        photo: "paneer-tikka",
+        messages: ["Is this on the Sunday menu?", "Yes, paneer tikka from noon.", "Can you keep our cake chilled?", "I’ve asked the manager. I’ll let you know here."]
       }
     },
     {
       id: "review-request", sign: "Stars", industry: "restaurant", name: "Review Request",
       color: "amber", icon: "star", price: null, days: null,
-      problem: "Happy guests leave and never write a review",
-      line: "Invites guests who opt in at billing to leave a Google review.",
-      before: "Guests say it was great, then forget.",
-      after: "Guests who said yes to messages get one polite note with your link.",
-      need: "Paid bills with WhatsApp consent, your Google review link and access to incoming reviews",
-      get: "One invitation per opted-in guest and draft replies for your approval",
-      beats: ["A guest pays the bill", "The AI says thank you and sends your link", "You review the draft reply"],
-      scene: "chat",
+      problem: "Guests forget to review their meal",
+      line: "Sends one review link to guests who opt in at billing.",
+      before: "Guests have feedback but don’t know where to leave it.",
+      after: "After payment, each guest who agreed gets one WhatsApp message with your Google review link.",
+      need: "Paid bill records, permission to contact each guest, your WhatsApp account and Google review link",
+      get: "One invitation per opted-in guest and a record of who received it",
+      beats: ["A guest pays and opts in", "They get a link by WhatsApp", "They choose to leave a review"],
+      scene: "mealreview",
       demo: {
-        title: "Your restaurant", sub: "Thank you message", clock: [9, 35],
-        msgs: [
-          ["n", "Bill paid · Table 6 · Rohan opted in"],
-          ["a", "Thanks for dining with us, Rohan. How was your meal? <u>Leave a Google review</u>"],
-          ["c", "Biryani was too good, will do"],
-          ["a", "Thank you, Rohan. The kitchen will love hearing that."],
-          ["n", "Next morning · Google review from Rohan<br>“Loved the biryani. We’ll be back!”"],
-          ["n", "Draft for approval · “Thanks, Rohan! Glad you enjoyed the biryani.”"]
-        ],
-        acts: [[900, "Checked bill and consent"], [3668, "Sent the review link"], [10184, "Received a review"], [12184, "Drafted a reply"]]
+        items: [["Paneer tikka", 2, 280], ["Butter naan", 4, 40]],
+        invite: "How was dinner?", review: "The naan came out piping hot. Our tikka took a while."
+      }
+    },
+    {
+      id: "bring-back-regulars", sign: "Regulars", industry: "restaurant", name: "Bring Back Regulars",
+      color: "red", icon: "repeat", price: null, days: null,
+      problem: "Our regulars haven’t been in for a while",
+      line: "Reminds regulars about a reward they’re close to earning.",
+      before: "Guests lose track of the stamps they’ve earned.",
+      after: "Regulars who signed up for offers get a reminder. Their next paid lunch earns another stamp.",
+      need: "Your visit and payment records, stamp rules, WhatsApp access and current opt-ins for offers",
+      get: "A reminder for eligible guests and an updated stamp card after payment",
+      beats: ["A regular last ate here 24 days ago", "They get the reminder they asked for", "A paid lunch earns the sixth stamp"],
+      scene: "lunchclub",
+      demo: {
+        days: 24, reward: "Free chai", offer: "Free chai with your next lunch!",
+        total: 6
       }
     },
 
