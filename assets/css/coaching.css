@@ -94,9 +94,14 @@
 .tu-scene .tu-seal[data-at] { transition: scale .21s, opacity .2s; }
 .tu-scene .tu-seal:not(.on) { scale: 1.8; }
 
-@container (min-aspect-ratio: 1.25) {
-  .tu-composition { grid-template-columns: auto auto; font-size: min(2.39cqw,5cqh,21px); gap: 1.82em; }
-  .tu-notes { width: 16.6em; }
+/* Wide player. Let the rows fill the paper, with room for the tilted corners. */
+@container (min-aspect-ratio: 1.18) {
+  .tu-composition { grid-template-columns: minmax(0, 17em) auto; justify-content: center; width: 100%; gap: 3.5cqw; font-size: min(2.5cqw, 4.8cqh, 19px); }
+  .tu-notes { width: 100%; }
+  .tu-composition > :is(.tu-sheet,.tu-frame,.tu-book) { font-size: min(3.04cqw, 5.16cqh); }
+  .tu-composition :is(.tu-sheet,.tu-receipt,.tu-chalk) { display: flex; flex-direction: column; min-height: 77cqh; }
+  .tu-composition .tu-chalk { min-height: 72cqh; }
+  .tu-composition :is(.tu-field,.tu-item,.tu-row) { flex-grow: 1; }
 }
 @container (max-height: 345px) {
   .tu-composition { gap: .85em; }

@@ -106,9 +106,15 @@
 .care-handoff { margin-top: 1em; font-size: .9em; text-align: center; color: #ddd; }
 .care-handoff .i { margin-right: .3em; }
 
-@container (min-aspect-ratio: 1.25) {
-  .care-board, .care-wait .care-board, .care-follow .care-board { grid-template-columns: auto auto; font-size: min(2.36cqw, 5cqh, 21px); gap: 2em; }
-  .care-notes { width: 17em; }
+/* Wide player. Let the rows fill the paper, with room for the tilted corners. */
+@container (min-aspect-ratio: 1.18) {
+  .care-board, .care-wait .care-board, .care-follow .care-board { grid-template-columns: minmax(0, 17em) auto; justify-content: center; width: 100%; gap: 3.5cqw; font-size: min(2.5cqw, 4.8cqh, 19px); }
+  .care-notes { width: 100%; }
+  .care-board > :is(.care-paper,.care-clipboard) { font-size: min(3.04cqw, 5.16cqh); }
+  .care-board .care-card { min-height: 77cqh; }
+  .care-board :is(.care-log,.care-diary,.care-plan) { display: flex; flex-direction: column; min-height: 77cqh; }
+  .care-board .care-plan { min-height: 72cqh; }
+  .care-board :is(.care-log,.care-diary,.care-plan) > div:not(.care-head,.care-swap) { flex-grow: 1; }
 }
 @container (max-height: 340px) {
   .care-board, .care-wait .care-board, .care-follow .care-board { gap: .68em; }
@@ -124,6 +130,7 @@
 .cover-clinicDiary > .care-paper { font-size: min(4.45cqw, 7.7cqh); }
 .cover-clinicCard > .care-paper { font-size: min(4.65cqw, 8.15cqh); }
 .object-cover .care-phone { font-size: min(6.6cqw,9cqh); top: -.7em; rotate: -9deg; }
+.object-cover .care-keys { visibility: hidden; }
 .object-cover .care-avatar { margin-block: .85em .5em; }
 .cover-clinicDiary .care-diary > .care-swap { text-align: left; }
 .cover-clinicPlan .care-plan > div:last-child > span:last-child { visibility: hidden; }

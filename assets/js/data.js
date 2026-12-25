@@ -96,7 +96,7 @@ window.EZD = {
       get: "Replies to product questions and a record of each confirmed order",
       beats: ["A shopper comments on a post", "They get the price in a DM", "They confirm the size and order"],
       scene: "directSale",
-      demo: { post: "Black hoodie", photo: "black-hoodie-cut", price: "₹2,499", size: "M" }
+      demo: { post: "Pink hoodie", photo: "pink-shop.jpg", price: "₹2,499", size: "M" }
     },
     {
       id: "cart-recovery", sign: "Cart", industry: "ecommerce", name: "Cart Recovery",

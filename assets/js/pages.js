@@ -4,8 +4,8 @@
   function card(p, hidden) {
     const art = D.cardArt[p.scene];
     return `<article class="item object-card" ${hidden ? "hidden" : ""}>
-      <a class="object-cover cover-${p.scene}" href="${D.link(p)}" data-go="${p.id}" aria-label="Watch the ${p.name} demo">
-        ${art(p.demo)}<span class="object-play">${icon("play")}</span>
+      <a class="object-cover card-link" href="${D.link(p)}" data-go="${p.id}" aria-label="Watch the ${p.name} demo">
+        <div class="object-cover cover-${p.scene}" aria-hidden="true">${art(p.demo)}</div><span class="object-play">${icon("play")}</span>
       </a>
       <div class="object-copy"><h3>${p.name}</h3><p>${p.line}</p>
         <button class="btn small primary" data-add="${p.id}">Add</button>
@@ -66,8 +66,8 @@
         const list = products(key);
         return `<section class="group" data-group="${key}">
           <h2><a href="/${s.path}/">${s.title}</a> <span>${list.length}</span></h2>
-          ${list.map(p => `<a href="${D.link(p)}" data-go="${p.id}" style="${D.paint(p)}">
-            <span class="tile">${icon(p.icon)}</span><span>${p.name}<small>${p.line}</small></span>${icon("play")}</a>`).join("")}
+          ${list.map(p => `<a href="${D.link(p)}" data-go="${p.id}">
+            <img class="catalog-art" src="/assets/img/cards/${p.id}.jpg" width="72" height="72" alt="" loading="lazy"><span>${p.name}<small>${p.line}</small></span>${icon("play")}</a>`).join("")}
           </section>`;
       }).join("")}</div></section>`;
   }

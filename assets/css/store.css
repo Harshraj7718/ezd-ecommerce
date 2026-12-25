@@ -47,7 +47,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 #picks a { display: flex; }
 #picks a:focus-visible { outline-offset: -3px; }
 #picks a:hover, #picks [aria-current], #pick-toggle { background: var(--panel-2); }
-#picks .i, #pick-toggle .i:first-child { color: var(--c); }
+#picks .i, #pick-toggle .i:first-child { color: var(--fg); }
 #picks small { display: block; font: 14px/1.5 var(--text); color: var(--muted); margin-top: 4px; }
 #pick-toggle .i:last-child { margin-left: auto; }
 #pick-toggle[aria-expanded=true] .i:last-child { rotate: 180deg; }
@@ -132,13 +132,20 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .text-link { text-decoration: none; }
 .text-link:hover, .order-line button { text-decoration: underline; text-underline-offset: 4px; }
 .shelf { margin-top: 30px; gap: 32px; }
-[data-page=home] .shelf, [data-page=online-shops] .shelf, [data-page=salons-and-gyms] .shelf, [data-page=coaching-and-tuition] .shelf { grid-template-columns: repeat(3,minmax(0,1fr)); }
-@media (min-width: 960px) {
-  [data-page=restaurants] .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
-  [data-page=restaurants] .low { padding-inline: clamp(14px, 3vw - 16px, 22px); }
-  [data-page=restaurants] .neon h3 { text-wrap: wrap; }
+@media (min-width: 621px) {
+  .gallery .shelf { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
-.shelf .word { left: 50%; translate: -50% 0; width: min(84%, 252px); bottom: 38px; }
+@media (min-width: 960px) {
+  :is([data-page=clinics], [data-page=real-estate]) .shelf {
+    grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(16px, 2vw, 28px);
+  }
+  :is([data-page=clinics], [data-page=real-estate]) .object-copy { padding-inline: 0; }
+}
+@media (min-width: 621px) and (max-width: 959px) {
+  :is([data-page=clinics], [data-page=real-estate]) .shelf { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .shelf:has(> :nth-child(5):last-child) .item { grid-column: span 2; }
+  .shelf:has(> :nth-child(5):last-child) .item:nth-child(n+4) { grid-column: span 3; }
+}
 .shelf .small { min-height: 44px; width: 100%; color: var(--white); background: var(--red); }
 .shelf .small:hover { background: var(--red-deep); color: var(--white); }
 .shelf .small[aria-pressed=true] { background: #fff; color: var(--ink); }
@@ -168,6 +175,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .group h2 a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 .group h2 span { color: var(--muted); font: 18px var(--text); }
 .group > a { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; font: 19px/1.25 var(--display); }
+.catalog-art { display: block; border-radius: 10px; background: var(--panel); }
 .group a:hover { color: var(--accent-t); }
 .group small { display: block; margin-top: 4px; color: var(--muted); font: 15px/1.35 var(--text); }
 @media (max-width: 959px) {
@@ -194,7 +202,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 
 @media (max-width: 370px) {
   .group > a { gap: 8px; font-size: 16px; }
-  .group > a .tile { width: 34px; height: 34px; }
+  .group .catalog-art { width: 56px; height: 56px; }
   .group small { font-size: 14px; }
 }
 
@@ -424,6 +432,8 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 /* Shelf pictures use the actual pieces from the corresponding demo. */
 .object-card { color: var(--fg); }
 .object-cover { position: relative; display: block; height: 186px; border-radius: 18px; overflow: hidden; container-type: size; }
+.object-cover.card-link { overflow: visible; container-type: normal; }
+.card-link > .object-cover { height: 100%; border-radius: inherit; }
 .object-cover:focus-visible { outline-offset: 3px; }
 .object-copy { display: flex; flex-direction: column; padding: 18px 8px 28px; }
 .object-copy h3 { font: 400 21px/1.25 var(--serif); text-wrap: wrap; }
@@ -431,8 +441,8 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .object-copy .btn { margin-top: auto; box-shadow: none; border: none; }
 .object-copy .btn::before, .object-copy .btn::after { display: none; }
 .object-copy .btn[aria-pressed="true"] { color: var(--bg); background: var(--fg); }
-.object-play { position: absolute; display: grid; place-items: center; bottom: 8px; right: 8px; width: 34px; height: 34px; background: #111; border-radius: 50%; z-index: 3; }
-.object-play .i { width: 14px; height: 14px; color: white; }
+.object-play { position: absolute; display: grid; place-items: center; bottom: -12px; right: 3px; width: 34px; height: 34px; border: 3px solid #000; background: #fff; border-radius: 50%; z-index: 3; }
+.object-play .i { width: 14px; height: 14px; color: #000; fill: currentColor; }
 .flat-lay, .plated { position: absolute; inset: 0; }
 .flat-lay { max-width: 300px; margin: auto; }
 .flat-lay .piece-0 { inset: 4% 42% auto 1%; height: 81%; rotate: -6deg; }
@@ -454,6 +464,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 }
 @media (max-width: 620px) {
   .object-cover { height: 131px; }
+  .object-play { width: 30px; height: 30px; bottom: -12px; right: 1px; }
 }
 
 /* Leave room for the controls above the fixed Add bar on very short phones. */
@@ -507,7 +518,6 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .chat .me-m { background: #11543f; color: white; box-shadow: none; }
 #chat header { padding-left: 16px; }
 #picks.expanded, #nav.expanded { box-shadow: none; max-height: min(68svh, 510px); overflow: auto; }
-#picks a > .i, #pick-toggle > .i, #groups .tile { color: var(--fg); }
 #picks a[aria-current] > .i:first-child { color: var(--accent-t); }
 #demo .demo-title h1 { color: #ff533f; text-shadow: 0 0 12px #e5180644; }
 [data-theme="light"] #demo .demo-title h1 { color: #b21c10; text-shadow: none; }

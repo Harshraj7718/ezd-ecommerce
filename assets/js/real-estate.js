@@ -33,7 +33,7 @@
 
   // An approved extension changes the due date only. This isn't proof of payment.
   const rent = (d, card) => `<div class="re-bill re-paper">
-    <div class="re-title">Rent receipt<span>June</span></div>
+    <div class="re-title">Rent notice<span>June</span></div>
     <div class="re-kicker">${d.flat} · Payment pending</div>
     <div class="re-amount">${d.amount}</div>
     <div class="re-date"><span>Due on</span><s ${at(8050, card)}>${d.oldDate}</s><b ${at(8420, card)}>${d.newDate}</b></div>
