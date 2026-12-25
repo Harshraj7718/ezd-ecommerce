@@ -26,7 +26,7 @@
   const products = key => D.products.filter(p => p.industry === key);
   const choices = products(industry);
   const requested = new URLSearchParams(location.search).get("bot");
-  const current = choices.find(p => p.id === requested) || choices[0] || (home ? D.byId("whatsapp-sales") : null);
+  const current = choices.find(p => p.id === requested) || choices[0] || null;
   let watching = !home;
   D.current = () => watching ? current : null;
 
@@ -46,31 +46,9 @@
       </div>
     </header>`;
 
-  const example = {
-    ecommerce: "outfit-builder", restaurant: "order-taking", clinic: "waiting-list",
-    realestate: "flat-shortlist", salons: "membership-renewal", coaching: "trial-class"
-  };
-  function businessLink(id, shop) {
-    const p = D.byId(example[id]);
-    return `<a href="/${shop.path}/" data-ind="${id}">
-      <div class="object-cover cover-${p.scene}" aria-hidden="true">${D.cardArt[p.scene](p.demo)}</div>
-      <span>${shop.title.replace(" and ", " & ")}${icon("arrow")}</span>
-    </a>`;
-  }
-
-  function welcome() {
-    return `<section class="hero glass">
-      <div class="wrap"><h1>Business AI, <em>ready to order</em></h1><p>Pick what slows you down. See the bot that fixes it.</p></div>
-    </section>
-    <section class="choose wrap" aria-labelledby="chooser">
-      <h2 id="chooser">Choose your business</h2>
-      <div id="demo-industries">${Object.entries(shops).map(([id,s]) => businessLink(id,s)).join("")}</div>
-    </section>`;
-  }
-
   function demo(p) {
     const shop = shops[p.industry];
-    const heading = home ? '<h2>Watch it <em>work</em></h2>' :
+    const heading = home ? '<h2>Watch one bot work</h2>' :
       `<div><h1>${shop.title}</h1><span>${D.industries.find(i => i.id === industry).open ? "Open now" : "Opening next"}</span></div>`;
     return `<section id="demo" class="demo wrap" aria-labelledby="demo-name">
       <div class="demo-title">${heading}
@@ -118,12 +96,13 @@
     <nav aria-label="Footer"><a href="/bots/">All bots</a><a href="/how-it-works/">How it works</a><a href="/order/">Your order</a></nav>
     <p>© 2026 EzyDhandha. Built and delivered by Zariva AI.</p></div></footer>`;
   const order = '<div id="order-root"></div>';
-  const content = (home ? welcome() : "") + (current ? demo(current) : "") +
+  const content = (home ? D.home.page(shops) : "") + (current ? demo(current) : "") +
     D.pageContent(page, shops, products, choices);
   $("#store").innerHTML = `${header}<main id="main" tabindex="-1">${content}${page === "order" ? order : ""}</main>
-    ${footer}${dock}${page !== "order" ? order : ""}`;
+    ${home ? D.home.footer(logo, shops) : footer}${dock}${page !== "order" ? order : ""}`;
   D.startPage(shops);
-  const oldLinks = { "#products": "/bots/", "#shops": "/#demo-industries", "#how": "/how-it-works/", "#faq": "/how-it-works/#faq", "#compare": "/how-it-works/#compare" };
+  if (home) D.home.start();
+  const oldLinks = { "#products": "/bots/", "#how": "/how-it-works/", "#faq": "/how-it-works/#faq", "#compare": "/how-it-works/#compare" };
   if (home) {
     const redirect = () => { if (oldLinks[location.hash]) location.replace(oldLinks[location.hash]); };
     window.addEventListener("hashchange", redirect);
