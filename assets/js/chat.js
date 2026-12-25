@@ -10,6 +10,7 @@
 
   /* ---------- what people call each product: [pattern, points] ---------- */
   const names = {
+    "site-visit-booking": [[/site visits?|property (visits?|viewings?|tours?)|book .*viewing|visit a flat|schedule a viewing|tour a flat/, 7]],
     "treatment-follow-up": [[/treatment (plan|follow|visit|reminder)|next treatment|course of visits|visit (two|2) of|treatment.*booking/, 8]],
     "bring-back-regulars": [[/regulars?|repeat (guests?|diners?)|stamp card|returning diners?|bring .* (guests?|diners?) back/, 7]],
     "whatsapp-sales": [[/whatsapp/, 2], [/sales agent/, 3], [/chat ?bot/, 2], [/\b(night|late)\b/, 1], [/\b(reply|replies|answer)\b/, 1], [/\bmessages?\b/, 1]],

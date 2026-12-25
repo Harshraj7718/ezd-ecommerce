@@ -6,6 +6,9 @@ ONHIZM supplied the clothing photos. Unsplash photos use the [Unsplash License](
 | --- | --- |
 | kurta-shop.webp, kurta-cut.webp | https://unsplash.com/photos/t6G7GyZHCrs |
 | black-hoodie-cut.webp, sweats-cut.webp | ONHIZM product photos (`blackhoodie1.jpeg`, `blakcsweats1.jpeg`) |
+| flat-a.jpg | [Andres Molina](https://unsplash.com/photos/Y3wxiPsvxeI), [Unsplash License](https://unsplash.com/license) |
+| flat-b.jpg | [Point3D Commercial Imaging Ltd.](https://unsplash.com/photos/0BTn_jX0roU), [Unsplash License](https://unsplash.com/license) |
+| flat-c.jpg | [Annie Spratt](https://unsplash.com/photos/sxy_4129G_4), [Unsplash License](https://unsplash.com/license) |
 | paneer-tikka.jpg | [Grilled Paneer Tikka with Spices and Sauces](https://www.pexels.com/photo/grilled-paneer-tikka-with-spices-and-sauces-33430556/) by Anil Sharma, [Pexels License](https://www.pexels.com/license/) |
 | camo-shop.jpg, camo-cut.webp | ONHIZM product photo (`camoclassic.jpeg`) |
 | hoodie-shop.webp, hoodie-cut.webp | ONHIZM product photo, not Unsplash (https://onhizm.com) |

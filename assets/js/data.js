@@ -525,96 +525,86 @@ window.EZD = {
     {
       id: "flat-shortlist", sign: "Flats", industry: "realestate", name: "Flat Shortlist",
       color: "flame", icon: "pin", price: null, days: null,
-      problem: "I waste Sundays showing flats over budget",
-      line: "Checks the full price and the must-haves before anyone travels.",
-      before: "A long drive, a nice flat, and then the budget comes up.",
-      after: "Buyers only see flats that fit what they told you.",
-      need: "Current listings with area, size, full price, parking and the agent for each flat",
-      get: "Visits only for flats that fit, with the buyer’s needs noted",
-      beats: ["A buyer says what they want", "The AI compares it with your flat list", "Your agent gets a buyer who fits"],
-      scene: "chat",
+      problem: "We show buyers flats they can’t afford",
+      line: "Checks the full price, including parking, before a buyer travels.",
+      before: "You drive across town before the buyer hears the full price.",
+      after: "The buyer picks from flats that meet their budget and must-haves.",
+      need: "Available flats, locations, sizes, parking costs and all other charges",
+      get: "A shortlist for the buyer with the full price of each flat",
+      beats: ["A buyer sets a ₹90 lakh limit", "The ₹92 lakh flat drops out", "The buyer gets two matches"],
+      scene: "flatPrints",
       demo: {
-        title: "Your agency", sub: "Flat search", clock: [7, 30],
-        msgs: [
-          ["c", "2BHK in Thane under 90 lakh, with parking"],
-          ["a", "Flat B is a 2BHK in Thane, ₹88 lakh including parking. I left out Flat A at ₹92 lakh."],
-          ["a", "Shall I arrange a visit to Flat B?"],
-          ["c", "Yes please"],
-          ["n", "Viewing request sent to Vikram for Flat B, ₹88 lakh including parking"]
-        ],
-        acts: [[900, "Read the requirements"], [3733, "Left out the ₹92 lakh flat"], [8475, "Noted the visit request"], [9755, "Told your agent"]]
+        ask: "2 BHK in Thane, under ₹90 lakh with parking.",
+        reply: "These two fit. Both prices include parking.",
+        flats: [["A", 92], ["B", 88], ["C", 86]]
       }
     },
     {
       id: "lead-qualification", sign: "Buyers", industry: "realestate", name: "Lead Qualification",
       color: "amber", icon: "home", price: null, days: null,
-      problem: "Too many enquiries, very few serious buyers",
-      line: "Asks the right questions and tells you who is ready to buy.",
-      before: "Your team calls everyone, and most were only looking.",
-      after: "Serious buyers come first, with their needs already noted.",
-      need: "Your projects, screening questions, buyer criteria and sales team contact",
-      get: "Buyer details with area, budget, timing and the loan status each buyer reports",
-      beats: ["Someone enquires about a flat", "The AI asks budget, area and timing", "You call the serious buyers first"],
-      scene: "chat",
+      problem: "I don’t know which buyers to call first",
+      line: "Records each buyer’s budget, loan status and plans before you call.",
+      before: "You spend the first call asking the same questions every time.",
+      after: "You know who wants to move soon and which flats to suggest.",
+      need: "Your listings, screening questions, priorities and sales team contact",
+      get: "A buyer enquiry card with the answers they gave and who should call first",
+      beats: ["A buyer asks about a 2 BHK", "The buyer shares their plans", "The agent sees who to call first"],
+      scene: "buyerFile",
       demo: {
-        title: "Your agency", sub: "New enquiry",
-        msgs: [
-          ["c", "I'm looking for a 2-bedroom flat"],
-          ["a", "Happy to help. Which area, and what budget do you have in mind?"],
-          ["c", "Thane, up to 90 lakh"],
-          ["a", "When do you plan to buy, and is a home loan approved?"],
-          ["c", "Next month. Loan is approved"],
-          ["n", "Sent to broker · 2BHK in Thane, up to ₹90 lakh, next month. Buyer says the loan is approved."]
-        ],
-        acts: [[900, "Noted the flat size"], [5985, "Saved area and budget"], [10434, "Recorded buyer’s answers"], [11498, "Sent details to broker"]]
+        ask: "Is the 2 BHK in Thane still available?",
+        reply: "₹90 lakh. Loan approved. Buying next month.",
+        answers: [["Looking for", "2 BHK in Thane"], ["Budget", "Up to ₹90 lakh"], ["Buying in", "One month"], ["Loan approved?", "Buyer says yes"]]
       }
     },
     {
       id: "rent-reminder", sign: "Rent", industry: "realestate", name: "Rent Reminder",
       color: "silver", icon: "bell", price: null, days: null,
       problem: "Asking for rent every month is awkward",
-      line: "Reminds tenants when rent is due and sends you requests for more time.",
-      before: "You call, they say tomorrow, and you call again.",
-      after: "Tenants get a polite reminder. You only step in when needed.",
-      need: "A rent diary we can update, payment links, tenant WhatsApp consent and the owner’s approval contact",
-      get: "Rent reminders and a record of any dates you approve",
-      beats: ["Rent is due tomorrow", "The AI sends one polite reminder", "You decide whether to extend the date"],
-      scene: "chat",
+      line: "Reminds tenants when rent is due and passes requests for more time to you.",
+      before: "You chase payments and try to remember who asked to pay later.",
+      after: "You approve a new date and the reminder moves with it.",
+      need: "A rent diary we can update, tenants’ WhatsApp consent and the owner’s approval contact",
+      get: "Rent reminders and a record of the date changes you approve",
+      beats: ["Rent is due tomorrow", "The tenant asks for two days", "You approve the new date"],
+      scene: "rentSlip",
       demo: {
-        title: "Your agency", sub: "Rent reminder", clock: [7, 15],
-        msgs: [
-          ["n", "Rent due tomorrow · Flat 1204, ₹28,000"],
-          ["a", "Hi Arjun, ₹28,000 for Flat 1204 is due tomorrow. <u>Pay rent</u>"],
-          ["c", "Salary comes on the 3rd, can I pay then?"],
-          ["a", "I’ll ask the owner and get back to you."],
-          ["n", "Private request to owner · Allow payment on the 3rd?"],
-          ["n", "Owner approved · “Yes, the 3rd is fine.”"],
-          ["a", "The owner agreed to the 3rd. I’ll remind you that morning."],
-          ["n", "New date saved · 3rd of the month"]
-        ],
-        acts: [[900, "Found rent due"], [3694, "Sent one reminder"], [11979, "Got owner approval"], [16703, "Saved the new date"]]
+        ask: "A reminder that rent is due tomorrow.",
+        reply: "My salary comes on the 3rd. Can I pay then?",
+        amount: "₹28,000", flat: "Flat 1204", oldDate: "1 Jun", newDate: "3 Jun"
       }
     },
     {
       id: "follow-up", sign: "Visits", industry: "realestate", name: "Follow-up Automation",
       color: "silver", icon: "repeat", price: null, days: null,
-      problem: "We forget to follow up and lose the deal",
-      line: "Follows up with each lead on time until they reply.",
-      before: "Good leads go cold because everyone is busy.",
-      after: "Each lead gets the right message on the right day.",
-      need: "Opted-in leads, follow-up dates, message templates, replies and viewing updates",
-      get: "Automatic follow-ups, and an alert when someone replies",
-      beats: ["A lead goes quiet", "The AI follows up on the right day", "You get an alert when they reply"],
-      scene: "board",
+      problem: "We forget to follow up after visits",
+      line: "Checks in after each viewing and alerts your agent when the buyer replies.",
+      before: "A buyer wants a second look but nobody checks back.",
+      after: "Your agent sees the reply and can arrange a return visit.",
+      need: "Opted-in buyers, visit records, message templates, follow-up dates and your agent’s contact",
+      get: "Scheduled messages that stop on reply, with the buyer’s answer sent to your agent",
+      beats: ["Flat B is due for a follow-up", "The bot checks in", "Your agent sees the reply"],
+      scene: "visitBook",
       demo: {
-        title: "Follow-ups for this week",
-        rows: [
-          ["home", "Mr. Shah", "Visited on Sunday", "Waiting", "Message sent"],
-          ["home", "Neha", "Asked for price list", "Waiting", "Replied"],
-          ["home", "Imran", "Quiet for 5 days", "Waiting", "Message sent"],
-          ["home", "Mrs. Rao", "Wants a second visit", "Waiting", "Visit booked"]
-        ],
-        note: "Neha wrote, “Can I view the flat on Saturday at 11?”"
+        ask: "Would you like another look at Flat B?",
+        reply: "Yes, could I bring my family on Saturday?",
+        visits: [["A", "Mon", "Closed"], ["B", "Tue", "Due today"], ["C", "Wed", "Tomorrow"]]
+      }
+    },
+    {
+      id: "site-visit-booking", sign: "Visit", industry: "realestate", name: "Site Visit Booking",
+      color: "flame", icon: "calendar", price: null, days: null,
+      problem: "It takes too many calls to fix a visit",
+      line: "Books a free slot and sends the buyer a pin for the meeting point.",
+      before: "The buyer and agent keep calling to agree on a time and where to meet.",
+      after: "Both have the same time and a pin for the right gate.",
+      need: "Your listings, meeting pins, agent calendars we can update and permission to message buyers",
+      get: "A calendar booking for the agent and the confirmed time and meeting point for the buyer",
+      beats: ["The buyer requests a visit", "The agent’s calendar is free", "The buyer gets the time and pin"],
+      scene: "siteKeys",
+      demo: {
+        ask: "Could I see Flat B on Saturday at 11 am?",
+        reply: "Booked for 11 am. Meet at the east gate.",
+        flat: "Flat B", day: "Saturday", time: "11:00 am", gate: "East gate"
       }
     }
   ],
