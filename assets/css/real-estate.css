@@ -1,5 +1,5 @@
 /* Property desk. Dimensions follow the space left above the player's controls. */
-.re-scene, .re-cover { --ink-red: #0C0B55; --ink-blue: #183d65; --type: ui-monospace, Menlo, monospace; }
+.re-scene, .re-cover { --ink-red: #222222; --ink-blue: #183d65; --type: ui-monospace, Menlo, monospace; }
 .re-scene { display: grid; grid-template-rows: clamp(70px, 16%, 76px) 1fr; }
 .re-conversation { display: grid; align-items: center; grid-template-rows: auto 1fr; gap: 2px; padding: 0 3px; }
 .re-sample { grid-area: 1/1; justify-self: end; color: #ddd; font-size: 12px; }
@@ -111,15 +111,15 @@
 .re-map { width: 100%; height: 100%; }
 .re-plan::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 18%,#473e2a19 33.3%,#fff4 33.4%,transparent 50%,#fff3 66.6%,#473e2a19 66.7%,transparent 80%); }
 .re-pin { position: absolute; left: 57%; top: 38%; width: 0; height: 0; z-index: 1; }
-.re-pin span { position: absolute; bottom: .88em; left: 0; translate: -50% 0; white-space: nowrap; padding: .45em .73em; background: #0D0C5A; font-weight: 600; color: white; font-size: 1.25em; border-radius: .38em; filter: drop-shadow(0 .16em .14em #0004); }
-.re-pin span::after { content: ""; position: absolute; top: 98%; left: 50%; translate: -50% 0; border: .66em solid transparent; border-top: .95em solid #0D0C5A; border-bottom: 0; }
+.re-pin span { position: absolute; bottom: .88em; left: 0; translate: -50% 0; white-space: nowrap; padding: .45em .73em; background: #242424; font-weight: 600; color: white; font-size: 1.25em; border-radius: .38em; filter: drop-shadow(0 .16em .14em #0004); }
+.re-pin span::after { content: ""; position: absolute; top: 98%; left: 50%; translate: -50% 0; border: .66em solid transparent; border-top: .95em solid #242424; border-bottom: 0; }
 .re-pin span:not(.on) { transform: translateY(-60%); }
 .re-keys { position: absolute; top: 52%; left: 12%; width: 80%; height: 5.8em; rotate: 9deg; }
 .re-tag { position: absolute; left: 19%; width: 80%; top: 0; padding: .7em .8em .65em 2.6em; border-radius: 1.8em .23em .23em 1.8em; background: #f5e3b7; }
 .re-tag::before { content: ""; position: absolute; top: 39%; left: .8em; width: 1.18em; height: 1.18em; border-radius: 50%; background: #493420; border: .24em solid #b88e54; }
 .re-tag span { display: block; font-size: 1.13em; }
 .re-tag b { display: block; width: 100%; font-size: 1.88em; border-top: 1px solid #84663775; color: var(--ink-blue); margin-top: .15em; }
-.re-tag strong { position: absolute; right: .4em; bottom: -1em; border: .17em double; padding: .09em .4em; color: #020053; background: #f5e3b7; text-transform: uppercase; font: bold 1.17em var(--type); rotate: -8deg; }
+.re-tag strong { position: absolute; right: .4em; bottom: -1em; border: .17em double; padding: .09em .4em; color: #1D1D1D; background: #f5e3b7; text-transform: uppercase; font: bold 1.17em var(--type); rotate: -8deg; }
 .re-ring { position: absolute; left: .2em; top: .05em; width: 5.26em; height: 5.26em; border: .32em solid #dad9d4; border-bottom-color: #888883; border-left-color: #afada6; border-radius: 50%; box-shadow: .13em .11em .11em #0006, inset .12em .14em .15em #0005; clip-path: polygon(0 -10%, 68% -10%, 68% 51%, 110% 51%, 110% 110%, 0 110%); }
 .re-brass { position: absolute; left: 0; top: 1.92em; width: 10.4em; height: 4.2em; transform-origin: 16% 50%; rotate: -80deg; filter: drop-shadow(.23em .3em .17em #0006); }
 .re-brass::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 12% 56%,#5e421b 0 4%, transparent 4.5%), linear-gradient(transparent 42%, #674612 43% 44%, transparent 49%) 100% 0/58% 100% no-repeat, linear-gradient(170deg,#9b6b30 7%,#edc36d 29%,#c28f46 52%,#ffdc94 80%,#94582b); clip-path: polygon(0 17%,9% 0,26% 0,37% 26%,42% 26%,42% 34%,95% 34%,100% 47%,96% 60%,91% 49%,85% 67%,79% 56%,74% 66%,69% 55%,64% 66%,59% 60%,54% 66%,42% 66%,42% 74%,37% 74%,26% 100%,9% 100%,0 83%); }
