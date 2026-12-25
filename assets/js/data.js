@@ -20,10 +20,10 @@ window.EZD = {
 
   // Demo colours, all from the red theme: [background, deep shade, text on background, label colour]
   colors: {
-    red:    ["#E51806", "#7A0A00", "#FFFFFF", "#E51806"],
-    flame:  ["#FF6F2C", "#A82C00", "#0A0A0A", "#A82C00"],
-    amber:  ["#FFA04D", "#B83A00", "#0A0A0A", "#B83A00"],
-    silver: ["#E6E6E9", "#C41304", "#0A0A0A", "#C41304"]
+    red:    ["#010042", "#010022", "#0A0A0A", "#010028"],
+    flame:  ["#020063", "#01002D", "#0A0A0A", "#010028"],
+    amber:  ["#020177", "#01002F", "#0A0A0A", "#010028"],
+    silver: ["#E6E6E9", "#010030", "#0A0A0A", "#010028"]
   },
 
   products: [
@@ -89,6 +89,8 @@ window.EZD = {
       }
     },
     {
+      // Hidden from the site. To bring it back: show one finished ad with someone really using the cream, then delete "hide: true".
+      hide: true,
       id: "ugc-ads", sign: "Video", industry: "ecommerce", name: "UGC Ad Generator",
       color: "flame", icon: "video", price: null, days: null,
       problem: "I need new video ads every week",
@@ -119,7 +121,7 @@ window.EZD = {
         q: "Why were sales low on Thursday?",
         bars: [["Mon", 62], ["Tue", 70], ["Wed", 74], ["Thu", 31], ["Fri", 68], ["Sat", 92], ["Sun", 86]], low: 3,
         a: "Your best seller, the red kurta in M, was out of stock from 2 pm.",
-        todo: "Restock 40 pieces before Saturday"
+        todo: "Order 40 pieces in M before Saturday", why: "Size M: 40 sold last week, 0 in stock now"
       }
     },
     {
@@ -136,12 +138,12 @@ window.EZD = {
       demo: {
         title: "Ads found this week",
         rows: [
-          ["video", "Brand A", "Video ad, festive sale", "Reading", "New offer"],
-          ["camera", "Brand B", "Photo ad, free shipping", "Reading", "Running 30 days"],
-          ["video", "Brand C", "Customer review video", "Reading", "New angle"],
-          ["tag", "Brand A", "Buy 2 get 1", "Reading", "Stopped"]
+          ["video", "Brand A", "Video ad, festive sale", "Reading", "Running 9 days"],
+          ["camera", "Brand B", "Photo ad, free shipping", "Reading", "Running 14 days"],
+          ["video", "Brand C", "Customer review video", "Reading", "Running 41 days"],
+          ["tag", "Brand A", "Buy 2 get 1", "Reading", "Stopped at 6 days"]
         ],
-        note: "Idea for you: review videos are running the longest. Try one for your top product."
+        note: "Brand C's review video has run for 41 days, the longest of the four. Try one for your top product."
       }
     },
     {
@@ -177,9 +179,9 @@ window.EZD = {
       after: "A full week is ready in one go and waits for your yes.",
       need: "Your brand details and product photos",
       get: "A weekly plan with captions and pictures",
-      beats: ["You share your products and style", "The AI fills your week with posts", "You approve and they go out on time"],
+      beats: ["You share your products and style", "The AI fills your week with posts", "You read them, approve, and they go out on time"],
       scene: "calendar",
-      demo: { posts: [["Mon", "New arrival", "red"], ["Tue", "Styling tip", "amber"], ["Wed", "Review", "silver"], ["Thu", "Behind the scenes", "flame"], ["Fri", "Weekend offer", "red"], ["Sat", "Reel", "amber"]] }
+      demo: { posts: [["Mon", "New arrival", "red"], ["Tue", "Styling tip", "amber"], ["Wed", "Review", "silver"], ["Thu", "Behind the scenes", "flame"], ["Fri", "Weekend offer", "red"], ["Sat", "Reel", "amber"]], open: { post: 4, text: "Two red handbags for ₹2,200, this Saturday and Sunday only. Free delivery. Message us to order yours." } }
     },
     {
       id: "seo-audit", sign: "Search", industry: "ecommerce", name: "SEO Audit",
@@ -190,9 +192,10 @@ window.EZD = {
       after: "A clear list, starting with the fixes that matter most.",
       need: "Your website address",
       get: "A score, a list of problems and how to fix each one",
-      beats: ["You give us your website address", "The AI checks every page", "You get a fix list, biggest first"],
+      beats: ["You give us your website address", "The AI checks every page", "You get a fix list, with the words ready to use"],
       scene: "audit",
-      demo: { score: 58, rows: [["12 pages have no title", "Fix first"], ["Pictures load slowly", "Fix first"], ["8 links are broken", "Fix next"], ["Mobile view is good", "All good"]] }
+      demo: { score: 58, rows: [["12 pages have no title", "Fix first"], ["Pictures load slowly", "Fix second"], ["8 links are broken", "Fix third"], ["Mobile view is good", "All good"]],
+        page: ["Red cotton kurta page", "Title now: empty", "Red Cotton Kurta for Women, M to XXL | Your Shop"] }
     },
     {
       id: "lead-generation", sign: "Leads", industry: "ecommerce", name: "Lead Generation",
@@ -208,12 +211,12 @@ window.EZD = {
       demo: {
         title: "Boutiques that may buy wholesale",
         rows: [
-          ["users", "Boutique in Pune", "Sells cotton kurtas", "Checking", "Strong match"],
-          ["users", "Store in Jaipur", "Wants new suppliers", "Checking", "Strong match"],
+          ["users", "Store in Jaipur", "22 Dec: “Need a supplier for 200 cotton kurtas”", "Checking", "Strong match"],
+          ["users", "Boutique in Pune", "Sells cotton kurtas", "Checking", "Good match"],
           ["users", "Shop in Nagpur", "Sells footwear only", "Checking", "Not a match"],
           ["users", "Boutique in Indore", "Two branches", "Checking", "Good match"]
         ],
-        note: "3 good leads are ready. Start with Pune."
+        note: "3 good leads are ready. Start with Jaipur: they are asking for a supplier now."
       }
     },
     {
@@ -235,7 +238,7 @@ window.EZD = {
           ["box", "Order 1043", "From marketplace", "New", "Address missing"],
           ["chat", "Order 1044", "From WhatsApp", "New", "Packed"]
         ],
-        note: "Order 1043 needs you. The customer has been asked for the address."
+        note: "Order 1043: dispatch on hold until the buyer replies. We have asked for the address, so you don't need to do anything yet."
       }
     },
     {
@@ -247,12 +250,13 @@ window.EZD = {
       after: "Give a photo and a few words. The listing writes itself.",
       need: "A photo and basic product details",
       get: "Complete listings ready to check and upload",
-      beats: ["You give a photo and a few words", "The AI writes the full listing", "You check it and upload"],
+      beats: ["You give a photo and a few words", "The AI writes the full listing", "It asks you when it is not sure"],
       scene: "listing",
       demo: {
         input: "red cotton kurta, M to XXL",
         title: "Women's Red Printed Cotton Kurta, Regular Fit, 3/4 Sleeve",
-        points: ["Soft, breathable cotton for daily wear", "Sizes M, L, XL and XXL", "Machine washable"]
+        points: ["Soft, breathable cotton for daily wear", "Sizes M, L, XL and XXL", "Machine washable"],
+        ask: { before: 2, q: "Does the wash label say machine wash?" }
       }
     },
     {
@@ -316,13 +320,13 @@ window.EZD = {
         title: "Your shop", sub: "Returns and exchange", clock: [1, 5],
         msgs: [
           ["c", "The kurta is too tight, I need L"],
-          ["a", "I found your order. Size L is in stock and exchange is free within 7 days. Is the tag still on?", "kurta"],
+          ["a", "Day 3 of 7. L is in stock. Is the tag on?", "kurta"],
           ["c", "Yes it is"],
           ["a", "Pickup can be tomorrow, 10 am to 1 pm, from the same address. Is that ok?"],
           ["c", "Ok"],
           ["n", "Exchange booked: M to L, pickup tomorrow"]
         ],
-        acts: [[900, "Found the order"], [3616, "Checked the 7-day rule and stock"], [8033, "Found a pickup time"], [11209, "Booked the pickup"]]
+        acts: [[0, "Found the order"], [1, "Checked the 7-day rule and stock"], [3, "Found a pickup time"], [5, "Booked the pickup"]]
       }
     },
 
@@ -344,11 +348,13 @@ window.EZD = {
           ["c", "2 paneer tikka and 4 butter naan please"],
           ["a", "Got it. Would you like the paneer mild, medium or spicy?"],
           ["c", "Medium. Deliver to Sector 21"],
-          ["a", "That's in our area. Total ₹720, about 40 minutes. Shall I confirm?"],
+          ["a", "That's in our area. Which flat and building?"],
+          ["c", "Flat 502, Sunrise Heights"],
+          ["a", "Going to flat 502, Sunrise Heights, Sector 21. Total ₹720, about 40 minutes. Shall I confirm?"],
           ["c", "Yes"],
-          ["n", "Ticket sent to the kitchen"]
+          ["n", "Ticket sent to the kitchen, with the full address"]
         ],
-        acts: [[1900, "Matched items to the menu"], [5600, "Checked the delivery area"], [6400, "Added up the bill"], [9600, "Sent the kitchen ticket"]]
+        acts: [[1, "Matched items to the menu"], [3, "Checked the delivery area"], [5, "Confirmed the full address"], [7, "Sent the kitchen ticket"]]
       }
     },
     {
@@ -367,12 +373,13 @@ window.EZD = {
         msgs: [
           ["c", "Are you open on Sunday? Do you have Jain food?"],
           ["a", "Yes, 12 pm to 11 pm on Sunday. We have 9 Jain dishes."],
-          ["c", "Table for 6 at 8 pm?"],
-          ["a", "Booked for 6 at 8 pm on Sunday."],
-          ["c", "Can we bring a cake?"],
-          ["a", "I'll check that with the manager and message you."]
+          ["c", "Can we bring our own cake?"],
+          ["a", "Yes, you can bring a cake. There is no extra charge."],
+          ["c", "Can you keep it in your fridge till 8?"],
+          ["a", "I'll ask the manager about fridge space and message you."],
+          ["n", "Three questions answered. Only cake storage needs you."]
         ],
-        acts: [[1900, "Checked timings and menu"], [5600, "Found a free table"], [6600, "Booked the table"], [9800, "Asked the manager"]]
+        acts: [[1, "Checked timings and menu"], [3, "Read your cake rule"], [5, "Did not guess on storage"], [6, "Asked the manager"]]
       }
     },
     {
@@ -390,13 +397,14 @@ window.EZD = {
         title: "Your restaurant", sub: "Thank you message", clock: [9, 35],
         msgs: [
           ["n", "Bill paid: table 6, Rohan"],
-          ["a", "Hi Rohan, thank you for eating with us tonight. How was it? You can leave a Google review here: <u>your review link</u>"],
+          ["a", "Hi Rohan, thank you for eating with us tonight. How was it? If you have a minute, tell others on Google: <u>yourrestaurant.example/review</u>"],
           ["c", "Biryani was too good, will do"],
           ["a", "Thank you, Rohan. The kitchen will love hearing that."],
-          ["n", "Rohan left a Google review"],
+          ["n", "Next day, 11:20 am"],
+          ["r", "Came with family on Thursday. The biryani was too good and the staff were kind.", "Google review by Rohan"],
           ["n", "Reply ready for your yes: “Thank you, Rohan. See you soon for more biryani!”"]
         ],
-        acts: [[900, "Saw the paid bill"], [3525, "Sent one message with your link"], [10041, "Saw the new review"], [11529, "Wrote a reply for you"]]
+        acts: [[0, "Saw the paid bill"], [1, "Sent one message with your link"], [5, "Saw the new review"], [6, "Wrote a reply for you"]]
       }
     },
     {
@@ -413,13 +421,13 @@ window.EZD = {
       demo: {
         title: "Your restaurant", sub: "Party orders", clock: [1, 10],
         msgs: [
-          ["c", "Need lunch for 80 people, 12 of them Jain"],
-          ["a", "That is 68 regular and 12 Jain at ₹250 each: ₹20,000, before delivery. Which date, and where should it go?"],
+          ["c", "Need your ₹250 lunch package for 80 people, 12 of them Jain"],
+          ["a", "68 regular and 12 Jain at ₹250 each is ₹20,000, before delivery. Which date, and where should it go?"],
           ["c", "5 January by 1 pm, our office in Andheri"],
           ["a", "Noted. I will check the kitchen for 5 January and confirm here."],
           ["n", "Please approve: 68 regular and 12 Jain, 5 January, 1 pm, Andheri, ₹20,000 plus delivery"]
         ],
-        acts: [[900, "Read the order"], [3733, "Worked out the price"], [8553, "Noted the date and address"], [10522, "Sent it to you to approve"]]
+        acts: [[0, "Read the order"], [1, "Worked out the price"], [3, "Noted the date and address"], [4, "Sent it to you to approve"]]
       }
     },
     {
@@ -452,10 +460,10 @@ window.EZD = {
       id: "appointments", industry: "clinic", name: "Appointment Management",
       color: "flame", icon: "calendar", price: null, days: null,
       problem: "The front desk spends all day booking and moving slots",
-      line: "Books, moves and reminds patients about appointments.",
+      line: "Books and moves appointments, and reminds patients when the next visit is due.",
       before: "Calls on hold, double bookings and empty slots.",
       after: "Patients choose a free slot and get a reminder.",
-      need: "Doctor timings and slot length",
+      need: "Doctor timings, slot length, your list of due visits and patients who said yes to messages",
       get: "A booking assistant and a clean daily schedule",
       beats: ["A patient asks for an appointment", "The AI offers free slots only", "The booking and reminder are done"],
       scene: "chat",
@@ -469,7 +477,25 @@ window.EZD = {
           ["n", "Reminder set for 3:30 pm"]
         ],
         acts: [[1900, "Opened the doctor's calendar"], [2700, "Found 3 free slots"], [6000, "Booked 5:30 pm"], [8400, "Set a reminder"]]
-      }
+      },
+      // A second demo for the same product. The buttons above the demo switch between them.
+      examples: [
+        { label: "New patient" },
+        { label: "Returning patient",
+          beats: ["A cleaning visit is due", "The AI sends one friendly reminder", "The next visit is booked"],
+          demo: {
+            title: "Your clinic", sub: "Visit reminder", clock: [6, 5],
+            msgs: [
+              ["n", "Cleaning due: Mr. Iyer"],
+              ["a", "Hello Mr. Iyer, it has been 6 months since your last cleaning. Shall I book the next one?"],
+              ["c", "Yes, any Saturday"],
+              ["a", "This Saturday has 11:00 am or 12:30 pm free. Which one suits you?"],
+              ["c", "11"],
+              ["n", "Booked: Mr. Iyer, Saturday 11:00 am"]
+            ],
+            acts: [[900, "Found the visits that are due"], [3486, "Sent one reminder"], [8007, "Checked Saturday's free slots"], [11178, "Booked 11:00 am"]]
+          } }
+      ]
     },
     {
       id: "patient-enquiry", industry: "clinic", name: "Patient Enquiry System",
@@ -503,20 +529,18 @@ window.EZD = {
       after: "The patient gets a message right away and picks a time.",
       need: "A “press 1 for WhatsApp” option on your number, and a booking diary the AI can update",
       get: "A helper that answers missed calls and books the slot",
-      beats: ["Nobody picks up, so the patient presses 1", "The AI sends a message right away", "The slot is booked and your desk knows"],
+      beats: ["Nobody picks up, so the patient presses 1", "The AI sends two free times right away", "The slot is booked and your desk knows"],
       scene: "chat",
       demo: {
-        title: "Your clinic", sub: "Missed call helper", clock: [4, 10],
+        title: "Your dental clinic", sub: "Missed call helper", clock: [4, 10],
         msgs: [
           ["n", "Missed call from Anita. She pressed 1 for WhatsApp"],
-          ["a", "Hi, sorry we missed your call at the clinic. How can we help?"],
-          ["c", "I have a toothache, can I come today?"],
-          ["a", "Yes. The dentist is free at 5:15 pm or 6:40 pm today. Which one suits you?"],
-          ["c", "5:15"],
+          ["a", "Hi Anita, sorry we missed your call. The dentist is free today at 5:15 pm or 6:40 pm. Would you like one?"],
+          ["c", "5:15 please, I have a toothache"],
           ["a", "Booked for 5:15 pm today. See you soon, Anita."],
           ["n", "Front desk told: Anita, toothache, 5:15 pm"]
         ],
-        acts: [[900, "Saw the missed call"], [8574, "Checked today's free slots"], [12926, "Booked 5:15 pm"], [14674, "Told the front desk"]]
+        acts: [[0, "Saw the missed call"], [1, "Sent today's free slots"], [3, "Booked 5:15 pm"], [4, "Told the front desk"]]
       }
     },
     {
@@ -528,7 +552,7 @@ window.EZD = {
       after: "The next patient hears first and your desk makes the change.",
       need: "Your booking list and cancellations as they happen",
       get: "Fewer empty slots, with your front desk in control",
-      beats: ["A patient asks for an earlier slot", "A slot opens and the AI asks them", "Your front desk confirms the change"],
+      beats: ["A patient asks for an earlier slot", "A slot opens and the AI asks them", "Your front desk approves and the slot is filled"],
       scene: "chat",
       demo: {
         title: "Your clinic", sub: "Waiting list", clock: [12, 20],
@@ -536,35 +560,14 @@ window.EZD = {
           ["c", "Anything before Friday? My back hurts"],
           ["a", "Your Friday 11 am booking is safe. I will message you if an earlier slot opens."],
           ["n", "Cancelled: today, 4:00 pm"],
-          ["a", "A 4:00 pm slot opened today. Shall I ask the front desk to hold it for you?"],
+          ["a", "A 4:00 pm slot opened today. Would you like it?"],
           ["c", "Yes please!"],
-          ["n", "For the front desk: move Friday 11 am to today 4:00 pm"]
+          ["k", "Move this patient from Friday 11 am to today 4:00 pm?", "Front desk screen"],
+          ["a", "Done. You are booked for today, 4:00 pm. Your Friday slot is now free."],
+          ["n", "Cancelled slot filled: today, 4:00 pm"]
         ],
-        acts: [[3681, "Kept the Friday booking"], [5681, "Saw a cancelled slot"], [8306, "Asked the next in line"], [11599, "Sent it to your front desk"]]
-      }
-    },
-    {
-      id: "checkup-reminder", industry: "clinic", name: "Checkup Reminder",
-      color: "amber", icon: "bell", price: null, days: null,
-      problem: "Patients forget to come back for the next visit",
-      line: "Reminds patients when the next visit is due and books it.",
-      before: "The next date is on a slip of paper that gets lost.",
-      after: "Patients hear from you on the right day and pick a slot.",
-      need: "Your list of due dates, a booking diary the AI can update and patients who said yes to messages",
-      get: "Fewer lost follow-up visits and a fuller week",
-      beats: ["A visit is due", "The AI sends one friendly reminder", "The next visit is booked"],
-      scene: "chat",
-      demo: {
-        title: "Your clinic", sub: "Visit reminder", clock: [6, 5],
-        msgs: [
-          ["n", "Cleaning due: Mr. Iyer"],
-          ["a", "Hello Mr. Iyer, it has been 6 months since your last cleaning. Shall I book the next one?"],
-          ["c", "Yes, any Saturday"],
-          ["a", "This Saturday has 11:00 am or 12:30 pm free. Which one suits you?"],
-          ["c", "11"],
-          ["n", "Booked: Mr. Iyer, Saturday 11:00 am"]
-        ],
-        acts: [[900, "Found the visits that are due"], [3486, "Sent one reminder"], [8007, "Checked Saturday's free slots"], [11178, "Booked 11:00 am"]]
+        chapters: [2, 5],
+        acts: [[1, "Kept the Friday booking"], [3, "Offered the cancelled slot"], [5, "Asked your front desk"], [7, "Moved the booking"]]
       }
     },
 
@@ -588,9 +591,9 @@ window.EZD = {
           ["c", "Thane, up to 90 lakh"],
           ["a", "When do you plan to buy, and is a home loan approved?"],
           ["c", "Next month. Loan is approved"],
-          ["n", "Serious buyer, sent to your sales team"]
+          ["n", "Sent to your broker<br>Budget: ₹90 lakh, 2-bedroom in Thane<br>Timing: next month<br>Loan: approved, the buyer says"]
         ],
-        acts: [[1900, "Started the conversation"], [5200, "Noted area and budget"], [9200, "Noted timing and loan"], [9900, "Marked as a serious buyer"]]
+        acts: [[1, "Started the conversation"], [2, "Noted area and budget"], [4, "Noted timing and loan"], [5, "Sent it all to your broker"]]
       }
     },
     {
@@ -612,7 +615,7 @@ window.EZD = {
           ["home", "Imran", "Quiet for 5 days", "Waiting", "Message sent"],
           ["home", "Mrs. Rao", "Wants a second visit", "Waiting", "Visit booked"]
         ],
-        note: "Neha replied. Call today while the interest is fresh."
+        note: "Neha replied: “Can I see the flat on Saturday at 11?” Call her today to fix the visit."
       }
     },
     {
@@ -630,12 +633,12 @@ window.EZD = {
         title: "Your agency", sub: "Flat search", clock: [7, 30],
         msgs: [
           ["c", "2BHK in Thane under 90 lakh, with parking"],
-          ["a", "One fits. Flat B is ₹88 lakh in full, with parking included. Shall I ask if it is free to see?"],
+          ["a", "One fits: a 2BHK in Thane, ₹88 lakh including parking. Shall I ask if it is free to see?"],
           ["c", "Yes please"],
           ["a", "I will ask our agent Vikram and message you here."],
-          ["n", "Vikram told: buyer for flat B, ₹88 lakh, needs parking"]
+          ["n", "Vikram told: buyer for the 2BHK in Thane, ₹88 lakh including parking"]
         ],
-        acts: [[900, "Noted area, budget and parking"], [3733, "Left out flat A at ₹92 lakh"], [8163, "Noted the yes to flat B"], [9950, "Told your agent"]]
+        acts: [[0, "Noted area, budget and parking"], [1, "Left out a flat at ₹92 lakh"], [2, "Noted the yes to the 2BHK"], [4, "Told your agent"]]
       }
     },
     {
@@ -647,7 +650,7 @@ window.EZD = {
       after: "Tenants get a polite reminder. You only step in when needed.",
       need: "Your rent dates, payment link and tenants who said yes to messages",
       get: "Polite reminders and a list of the new dates you agreed",
-      beats: ["Rent is due tomorrow", "The AI sends one polite reminder", "You decide the special request"],
+      beats: ["Rent is due tomorrow", "The AI sends one polite reminder", "The owner approves the new date"],
       scene: "chat",
       demo: {
         title: "Your agency", sub: "Rent reminder", clock: [7, 15],
@@ -656,11 +659,12 @@ window.EZD = {
           ["a", "Hi Arjun, a small reminder: ₹28,000 rent for flat 1204 is due tomorrow. You can pay here: <u>your payment link</u>"],
           ["c", "Salary comes on the 3rd, can I pay then?"],
           ["a", "I will ask the owner and message you."],
-          ["n", "You said yes to the 3rd"],
+          ["k", "Arjun, flat 1204, asks to pay on the 3rd. Allow it?", "Owner's phone"],
           ["a", "The owner is fine with the 3rd. I will remind you that morning."],
           ["n", "New date saved: the 3rd"]
         ],
-        acts: [[900, "Found rent that is due"], [3681, "Sent one reminder"], [8501, "Asked you first"], [14700, "Saved the new date"]]
+        chapters: [1, 4],
+        acts: [[0, "Found rent that is due"], [1, "Sent one reminder"], [4, "Asked the owner first"], [6, "Saved the new date"]]
       }
     }
   ],
@@ -700,3 +704,6 @@ window.EZD = {
     moon: '<path d="M20 14.500A8.500 8.500 0 119.500 4a7 7 0 0010.500 10.500z"/>'
   }
 };
+
+// Products with "hide: true" stay in this file but are not shown anywhere on the site
+EZD.products = EZD.products.filter((p) => !p.hide);

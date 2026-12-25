@@ -24,10 +24,15 @@
     return `<span class="${end ? "ok" : ""}" ${at(t)} ${end ? "" : `data-off="${list[i + 1][0]}"`}>${end ? icon("check") : `<i class="spin"></i>`}${text}</span>`;
   }).join("")}</span>`;
   const win = (cls, title, st, body) => `<div class="sc win ${cls}" data-at="80"><header class="win-h"><b>${title}</b>${st}</header><div class="win-b">${body}</div></div>`;
+  // A button that gets pressed at time T, with the hand that presses it
+  const press = (T, before, after) => `<span class="go"><span class="btn-fake" ${at(T)}><i>${before}</i><em>${icon("check")}${after}</em></span><span class="tapper" data-at="${T - 1300}" data-busy="${T - 200}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11.500-6.800 1L16 21l-3 1.500-3.700-6.800L4 20z" fill="#0A0A0A" stroke="#fff" stroke-width="1.500"/></svg></span></span>`;
   const mark = `<span class="mark"><i class="spin"></i>${icon("check")}</span>`;
 
   /* ---------- scenes: each returns {html, beats, end} ---------- */
   const scenes = {
+    // Messages are [who, text, extra]. "c" customer, "a" the AI, "n" a note,
+    // "k" someone on your team presses Approve (extra: whose screen), "r" a review (extra: who wrote it).
+    // acts are [message number, text], or [time in ms, text] in the older demos.
     chat(d) {
       let t = 900, [h, m] = d.clock || [6, 12];
       const out = [], times = [];
@@ -39,18 +44,24 @@
           t += 1150;
         }
         times.push(t);
+        if (who === "k" || who === "r") {
+          out.push(`<div class="m n" ${at(t)}><div class="in"><div class="dx-card">${who === "r" ? `<span class="dx-stars">${icon("star").repeat(5)}</span>` : ""}<small>${item}</small><p>${text}</p>${who === "k" ? press(t + 2300, "Approve", "Approved") : ""}</div></div></div>`);
+          t += who === "k" ? 3300 : 2600;
+          return;
+        }
         const card = item ? `<span class="good"><span>${pic(goods[item][2])}</span><span><b>${goods[item][0]}</b><small>${goods[item][1]}</small></span></span>` : "";
-        out.push(`<div class="m ${who}" ${at(t)}><div class="in">${who === "n" ? `<div class="note">${text}</div>`
+        out.push(`<div class="m ${who}" ${at(t)}><div class="in">${who === "n" ? `<div class="note${/<br>/.test(text) ? " dx-list" : ""}">${text}</div>`
           : `<div class="bub">${card}${text}<small>${time}${who === "a" ? icon("ticks") : ""}</small></div>`}</div></div>`);
         t += i === d.msgs.length - 1 ? 0 : 1150 + Math.min(text.length * 13, 850);
       });
-      const last = times[times.length - 1], span = d.acts[d.acts.length - 1][0];
+      const last = times[times.length - 1], span = d.acts[d.acts.length - 1][0], byMsg = span < d.msgs.length;
       const acts = d.acts.map(([a, s]) => {
-        const done = Math.round((a / span) * last);
+        const done = byMsg ? times[a] : Math.round((a / span) * last);
         return `<li ${at(done)} data-busy="${done - 800}">${mark}<span>${s}</span></li>`;
       }).join("");
       return {
-        beats: [0, times[1] - 1150, last], end: last + 1700,
+        beats: d.chapters ? [0, ...d.chapters.map((n) => times[n] - (d.msgs[n][0] === "a" ? 1150 : 0))] : [0, times[1] - 1150, last],
+        end: last + Math.max(1700, Math.min(d.msgs[d.msgs.length - 1][1].length * 28, 3200)),
         html: `<div class="sc sc-chat" data-at="80">
           <div class="phone"><div class="phone-top"><span class="ava">${D.logoMark}</span><span><b>${d.title}</b><small>${d.sub}</small></span></div><div class="thread">${out.join("")}</div></div>
           <div class="win log"><header class="win-h"><b>What the AI did</b></header><ol style="--n:${d.acts.length}">${acts}</ol></div></div>`
@@ -98,14 +109,14 @@
       }, "");
       const low = d.bars[d.low];
       return {
-        beats: [0, 2300, 6300], end: 10200,
+        beats: [0, 2300, 6300], end: 11600,
         html: win("sc-chart", "Sales this week", status([[0, "Listening"], [2300, "Reading your sales"], [4600, "Finding the reason"], [6300, "Answer ready"]]), `
           <div class="ask">${icon("search")}<span data-type="${d.q}" data-from="500" data-dur="1500"></span></div>
           <div class="plot"><div class="grid"><span>₹100k</span><span>₹50k</span><span>₹0</span></div>
             <div class="area"><div class="draw" data-prog data-from="2400" data-dur="2000"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="${line}V100H0z"/><path class="line" d="${line}"/></svg></div>
               <span class="pin" ${at(4600)} style="left:${x(d.low)}%;top:${y(low[1])}%"><em><b>₹${low[1]}k</b> on Thursday</em></span></div>
             <div class="days-x">${d.bars.map(([b], i) => `<span style="left:${x(i)}%">${b}</span>`).join("")}</div></div>
-          <div class="ans"><p class="rv" ${at(6300)}>${d.a}</p><p class="rv todo" ${at(7900)}>${icon("check")}<span><b>Next step:</b> ${d.todo}</span></p></div>`)
+          <div class="ans"><p class="rv" ${at(6300)}>${d.a}</p><p class="rv todo" ${at(7900)}>${icon("check")}<span><b>Next step:</b> ${d.todo}<small>${d.why}</small></span></p></div>`)
       };
     },
 
@@ -121,34 +132,40 @@
     },
 
     audit(d) {
-      const t0 = 1700, gap = 1300, fin = t0 + d.rows.length * gap;
+      const t0 = 1700, gap = 1300, fin = t0 + d.rows.length * gap, open = fin + 1300, [name, now, title] = d.page;
       return {
-        beats: [0, 1200, fin], end: fin + 2000,
-        html: win("sc-audit sc-board", "yourshop.example", status([[0, "Opening the website"], [1200, "Checking every page"], [fin, "Fix list ready"]]), `
+        beats: [0, 1200, fin], end: open + 5200,
+        html: win("sc-audit sc-board", "yourshop.example", status([[0, "Opening the website"], [1200, "Checking every page"], [fin, "Fix list ready"], [open + 600, "Writing a title"], [open + 2900, "Title ready"]]), `
           <div class="load" data-prog data-from="1200" data-dur="${fin - 1200}"></div>
           <div class="gauge"><div class="ring" data-prog data-from="1500" data-dur="${fin - 1700}" style="--v:${d.score}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" pathLength="100"/></svg><b data-count="${d.score}" data-from="1500" data-dur="${fin - 1700}">0</b></div><span>Score out of 100</span></div>
-          <ul>${d.rows.map(([a, b], i) => `<li ${at(t0 + (i + 1) * gap - 350)} data-busy="${t0 + i * gap}"><span class="rt"><b>${a}</b></span><span class="res"><i class="spin"></i><em class="${/first/i.test(b) ? "warn" : ""}">${b}</em></span></li>`).join("")}</ul>`)
+          <ul>${d.rows.map(([a, b], i) => `<li ${at(t0 + (i + 1) * gap - 350)} data-busy="${t0 + i * gap}"><span class="rt"><b>${a}</b></span><span class="res"><i class="spin"></i><em class="${/first/i.test(b) ? "warn" : ""}">${b}</em></span></li>`).join("")}</ul>
+          <div class="dx-sheet dx-page" ${at(open)}><span class="dx-pic">${pic("kurta-shop")}</span><div><small>Fixing: ${d.rows[0][0]}</small><b>${name}</b><p class="dx-old">${now}</p>
+            <small>Suggested search title</small><p class="field"><span data-type="${title}" data-from="${open + 700}" data-dur="2100"></span></p></div></div>`)
       };
     },
 
     calendar(d) {
-      const pics = ["kurta-shop", "bag", "shoe", "folded", "bag", "cream"], fin = 8000;
+      const pics = ["kurta-shop", "bag", "shoe", "folded", "bag", "cream"], open = 6700, shut = 11300, fin = 13000, [day, title] = d.posts[d.open.post];
       return {
-        beats: [0, 1100, 6600], end: 10300,
+        beats: [0, 1100, 6600], end: 15300,
         html: win("sc-cal", "Content plan", status([[0, "Learning your style"], [1100, "Creating posts"], [6200, "Waiting for your yes"], [fin, "Week scheduled"]]), `
-          <div class="days">${d.posts.map(([day, title], i) => `<div class="day"><div class="post" ${at(1900 + i * 750)} data-busy="${1200 + i * 750}"><i class="spin"></i><span class="pimg p${i}">${pic(pics[i])}</span></div><div class="meta"><span><b>${title}</b><small>${day}, ${["10 am", "1 pm", "6 pm"][i % 3]}</small></span><span class="mark" ${at(fin + 150 + i * 90)}>${icon("check")}</span></div></div>`).join("")}</div>
-          <div class="approve"><span>6 posts for next week</span><span class="go"><span class="btn-fake" ${at(fin)}><i>Approve week</i><em>${icon("check")}Approved</em></span><span class="cursor" data-at="6500" data-busy="7800"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11.500-6.800 1L16 21l-3 1.500-3.700-6.800L4 20z" fill="#0A0A0A" stroke="#fff" stroke-width="1.500"/></svg></span></span></div>`)
+          <div class="days">${d.posts.map(([day, title], i) => `<div class="day"><div class="post" ${at(1900 + i * 750)} data-busy="${1200 + i * 750}"><i class="spin"></i><span class="pimg p${i}">${pic(pics[i])}</span></div><div class="meta"><span><b>${title}</b><small>${day}, ${["10 am", "1 pm", "6 pm"][i % 3]}</small></span><span class="mark" ${at(fin + 150 + i * 90)}>${icon("check")}</span></div></div>`).join("")}
+            <div class="dx-sheet dx-post" ${at(open)} data-off="${shut}"><span class="dx-pic">${pic(pics[d.open.post])}</span><div><small>${day}, 1 pm</small><b>${title}</b><p>${d.open.text}</p></div></div></div>
+          <div class="approve"><span>6 posts for next week</span>${press(fin, "Approve week", "Approved")}</div>`)
       };
     },
 
     listing(d) {
+      // The point in d.ask is held back until the seller says yes to it
+      const n = d.ask.before, T = 5700 + n * 1100 + 1900, when = d.points.map((_, k) => k < n ? 5700 + k * 1100 : T + 1300 + (k - n) * 1100);
+      const asked = when[n - 1] + 300, fin = when[when.length - 1] + 500;
       return {
-        beats: [0, 2300, 8300], end: 10200,
-        html: win("sc-list", "New listing", status([[0, "Looking at your photo"], [2300, "Writing the title"], [4700, "Writing key points"], [8300, "Ready to check"]]), `
+        beats: [0, 2300, asked], end: fin + 2200,
+        html: win("sc-list", "New listing", status([[0, "Looking at your photo"], [2300, "Writing the title"], [4700, "Writing key points"], [asked, "Waiting for you"], [T + 300, "Adding it"], [fin, "Ready to check"]]), `
           <div class="given"><span class="look studio"><span class="item-pic">${pic("kurta-cut")}</span><i class="beam" data-at="400" data-off="2300"></i></span><small>Your words</small><p class="field"><span data-type="${d.input}" data-from="500" data-dur="1500"></span></p></div>
           <div class="form"><small>Title</small><p class="field big" data-at="4600" data-busy="2300"><span data-type="${d.title}" data-from="2400" data-dur="2100"></span></p>
-            <small>Key points</small><ul>${d.points.map((p, i) => `<li ${at(5700 + i * 1100)} data-busy="${4700 + i * 1100}">${mark}<span data-type="${p}" data-from="${4750 + i * 1100}" data-dur="900"></span></li>`).join("")}</ul>
-            <p class="ready rv" ${at(8300)}>Check the details, then upload</p></div>`)
+            <small>Key points</small><ul>${d.points.map((p, k) => `<li ${at(when[k])} data-busy="${when[k] - 1000}">${mark}<span data-type="${p}" data-from="${when[k] - 950}" data-dur="900"></span></li>`).join("")}</ul>
+            <div class="dx-swap"><p class="dx-check rv" ${at(asked)} data-off="${T + 600}"><span>${d.ask.q}</span>${press(T, "Yes", "Yes")}</p><p class="ready rv" ${at(fin)}>Check the details, then upload</p></div></div>`)
       };
     }
   };

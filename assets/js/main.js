@@ -18,6 +18,8 @@
 
   let industry = "ecommerce";
   let current = byId("whatsapp-sales");
+  let example = 0; // some products have two demos
+  const clip = () => current.examples ? { ...current, ...current.examples[example] } : current;
   let cart = store.get("ezd-cart", []).filter(byId);
 
   /* ---------- small fixed icons ---------- */
@@ -76,8 +78,12 @@
         <span class="tile">${icon(p.icon)}</span><span><b>${p.problem}</b><small>${p.name}</small></span></button>`).join("");
   }
 
-  function show(p, play) {
-    current = p;
+  function show(p, play, ex = 0) {
+    current = p; example = ex;
+    const c = clip();
+    $("#examples").hidden = !p.examples;
+    $("#examples").innerHTML = (p.examples || []).map((x, i) => `<button type="button" data-example="${i}" aria-pressed="${i === ex}">${x.label}</button>`).join("");
+    $("#stage").classList.toggle("has-examples", !!p.examples);
     if (p.industry !== industry) { industry = p.industry; renderPicks(); }
     $$("[data-ind]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ind === industry));
     $$("[data-pick]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pick === p.id));
@@ -86,8 +92,8 @@
 
     $("#window").style.cssText = paint(p);
     $("#demo-name").textContent = p.name;
-    $("#stage").setAttribute("aria-label", `Demo of ${p.name}. ${p.beats.join(". ")}.`);
-    $("#beats").innerHTML = p.beats.map((b, i) => `<li><button type="button" data-beat="${i}"><i></i>${b}</button></li>`).join("");
+    $("#stage").setAttribute("aria-label", `Demo of ${p.name}. ${c.beats.join(". ")}.`);
+    $("#beats").innerHTML = c.beats.map((b, i) => `<li><button type="button" data-beat="${i}"><i></i>${b}</button></li>`).join("");
     $("#view-words").innerHTML = `<p class="big">${p.line}</p>
       <div class="ba"><div class="b"><h4>Before</h4><p>${p.before}</p></div><div class="a"><h4>After</h4><p>${p.after}</p></div></div>
       <dl><div><dt>You give us</dt><dd>${p.need}</dd></div><div><dt>You get</dt><dd>${p.get}</dd></div></dl>`;
@@ -99,7 +105,7 @@
     $("#more").innerHTML = next.map((x) => `<button type="button" data-go="${x.id}" style="${paint(x)}"><span class="tile">${icon(x.icon)}</span>${x.problem}</button>`).join("");
 
     renderAdd();
-    player.load(p);
+    player.load(c);
     if (calm) player.seek(player.end);
     else if (play) player.play();
   }
@@ -120,7 +126,7 @@
   const toWindow = () => {
     // Bring the shop window into view, below the sticky bars
     // On phones go straight to the moving picture, so all of it fits between the two bars
-    const y = innerWidth < 621 && !$("#view-demo").hidden ? $(".stage-box").getBoundingClientRect().top + scrollY - 60 : $("#window").getBoundingClientRect().top + scrollY - 132;
+    const y = innerWidth < 621 && !$("#view-demo").hidden ? $(current.examples ? "#examples" : ".stage-box").getBoundingClientRect().top + scrollY - (current.examples ? 70 : 60) : $("#window").getBoundingClientRect().top + scrollY - 132;
     if (D.lenis) D.lenis.scrollTo(y); else scrollTo({ top: y, behavior: calm ? "auto" : "smooth" });
   };
 
@@ -129,10 +135,10 @@
     player.playing ? player.pause() : player.play();
   };
   $("#scrub").oninput = (e) => { const v = e.target.value; player.pause(); player.seek(player.end * v / 1000); };
-  $("#again").onclick = () => { setView("demo"); player.load(current); calm ? player.seek(player.end) : player.play(); if (innerWidth < 960) toWindow(); };
+  $("#again").onclick = () => { setView("demo"); player.load(clip()); calm ? player.seek(player.end) : player.play(); if (innerWidth < 960) toWindow(); };
   $("#add").onclick = () => toggle(current.id);
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ind],[data-pick],[data-go],[data-view],[data-add],[data-remove],[data-beat]");
+    const b = e.target.closest("[data-ind],[data-pick],[data-go],[data-view],[data-add],[data-remove],[data-beat],[data-example]");
     if (!b) return;
     const s = b.dataset;
     if (s.ind) { setView("demo"); show(inInd(s.ind)[0], true); if (innerWidth < 960 || !b.closest("#demo-industries")) toWindow(); }
@@ -140,6 +146,7 @@
     if (s.go) { setView("demo"); show(byId(s.go), true); toWindow(); }
     if (s.view) setView(s.view);
     if (s.beat) { player.chapter(+s.beat); if (!calm) player.play(); }
+    if (s.example) { show(current, true, +s.example); $(`[data-example="${s.example}"]`).focus({ preventScroll: true }); }
     if (s.add) toggle(s.add);
     if (s.remove) toggle(s.remove);
   });
@@ -147,7 +154,7 @@
   /* ---------- neon cards: the shelf and the shops ---------- */
   // The glass and light of the tube. Drawn once, used by every sign.
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="tube" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".95" specularExponent="17" lighting-color="#FFE3CF" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="l"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="l"/></feMerge></filter>
+    <filter id="tube" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".95" specularExponent="17" lighting-color="#C8C7FF" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="l"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="l"/></feMerge></filter>
     <filter id="wet" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".008 .13" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="26" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1 1.8"/></filter>
     ${["red", "flame", "amber", "silver"].map((c) => `<linearGradient id="tail-${c}" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="330" y2="0"><stop offset="0" class="n-${c}"/><stop offset=".62" class="n-${c}"/><stop offset="1" stop-color="#fff"/></linearGradient>`).join("")}</svg>`);
 
