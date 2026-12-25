@@ -28,8 +28,6 @@
     const steps = [["play", "Watch a demo"], ["plus", "Add your bots"], ["chat", "Get a call"], ["cash", "Pay in two parts"]];
     $("#main").insertAdjacentHTML("afterbegin", `<div class="ha">
       <h1 class="sr">EzyDhandha: AI agents and automations for your business</h1>
-      <label class="ha-for">${D.icon("users")}<span>Bots for</span>
-        <select id="ha-for" aria-label="Show bots for a kind of business"><option value="">all businesses</option>${kinds.map(k => `<option value="/${k[3]}/">${k[2].toLowerCase()}</option>`).join("")}</select></label>
       <nav class="ha-icons" aria-label="Kinds of business">
         <a href="/bots/" style="--t:#F2F2F2;--i:#171717"><span>${D.icon("list")}</span>All</a>
         ${kinds.map(k => `<a href="/${k[3]}/" style="--t:${k[5]};--i:${k[6]}"><span>${D.icon(k[4])}</span>${k[1]}</a>`).join("")}
@@ -46,8 +44,6 @@
       <a class="ha-about" href="/how-it-works/#faq">Common questions ${D.icon("arrow")}</a>
       <p class="ha-legal">© 2026 EzyDhandha. Built and delivered by Zariva AI.</p>
     </div>`);
-    $("#ha-for").onchange = e => { if (e.target.value) location.assign(e.target.value); };
-    window.addEventListener("pageshow", () => { $("#ha-for").value = ""; });
   }
 
   if (page === "bots") {
