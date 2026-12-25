@@ -93,7 +93,7 @@
     const industry = D.industries.find(ind => ind.id === p.industry);
     return `<li>
       <img class="catalog-art" src="/assets/img/cards/${p.id}.jpg" width="54" height="54" alt="" loading="lazy">
-      <span><b>${p.name}</b><small>${industry.id === "ecommerce" ? "Online shops" : industry.name}${industry.open ? "" : " · Opening&nbsp;next"}</small></span>
+      <span><b>${p.name}</b><small>${industry.id === "ecommerce" ? "Online shops" : industry.name}</small></span>
       ${suggestion ?
         `<label><input type="checkbox" value="${p.id}" aria-label="Include ${p.name}" ${cart.length || declined === p.id ? "" : "checked"}></label>` :
         `<button type="button" class="icon-btn bare" data-remove="${p.id}" aria-label="Remove ${p.name}">${D.icon("close")}</button>`}
