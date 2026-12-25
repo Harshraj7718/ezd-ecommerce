@@ -67,7 +67,7 @@ window.EZD = {
       demo: {
         question: "What goes with this hoodie?",
         items: [
-          ["Black hoodie", 2499, "black-hoodie-cut"],
+          ["Grey hoodie", 2499, "hoodie-cut"],
           ["Black sweatpants", 1999, "sweats-cut"],
           ["White sneakers", 1499, "sneaker-cut"]
         ]
@@ -389,26 +389,18 @@ window.EZD = {
       id: "order-taking", sign: "Kitchen", industry: "restaurant", name: "Order-taking Agent",
       color: "red", icon: "bowl", price: null, days: null,
       problem: "We miss orders when the kitchen is busy",
-      line: "Takes food orders on chat and sends them to your kitchen.",
-      before: "The phone rings, nobody is free and the order is lost.",
-      after: "Every order is taken, repeated back and sent to the kitchen.",
-      need: "Your menu, prices, delivery zones, timings and kitchen ticket system",
-      get: "An agent that takes and confirms orders",
-      beats: ["A hungry customer sends a message", "The AI takes the order from your menu", "The kitchen gets a clear ticket"],
-      scene: "chat",
+      line: "Turns a confirmed food order into a kitchen ticket.",
+      before: "A cook has to piece together the order, spice level and delivery address from messages.",
+      after: "The customer confirms the details and the kitchen gets one printed ticket.",
+      need: "Your menu, prices, delivery area, past orders and access to your kitchen ticket system",
+      get: "Confirmed orders with quantities, preparation notes and delivery details",
+      beats: ["A customer orders dinner", "They confirm the spice level and address", "The kitchen ticket prints"],
+      scene: "kitchen",
       demo: {
-        title: "Your restaurant", sub: "Taking orders",
-        msgs: [
-          ["c", "2 paneer tikka and 4 butter naan please"],
-          ["a", "Got it. Would you like the paneer mild, medium or spicy?"],
-          ["c", "Medium. Deliver to Sector 21"],
-          ["a", "We deliver there. Which building and flat?"],
-          ["c", "Flat 302, Lotus Apartments."],
-          ["a", "2 medium paneer tikka, 4 butter naan. ₹720 to Flat 302, Lotus Apartments in 40 minutes. Confirm?"],
-          ["c", "Yes"],
-          ["n", "Kitchen ticket sent · Flat 302, Lotus Apartments"]
-        ],
-        acts: [[3707, "Matched items to the menu"], [8249, "Checked the delivery area"], [12596, "Checked address and total"], [15785, "Sent the kitchen ticket"]]
+        messages: ["2 paneer tikka and 4 butter naan please", "Medium spice, to Flat 302 like last time?", "Yes"],
+        time: "6:14 PM", items: [[2, "Paneer tikka", "Medium"], [4, "Butter naan"]],
+        address: ["Flat 302", "Lotus Apartments", "Sector 21"], total: 720,
+        photo: "paneer-tikka"
       }
     },
     {

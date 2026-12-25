@@ -6,6 +6,7 @@ ONHIZM supplied the clothing photos. Unsplash photos use the [Unsplash License](
 | --- | --- |
 | kurta-shop.webp, kurta-cut.webp | https://unsplash.com/photos/t6G7GyZHCrs |
 | black-hoodie-cut.webp, sweats-cut.webp | ONHIZM product photos (`blackhoodie1.jpeg`, `blakcsweats1.jpeg`) |
+| paneer-tikka.jpg | [Grilled Paneer Tikka with Spices and Sauces](https://www.pexels.com/photo/grilled-paneer-tikka-with-spices-and-sauces-33430556/) by Anil Sharma, [Pexels License](https://www.pexels.com/license/) |
 | camo-cut.webp | ONHIZM product photo (`camoclassic.jpeg`) |
 | hoodie-shop.webp, hoodie-cut.webp | ONHIZM product photo, not Unsplash (https://onhizm.com) |
 | street.webp | JDLO, San Francisco, not Unsplash |

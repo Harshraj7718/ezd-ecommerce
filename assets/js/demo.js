@@ -32,6 +32,23 @@
     <i ${at(when - 380)} data-off="${when + 350}"></i>
   </div>`;
 
+  // Use the same goods and receipt on the shelf and in the player.
+  const clothes = (items, times) => items.map(([, , file], i) =>
+    `<span class="piece piece-${i}" ${times ? at(times[i]) : ""}>${pic(file)}${i === 2 ? pic(file) : ""}</span>`).join("");
+  const dish = d => `<img src="/assets/img/${d.photo}.jpg" alt="" decoding="async">`;
+  const ticket = d => `<div class="kitchen-slip">
+    <div class="slip-top"><b>Delivery</b><span>${d.time}</span></div>
+    <div class="slip-items">${d.items.map(([count, name, prep]) =>
+      `<div><b>${count} x ${name}</b>${prep ? `<span>${prep}</span>` : ""}</div>`).join("")}</div>
+    <div class="slip-address">${d.address.join("<br>")}</div>
+    <div class="slip-total"><span>Total</span><b>${rupees(d.total)}</b></div>
+  </div>`;
+
+  D.cardArt = {
+    outfit: d => `<span class="flat-lay">${clothes(d.items)}</span>`,
+    kitchen: d => `<div class="plated">${dish(d)}<div class="stub">${ticket(d)}</div></div>`
+  };
+
   /* ---------- scenes: each returns {html, beats, end} ---------- */
   const scenes = {
     outfit(d) {
@@ -42,22 +59,44 @@
         const next = arrive[i + 1];
         return `<span ${at(arrive[i] + 550)} ${next ? `data-off="${next + 550}"` : ""}>${rupees(total)}</span>`;
       }).join("");
-      const outfit = d.items.map(([, , file], i) =>
-        `<span class="piece piece-${i}" ${at(arrive[i])}>${pic(file)}${i === 2 ? pic(file) : ""}</span>`).join("");
       const prices = d.items.map(([name, price], i) =>
         `<li ${at(arrive[i] + 400)}><span>${name}</span><b>${rupees(price)}</b></li>`).join("");
       return {
         beats: [0, 3200, 8200], end: 12100,
-        html: win("sc-selling sc-outfit", "Outfit builder", sample, `
-          <div class="shopper rv" ${at(1100)}>${icon("chat")}<span data-type="${d.question}" data-from="1200" data-dur="1540"></span></div>
+        html: `<div class="sc sc-selling object-scene sc-outfit" ${at(0)}>
+          <div class="outfit-question">
+            <div class="shopper rv" ${at(1100)}><span data-type="${d.question}" data-from="1200" data-dur="1540"></span></div>
+            ${sample}
+          </div>
           <div class="outfit-rack" ${at(3050)}>
-            <div class="outfit-look">${outfit}</div>
+            <div class="outfit-look">${clothes(d.items, arrive)}</div>
             <ol class="outfit-prices">${prices}</ol>
           </div>
           <div class="shop-outcome rv" ${at(730)}>
             <div class="fit-total"><span><span ${at(0)} data-off="${arrive[2] + 550}">Subtotal</span><span ${at(arrive[2] + 550)}>Full fit</span></span> <strong>${runningTotal}</strong></div>
             <div class="rv" ${at(review)}>${cartChoice("Add all 3", "3 items added to cart", add)}</div>
-          </div>`)
+          </div>
+        </div>`
+      };
+    },
+
+    kitchen(d) {
+      const confirm = 4070, print = 5440, tear = 9520, serve = 10250;
+      const messages = d.messages.map((msg, i) => `
+        <div class="dinner-text rv" ${at([160, 2030, confirm][i])}>${msg}${i === 1 ? icon("ticks") : ""}</div>`).join("");
+      return {
+        beats: [0, 2030, print], end: 13800,
+        html: `<div class="sc object-scene sc-kitchen" ${at(0)}>
+          ${sample}
+          <div class="dinner-chat rv" ${at(0)} data-off="${print - 500}">${messages}</div>
+          <div class="dinner-set" ${at(serve)}>
+            <div class="dish-photo">${dish(d)}</div>
+            <div class="slip-holder" ${at(tear)}>
+              <div class="print-slot rv" ${at(print - 300)} data-off="${tear + 160}"></div>
+              <div class="paper-feed" data-prog="linear" data-from="${print}" data-dur="3020">${ticket(d)}</div>
+            </div>
+          </div>
+        </div>`
       };
     },
 

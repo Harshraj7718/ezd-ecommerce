@@ -16,6 +16,14 @@
   document.documentElement.style.setProperty("--bits", `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 6' shape-rendering='crispEdges'><path d='${dots}'/></svg>`)}")`);
 
   function card(p, hidden) {
+    const art = D.cardArt[p.scene];
+    if (art) return `<article class="item object-card" ${hidden ? "hidden" : ""}>
+      <a class="object-cover cover-${p.scene}" href="${D.link(p)}" data-go="${p.id}" aria-label="Watch the ${p.name} demo">
+        ${art(p.demo)}<span class="object-play">${icon("play")}</span>
+      </a>
+      <div class="object-copy"><h3>${p.name}</h3><p>${p.line}</p>
+        <button class="btn small primary" data-add="${p.id}">Add</button>
+      </div></article>`;
     return `<article class="neon item" data-c="${p.color}" ${hidden ? "hidden" : ""}>
       <a class="sign" href="${D.link(p)}" data-go="${p.id}" aria-label="Watch the ${p.name} demo">
         ${sign(p.sign, p.color)}<span class="watch">Watch demo<span class="lens">${icon("play")}</span></span>
@@ -28,7 +36,7 @@
   function shelf(items, home) {
     const limited = !home && items.length > 6;
     return `<section class="night gallery" id="products"><div class="wrap">
-      <div class="section-title"><h2>${home ? "Popular picks" : "Choose your bots"}</h2>
+      <div class="section-title"><h2>${home ? "Start here" : "Choose your bots"}</h2>
         <a class="text-link" href="/bots/">See all ${D.products.length} ${icon("arrow")}</a>
       </div>
       <div class="shelf" id="shelf">${items.map((p,i) => card(p, limited && i >= 6)).join("")}</div>
@@ -119,8 +127,9 @@
     filter();
   }
 
-  function lightSigns() {
-    const signs = [...document.querySelectorAll(".neon")];
+  function revealCards() {
+    const cards = [...document.querySelectorAll("#shelf .item")];
+    const signs = cards.filter(card => card.classList.contains("neon"));
     const fit = () => signs.forEach(sign => {
       if (sign.hidden) return;
       const text = sign.querySelector(".word text");
@@ -134,11 +143,11 @@
       entry.target.classList.add("lit");
       eye.unobserve(entry.target);
     }));
-    signs.forEach(sign => eye.observe(sign));
+    cards.forEach(card => eye.observe(card));
     const more = $("#show-all");
     if (more) more.onclick = () => {
-      const first = signs.find(sign => sign.hidden);
-      signs.forEach(sign => sign.hidden = false);
+      const first = cards.find(card => card.hidden);
+      cards.forEach(card => card.hidden = false);
       more.remove();
       fit();
       first.querySelector("a").focus({ preventScroll: true });
@@ -156,7 +165,7 @@
     }
   };
   D.startPage = shops => {
-    if ($("#shelf")) lightSigns();
+    if ($("#shelf")) revealCards();
     if ($("#search")) search(shops);
   };
 })();
