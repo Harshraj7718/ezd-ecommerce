@@ -3,24 +3,26 @@
 .ha, .ha-back, .ha-title, .ha-chips, .ha-list { display: none; }
 
 @media (max-width: 760px) {
-  [data-page="home"], [data-page="bots"] { --card: var(--panel); --ha-bar: linear-gradient(135deg, #171717, #242424 60%, #939393); }
+  [data-page="home"], [data-page="bots"] { --card: var(--panel); --ha-bar: linear-gradient(135deg, #101E55, #172865 60%, #7991C2); }
   [data-theme="light"] :is([data-page="home"], [data-page="bots"]) { --card: #FFFFFF; }
 
   /* ---- app bar: menu, logo, buttons, then search ---- */
-  body[data-page="home"] .head { grid-template-columns: auto 1fr auto auto; column-gap: 6px; padding: 0 10px 10px; background: var(--ha-bar); }
+  body[data-page="home"] .head { grid-template-columns: auto 1fr auto auto auto; column-gap: 4px; padding: 0 10px 10px; background: var(--ha-bar); }
   body[data-page="home"] .head-end { display: contents; }
   body[data-page="home"] #menu { grid-area: 1 / 1; align-self: center; }
   body[data-page="home"] .head .brand { grid-area: 1 / 2; }
-  body[data-page="home"] #theme { grid-area: 1 / 3; align-self: center; }
-  body[data-page="home"] #cart-btn { grid-area: 1 / 4; align-self: center; }
+  body[data-page="home"] #account { grid-area: 1 / 3; align-self: center; }
+  body[data-page="home"] #theme { grid-area: 1 / 4; align-self: center; }
+  body[data-page="home"] #cart-btn { grid-area: 1 / 5; align-self: center; }
+  body[data-page="home"] .head .head-end .icon-btn, body[data-page="home"] .head #menu { width: 38px; }
   body[data-page="home"] .head #nav { left: 10px; right: auto; z-index: 40; }
   body[data-page="home"] .head .white-logo { display: block !important; }
   body[data-page="home"] .head .black-logo { display: none !important; }
-  body[data-page="home"] .head .logo { height: 24px; --code: #FFFFFF; }
+  body[data-page="home"] .head .logo { height: 21px; }
   body[data-page="home"] .head .icon-btn { background: transparent; border-color: transparent; color: #FFFFFF; }
-  body[data-page="home"] .count { background: #FFFFFF; color: #171717; }
+  body[data-page="home"] .count { background: #FFFFFF; color: #101E55; }
   body[data-page="home"] .hs-search { border: 0; border-radius: 12px; }
-  body[data-page="home"] .hs-search button { background: #FFFFFF; color: #171717; }
+  body[data-page="home"] .hs-search button { background: #FFFFFF; color: #101E55; }
 
   /* the wide-screen page is replaced by the app screen */
   [data-page="home"] #main > :not(.ha) { display: none; }
@@ -31,16 +33,16 @@
 
   .ha-icons { display: grid; grid-auto-flow: column; grid-auto-columns: 62px; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 12px 10px 10px; background: var(--card); }
   .ha-icons a { display: grid; justify-items: center; gap: 5px; font-size: 11.5px; line-height: 1.2; }
-  .ha-icons span, .ha-steps span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--t, #F2F2F2); color: var(--i, #171717); }
+  .ha-icons span, .ha-steps span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--t, #F2F2F2); color: var(--i, #101E55); }
 
   .ha-hero { position: relative; }
   .ha-banners { display: grid; grid-auto-flow: column; grid-auto-columns: 90%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 10px; scrollbar-width: none; padding: 10px; }
   .ha-banners li { min-width: 0; scroll-snap-align: start; }
   .ha-banners a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; align-items: center; height: 148px; padding: 14px; border-radius: 14px; background: var(--ha-bar); color: #FFFFFF; }
   .ha-banners span { display: grid; gap: 6px; justify-items: start; }
-  .ha-banners small { font-size: 12px; color: #E6E6E6; }
+  .ha-banners small { font-size: 12px; color: #E2EDFA; }
   .ha-banners b { font-size: 18px; line-height: 1.2; }
-  .ha-banners u { padding: 6px 12px; border-radius: 8px; background: #FFFFFF; color: #171717; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .ha-banners u { padding: 6px 12px; border-radius: 8px; background: #FFFFFF; color: #101E55; font-size: 12.5px; font-weight: 700; text-decoration: none; }
   .ha-banners img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; }
 
   .ha-sec { margin-top: 4px; }
@@ -63,9 +65,9 @@
   .ha-strip { grid-auto-columns: 124px; }
   .ha-item { display: flex; flex-direction: column; padding: 7px; }
   .ha-item b { display: block; margin: 6px 0; font-size: 12.5px; line-height: 1.3; }
-  .ha-add { min-height: 40px; border-radius: 8px; background: #171717; color: #FFFFFF; font-weight: 700; font-size: 13px; text-align: center; }
+  .ha-add { min-height: 40px; border-radius: 8px; background: #101E55; color: #FFFFFF; font-weight: 700; font-size: 13px; text-align: center; }
   .ha-item .ha-add { margin-top: auto; width: 100%; }
-  .ha-add[aria-pressed="true"] { background: #939393; }
+  .ha-add[aria-pressed="true"] { background: #7991C2; }
   .ha-add .i { display: inline; width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
 
   .ha-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 10px; padding: 12px 4px; border-radius: 12px; background: var(--card); text-align: center; }
@@ -79,8 +81,8 @@
   body[data-page="bots"] .head { display: flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; background: var(--ha-bar); color: #FFFFFF; }
   body[data-page="bots"] .head .brand, body[data-page="bots"] #menu, body[data-page="bots"] #theme { display: none; }
   body[data-page="bots"] .head-end { margin-left: auto; }
-  body[data-page="bots"] #cart-btn { background: transparent; border-color: transparent; color: #FFFFFF; }
-  body[data-page="bots"] .count { background: #FFFFFF; color: #171717; }
+  body[data-page="bots"] #account, body[data-page="bots"] #cart-btn { background: transparent; border-color: transparent; color: #FFFFFF; }
+  body[data-page="bots"] .count { background: #FFFFFF; color: #101E55; }
   .ha-back { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
   .ha-back .i { rotate: 180deg; }
   .ha-title { display: block; min-width: 0; font-size: 17px; }
@@ -91,7 +93,7 @@
   body[data-page="bots"] #matches { margin: 8px 12px 0; font-size: 12.5px; }
   .ha-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 10px 10px 2px; }
   .ha-chips button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; }
-  .ha-chips button[aria-pressed="true"] { border-color: #939393; background: #171717; color: #FFFFFF; font-weight: 700; }
+  .ha-chips button[aria-pressed="true"] { border-color: #7991C2; background: #101E55; color: #FFFFFF; font-weight: 700; }
 
   /* one card per business, its bots in a sideways row */
   body[data-page="bots"] #groups .group { display: grid; grid-auto-flow: column; grid-auto-columns: 82px; grid-template-rows: auto auto; gap: 0 6px; overflow-x: auto; scrollbar-width: none; margin: 8px 0 0; padding: 4px 10px 12px; border: 0; background: var(--card); }
