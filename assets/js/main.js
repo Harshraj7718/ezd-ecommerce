@@ -31,15 +31,17 @@
   D.current = () => watching ? current : null;
 
   const logo = `<a class="brand" href="/" aria-label="EzyDhandha home">
-    <img class="logo white-logo" alt="" width="554" height="92" src="/assets/logo-full-white.svg">
-    <img class="logo black-logo" alt="" width="554" height="92" src="/assets/logo-full-black.svg"></a>`;
+    <img class="logo white-logo" alt="" width="554" height="98" src="/assets/logo-full-white.svg">
+    <img class="logo black-logo" alt="" width="554" height="98" src="/assets/logo-full-black.svg"></a>`;
   const nav = [...Object.values(shops), {path:"bots",title:"All bots"}, {path:"how-it-works",title:"How it works"}];
   const header = `<svg class="defs-only" width="0" height="0" aria-hidden="true"><defs>
-    <linearGradient id="g-area" x2="0" y2="1"><stop offset="0" stop-color="#171717" stop-opacity=".32"/><stop offset="1" stop-color="#171717" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-area" x2="0" y2="1"><stop offset="0" stop-color="#101E55" stop-opacity=".32"/><stop offset="1" stop-color="#101E55" stop-opacity="0"/></linearGradient>
     </defs></svg><a class="skip" href="#main">Skip to content</a>
     <header class="head">${logo}
       <nav id="nav" aria-label="Main">${nav.map(s => `<a href="/${s.path}/"${s.path === page ? ' aria-current="page"' : ""}>${s.title}</a>`).join("")}</nav>
       <div class="head-end">
+        <button type="button" class="auth up" data-auth aria-haspopup="dialog">Sign in / Sign up</button>
+        <button type="button" class="icon-btn" id="account" data-auth aria-haspopup="dialog" aria-label="Sign in or sign up">${icon("users")}</button>
         <button class="icon-btn" id="theme" aria-label="Switch colour theme"></button>
         <button class="icon-btn" id="cart-btn" aria-label="Your order">${icon("cart")}<b class="count" id="cart-count" hidden></b></button>
         <button class="icon-btn" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon("menu")}</button>
@@ -101,6 +103,27 @@
   $("#store").innerHTML = `${header}<main id="main" tabindex="-1">${content}${page === "order" ? order : ""}</main>
     ${home ? D.home.footer(logo, shops) : footer}${dock}${page !== "order" ? order : ""}`;
   D.startPage(shops);
+
+  // Accounts are not connected to a sign-in service yet, so this says so and asks for no details.
+  let account;
+  const showAccount = () => {
+    if (!account) {
+      account = document.createElement("dialog");
+      account.className = "account";
+      account.setAttribute("aria-labelledby", "account-title");
+      account.innerHTML = `<h2 id="account-title">Sign in / Sign up</h2>
+        <p>Accounts are not open yet. You can watch every demo and send an order without one.</p>
+        <div><a class="auth up" href="/order/">See your order</a><button type="button" class="auth">Close</button></div>`;
+      account.querySelector("button").onclick = () => account.close();
+      account.addEventListener("click", e => { if (e.target === account) account.close(); });
+      document.body.append(account);
+    }
+    account.showModal();
+  };
+  document.addEventListener("click", e => {
+    const button = e.target.closest("[data-auth]");
+    if (button) showAccount();
+  });
   if (home) D.home.start();
   const oldLinks = { "#products": "/bots/", "#how": "/how-it-works/", "#faq": "/how-it-works/#faq", "#compare": "/how-it-works/#compare" };
   if (home) {
@@ -116,10 +139,10 @@
       loader.className = "loader";
       loader.setAttribute("aria-hidden","true");
       // The logo in three pieces, so each can move on its own (same shapes as assets/logo-full-white.svg)
-      loader.innerHTML = `<svg viewBox="8 15 554 92" fill="#fff" fill-rule="evenodd">
-        <g class="ld-cart"><path fill="#E03301" d="M461.8 16.8H474C480 16.8 482.6 19.6 483.6 25.5L485.4 34.6C486 37.6 487.6 38.6 490.5 38.6H553C559.2 38.6 562 43.2 559.5 48.5L546.8 75C544.7 79.3 541.7 81 536.7 81H496.5C490.7 81 487.6 78.3 486.5 72.8L478.7 30C478.2 26.9 477 25.7 473.8 25.7H461.8A4.45 4.45 0 0 1 461.8 16.8ZM487.7 93.7a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0-15.6 0ZM519.6 93.7a7.8 7.8 0 1 0 15.6 0a7.8 7.8 0 1 0-15.6 0Z"/><path fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" d="M510 52.6 500 59.5 510 66.4M531 52.6 541.3 59.5 531 66.4M526.3 48.6 514.7 70.8"/></g>
-        <path class="ld-ezy" d="M9.4 31.3H47.8V41.7H21.5V53.8H45.2V63.9H21.5V77.8H48V88.4H9.4ZM89.2 46.8C89.2 49.5 90 53.6 89.1 56.2C88.3 58.8 71.7 75 68.6 78.5L89.6 78.5L89.6 88.3L54.1 88.3C54 85.6 53.3 81.6 54.1 79C55.1 75.6 69.6 62.2 72.9 57.8C72.3 57.6 71.9 57.1 71.4 56.8C70.2 56.1 57 56.7 54.7 56.7L54.7 46.8L89.2 46.8ZM92.3 46.7L104.5 46.7L114.2 73.6C114.5 73.1 115.1 72.8 115.5 72.3C116.7 70.9 122.5 50.6 124.2 46.7L136.1 46.7C131 59.4 126.5 72.3 121.6 85C120 89 119 93.4 116.9 97.2C116 98.9 114.8 100.6 113.2 101.8C108.5 105.7 103.1 105.3 97.4 105.2L97.4 95.7C102 95.6 107.6 95 108.2 89.1C108.5 86.3 94.4 52.5 92.3 46.7Z"/>
-        <path class="ld-dhandha" d="M140.5 29.5C151.6 29.3 166.2 27.5 176.1 32.9C196.4 44 194 78.7 171.9 86.2C163.3 89.1 149.7 87.7 140.5 87.6L140.5 29.5ZM152.5 40.4L152.5 76.6C158.2 76.6 164.6 77.5 169.9 74.6C180.7 68.6 180.4 49.1 170.1 42.7C164.9 39.5 158.3 40.4 152.5 40.4ZM196 28.9L207.6 28.9L207.6 50.2C212.6 46.1 217.8 43.4 224.5 45.3C236 48.6 235.3 60.9 235.3 70.5C235.3 76.1 235.3 81.8 235.2 87.4L223.7 87.4C223.7 81.7 223.7 76.1 223.7 70.4C223.7 67.4 224.2 63.8 223.5 60.9C222.7 57.9 220.3 55.6 217.3 55.2C206.3 53.4 207.6 66.1 207.6 73C207.6 77.8 207.6 82.6 207.5 87.4L196 87.4L196 28.9ZM279.9 87L269.4 87L268 82.6C247.1 99.6 230.2 71.8 248.8 63.8C255 61.1 262.4 61.7 269 61.7C268.5 59.9 268.1 57.6 266.9 56C264.6 52.9 259.1 52.3 256 54.5C254.7 55.4 253.5 56.9 252.6 58.1L241.9 58.1C244.2 51.6 247.4 46.5 254.6 45C259 44 264.1 44.1 268.5 45.4C272.4 46.5 276.2 49.1 278 52.9C281.3 59.6 278.9 78.4 279.9 87ZM267.9 69.1C266.6 67.8 249.4 68.7 252.8 76.3C255.9 83.4 268.2 78.7 268.4 71.5C268.4 70.8 268.5 69.7 267.9 69.1ZM326.9 86.9L315.5 86.9C315.5 81.3 316.6 63.1 314.4 58.8C312.6 55.2 308.3 53.8 304.6 55.2C302.1 56.1 300.4 57.8 299.5 60.4C297.8 65.6 298.9 80.6 298.8 86.9L287.5 86.9L287.5 45.4L297.6 45.4C297.8 45.8 298.4 45.9 298.7 46.3C299.1 46.8 299.3 49.2 299.4 49.9C303.9 45.8 308.5 43.5 314.8 44.7C328 47.2 326.9 60.5 326.9 70.8C326.9 76.2 326.9 81.6 326.9 86.9ZM363.9 28.4L375.5 28.4L375.5 86.7L365.5 86.7C365.3 86.3 364.7 86.2 364.4 85.8C363.9 85.3 363.8 83 363.6 82.3C358.8 86.3 354.2 88.8 347.8 87.4C328.8 83.4 327.3 51.1 345.7 45.3C353.3 42.8 358.1 45.1 363.9 50L363.9 28.4ZM364.2 66.1C364.4 51.5 345.7 50.5 344.5 65C343.3 80.3 364 82.3 364.2 66.1ZM383.9 28.3L395.4 28.3L395.4 49.9C400.3 45.9 405 43.3 411.6 44.6C424.4 47.1 423.3 60 423.3 70C423.3 75.5 423.3 81.1 423.4 86.6L411.7 86.6C411.7 80.7 412.7 64.5 411.2 59.7C409.8 55.3 404.8 53.3 400.6 55.1C398.2 56.2 396.2 58.4 395.6 61C394.9 63.6 395.3 66.8 395.3 69.5C395.3 75.2 395.3 80.9 395.3 86.6L383.9 86.6L383.9 28.3ZM468.2 86.5L458.2 86.5L456.2 82.3C434.4 99.8 418.1 69.2 438.1 62.9C444.2 61 451 61.7 457.2 61.5C456.8 59.9 456.6 57.6 455.6 56.1C453.4 52.5 447.1 52.1 443.9 54.5C442.6 55.4 441.4 56.7 440.5 57.8L430.3 57.8C432.7 50.6 435.4 46.5 443.1 44.8C446.8 44 450.9 44.1 454.6 44.6C468.6 46.9 468.2 58.3 468.1 69.5C468.1 75.2 468 80.9 468.2 86.5ZM456 68.7C454.1 67.3 437.2 68.9 440.9 76.1C444.3 82.6 456.8 78.3 456.6 71C456.6 70.3 456.7 69.2 456 68.7Z"/></svg>`;
+      loader.innerHTML = `<svg viewBox="36 24 1522 270">
+        <g class="ld-mark"><path fill="#E5FC99" fill-rule="evenodd" transform="translate(-2 -6.800) scale(.482)" d="M458 283C495 235 550 205 615 205C650 205 685 215 712 232V117A49 49 0 0 1 810 117V412A206 206 0 0 1 604 618C548 618 497 592 460 549C418 592 362 617 295 617A212 206 0 0 1 83 411A212 206 0 0 1 295 205C365 205 420 235 458 283ZM185 362C203 318 245 290 295 290C335 290 368 312 386 345L372 358Q366 362 358 362ZM180 443H395C420 443 440 430 460 407L510 350C540 312 570 292 612 292A115 117.500 0 0 1 727 409.500A115 117.500 0 0 1 612 527C560 527 520 500 498 458C492 444 478 440 465 452C430 485 385 532 305 532C245 532 195 495 180 443Z"/></g>
+        <g class="ld-ezy"><path fill="#E5FC99" d="M584 124H663V139L618 196H664V217H581V202L627 145H584ZM667 124H695L721 183L745 124H771L714 254H687L707 206Z"/><path fill="none" stroke="#E5FC99" stroke-width="22" d="M486 170.500H564A39 36.500 0 1 0 555 194"/></g>
+        <g class="ld-dhandha"><path fill="none" stroke="#E5FC99" stroke-width="23.500" d="M815.5 171a37.5 37.500 0 1 0 75 0a37.5 37.500 0 1 0-75 0M894 87V217M933.5 87V217M933.5 170C933.5 147 946.5 134.500 966.5 134.500C986.5 134.500 997.5 147 997.5 168V217M1032.5 171a37.5 37.500 0 1 0 75 0a37.5 37.500 0 1 0-75 0M1109 125V217M1149 125V217M1149 170C1149 147 1162 134.500 1182 134.500C1202 134.500 1214 147 1214 168V217M1249.5 171a37.5 37.500 0 1 0 75 0a37.5 37.500 0 1 0-75 0M1326 87V217M1366 87V217M1366 170C1366 147 1379 134.500 1399 134.500C1419 134.500 1430 147 1430 168V217M1464.5 171a37.5 37.500 0 1 0 75 0a37.5 37.500 0 1 0-75 0M1542 125V217"/></g></svg>`;
       document.body.append(loader);
       setTimeout(() => loader.remove(), 3100);
     }
@@ -128,7 +151,7 @@
   const setTheme = theme => {
     document.documentElement.dataset.theme = theme;
     $("#theme").innerHTML = icon(theme === "dark" ? "sun" : "moon");
-    $("meta[name=theme-color]").content = theme === "dark" ? "#000000" : "#F0F0F1";
+    $("meta[name=theme-color]").content = theme === "dark" ? "#080F34" : "#F4F8FD";
     try { localStorage.setItem("ezd-theme", theme); } catch {}
   };
   setTheme(document.documentElement.dataset.theme);

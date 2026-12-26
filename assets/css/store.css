@@ -16,7 +16,7 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .store-foot .logo { width: 144px; }
 .dock { position: fixed; z-index: 47; inset: auto 0 0; height: var(--dock-h); display: flex; gap: 10px; align-items: center; justify-content: center; background: var(--bg); padding: 0 12px env(safe-area-inset-bottom); border-top: 1px solid var(--line); }
 .dock .btn { position: relative; inset: auto; display: inline-flex; text-align: center; min-height: 46px; }
-.dock .ask-us { color: white; background: #212123; flex: none; min-width: 104px; }
+.dock .ask-us { color: white; background: #162662; flex: none; min-width: 104px; }
 .dock #add { min-width: 260px; display: inline-flex; }
 .dock.shut { visibility: hidden; }
 .toast { bottom: calc(var(--dock-h) + 14px); }
@@ -271,14 +271,14 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 .shop-choice i { position: absolute; right: 24px; top: 50%; border: 2px solid white; background: #ffffff55; width: 24px; height: 24px; border-radius: 50%; margin: -12px; transform: scale(1.5); opacity: 0; transition: transform .32s, opacity .2s; }
 .shop-choice i.on { opacity: 1; transform: scale(.8); }
 /* The product or ticket fills this player. Keep the playback controls opaque. */
-.stage-box { background: radial-gradient(ellipse at 45% 42%, #282724, #0c0c0c 75%); }
+.stage-box { background: radial-gradient(ellipse at 45% 42%, #182968, #0C1543 75%); }
 .stage-box:has(.sc-outfit), .cover-outfit { background: radial-gradient(ellipse at 40% 32%, #fbfbfa, #e7e7e5 70%, #cccac8); }
 .stage-box::before, .stage-box::after, .shop-window::after,
 .stage + .controls::after, .stage:has(.object-scene) + .controls .sample { display: none; }
-.stage + .controls { background: #151515; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.stage + .controls { background: #0F1C52; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .stage + .controls .icon-btn { color: white; background: none; box-shadow: none; }
 .stage + .controls .icon-btn::before, .stage + .controls .icon-btn::after { display: none; }
-.stage + .controls .icon-btn:hover { background: #353535; }
+.stage + .controls .icon-btn:hover { background: #223578; }
 .stage + .controls input::-webkit-slider-thumb { background: white; box-shadow: none; }
 .stage + .controls input::-moz-range-thumb { background: white; box-shadow: none; }
 .shop-window { box-shadow: none; background: var(--panel); }
@@ -517,8 +517,8 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
 #chat header { padding-left: 16px; }
 #picks.expanded, #nav.expanded { box-shadow: none; max-height: min(68svh, 510px); overflow: auto; }
 #picks a[aria-current] > .i:first-child { color: var(--accent-t); }
-#demo .demo-title h1 { color: #989898; text-shadow: 0 0 12px #17171744; }
-[data-theme="light"] #demo .demo-title h1 { color: #202020; text-shadow: none; }
+#demo .demo-title h1 { color: #7E96C6; text-shadow: 0 0 12px #17171744; }
+[data-theme="light"] #demo .demo-title h1 { color: #152560; text-shadow: none; }
 @media (min-width: 1101px) and (max-width: 1390px) {
   .head { grid-template-columns: 1fr auto; }
   #menu { display: grid; }
@@ -552,4 +552,18 @@ html { scroll-padding-bottom: calc(var(--dock-h) + 8px); }
   .choose { padding-block: 12px; }
   #demo-industries { margin-top: 12px; row-gap: 9px; }
   #demo-industries .object-cover { height: clamp(56px,25svh - 92px,94px); }
+}
+
+/* ---- sign in and sign up ---- */
+.auth { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font: 700 14px/1 var(--text); white-space: nowrap; text-decoration: none; color: var(--fg); }
+#account { display: none; }
+.account { width: min(380px, calc(100% - 32px)); margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); color: var(--fg); text-align: center; }
+.account::backdrop { background: rgb(4 8 30 / .72); }
+.account h2 { font-size: 26px; }
+.account p { margin-top: 10px; color: var(--muted); }
+.account div { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+/* narrow screens: one account icon holds both */
+@media (max-width: 900px) {
+  .head-end .auth { display: none; }
+  .head #account { display: inline-grid; }
 }

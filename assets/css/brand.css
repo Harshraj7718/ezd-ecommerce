@@ -1,0 +1,61 @@
+/* EzyDhandha brand: navy #101E55, sky #83CEF3, lime #E5FC99 and white. Loaded last, so it has the final say on buttons and banners.
+   Lime is for what to press, sky is for links and icons. Product photos and the demos keep their own colours.
+   --cta and --cta-ink always go together: lime needs navy text, never white. */
+:root { --navy: #101E55; --sky: #83CEF3; --lime: #E5FC99; --hi: var(--lime); --hi-ink: var(--navy); --red: #101E55; --red-deep: #0B1542; --glow: #1B4FA0; }
+[data-theme="dark"], .night { --bg: #080F34; --panel: #0D1848; --panel-2: #17276A; --line: #25397F; --muted: #AFC0E4; --accent-t: var(--sky); --cta: var(--lime); --cta-ink: var(--navy); }
+[data-theme="light"] { --bg: #F4F8FD; --panel: #FFFFFF; --panel-2: #E3EEFA; --line: #CBD9EE; --fg: #101E55; --muted: #45558A; --accent-t: #1A5E9E; --cta: var(--navy); --cta-ink: var(--lime); }
+[data-theme="light"] .night { --accent-t: var(--sky); --cta: var(--lime); --cta-ink: var(--navy); --fg: #FFFFFF; }
+
+/* ---- main buttons: lime on navy pages, navy on white pages ---- */
+.btn.primary, .btn.primary:hover, .dock .primary, .dock .primary:hover, .chat .go.icon-btn, .chat .go.icon-btn:hover,
+.hs-add, .ha-add, .hs-band .hs-btn, .count, body[data-page] .count, .me-m, .chips button:hover, .auth.up,
+.small[aria-pressed="true"], .shelf .small:hover, .split-bar span, .ha-chips button[aria-pressed="true"],
+[data-page="bots"] .ha-chips button[aria-pressed="true"] { background: var(--cta); color: var(--cta-ink); border-color: var(--cta); }
+.chat form .go.icon-btn { --gc: var(--cta); --gd: var(--cta); color: var(--cta-ink); }
+.auth:hover { border-color: var(--accent-t); }
+.hs-add[aria-pressed="true"], .ha-add[aria-pressed="true"] { background: transparent; color: var(--accent-t); box-shadow: inset 0 0 0 1.5px var(--accent-t); }
+.beats i::after { background: var(--accent-t); }
+.beats .now button::before, .beats .past button::before { background: var(--cta); color: var(--cta-ink); }
+:focus-visible { outline-color: var(--accent-t); }
+
+/* ---- navy banners, the same in both themes ---- */
+.glass, .hs-hero { color: #FFFFFF; }
+/* the lit edge of a planet, from the brand board */
+.hs-hero { border-bottom: 1px solid #25397F; background:
+  radial-gradient(circle 1500px at 30% calc(100% + 1420px), #0A1A52 88%, #14419A 96%, #3F8FD6 99.2%, #BFE9C8 99.8%, rgb(131 206 243 / .28) 100%, transparent 105%),
+  radial-gradient(ellipse 50% 90% at 0% 0%, #123A8C, transparent), linear-gradient(#0A1547, #080F34); }
+.hs-copy h1 span, .hs-copy h2 span { color: var(--lime); }
+.hs-sub, .hs-foot.night { background: #080F34; }
+.hs-sub { border-block: 1px solid #1B2C6B; }
+.hs-trust { background: var(--navy); border: 1px solid #25397F; }
+.hs-trust small { color: #BACAEA; }
+.hs-trust .i { color: var(--sky); }
+.hs-strip .i, .hs-perks .i { color: var(--accent-t); }
+.hs-hero .hs-btn:not(.hs-line), .hs-d .hs-btn, .hs-tag, .hs-search button { background: var(--lime); color: var(--navy); }
+.hs-hero .hs-btn.hs-line { background: transparent; color: #FFFFFF; }
+.hs-dots button[aria-pressed="true"]::after { background: var(--lime); }
+.hs-search { border: 1px solid #ABBFE2; }
+.hs-search input::placeholder { color: #56648F; opacity: 1; }
+
+/* the four business tiles */
+.hs-tile { color: var(--navy); }
+.hs-tile:not(.hs-d) .hs-btn { background: var(--navy); color: #FFFFFF; }
+.hs-a { background: #D9F0FC; }
+.hs-b { background: var(--lime); }
+.hs-c { background: #FFFFFF; }
+.hs-d { background: var(--navy); color: #FFFFFF; box-shadow: inset 0 0 0 1px #25397F; }
+
+/* ---- first-visit loader ---- */
+.loader { background: radial-gradient(circle 1500px at 50% calc(100% + 1340px), #0A1A52 88%, #14419A 96%, #3F8FD6 99.2%, #BFE9C8 99.8%, rgb(131 206 243 / .28) 100%, transparent 105%), #080F34; }
+
+/* ---- phone app screens ---- */
+@media (max-width: 760px) {
+  [data-page="home"], [data-page="bots"] { --ha-bar: linear-gradient(160deg, #0B1542 50%, #1B4FA0); }
+  body[data-page="home"] .head { background: #080F34; }
+  body[data-page="home"] .head, body[data-page="bots"] .head { border-bottom: 1px solid #25397F; }
+  .ha-icons span, .ha-steps span { background: var(--panel); color: var(--accent-t); border: 1px solid var(--line); }
+  .ha-banners a { border: 1px solid #25397F; }
+  .ha-banners small { color: #BACAEA; }
+  .ha-banners u, body[data-page="home"] .count, body[data-page="home"] .hs-search button { background: var(--lime); color: var(--navy); }
+  .ha-list h2 a { color: var(--fg); }
+}
