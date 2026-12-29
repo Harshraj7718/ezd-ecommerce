@@ -4,3 +4,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 !.env.example
+# The shop, copied here by build:live
+/public/*
+!/public/assets
+/public/assets/*
+!/public/assets/logo*.svg

@@ -1,11 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { LOGIN, teamHost } from "./lib/hosts";
+import { LOGIN, SHOP_PAGES, teamHost } from "./lib/hosts";
 
 // Two jobs: keep the sign-in fresh, and show the right pages for each address.
 // It does not decide who may see what. Each page and the database do that.
 export async function proxy(request: NextRequest) {
   const url = request.nextUrl.clone(), path = url.pathname, team = teamHost(request.headers);
+  if (process.env.SHOP && !team) {
+    const to = new URL(request.url), page = path.replace(/^\/|\/$/g, "");
+    if (path === "/" || SHOP_PAGES.includes(page)) {
+      if (!to.pathname.endsWith("/")) { to.pathname += "/"; return NextResponse.redirect(to, 308); }
+      to.pathname += "index.html"; return NextResponse.rewrite(to);
+    }
+    if (path.length > 1 && path.endsWith("/")) { to.pathname = path.slice(0, -1); return NextResponse.redirect(to, 308); }
+  }
   const jar: { name: string; value: string; options: object }[] = [], extra: Record<string, string> = {};
 
   const supabase = createServerClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
