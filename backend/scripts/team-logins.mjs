@@ -1,5 +1,5 @@
 // Makes one login each for Admin, Super admin and Core developer on this computer: npm run team-logins
-// Running it again gives new passwords to all three. They skip the phone code, which every other team account still needs. The details go into local-logins.txt, which git ignores.
+// Running it again gives new passwords to all three. They skip the email code, which every other team account still needs. The details go into local-logins.txt, which git ignores.
 import { execSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
@@ -21,11 +21,10 @@ try {
     const { data, error } = old ? await auth.updateUserById(old.id, { password }) : await auth.createUser({ email, password, email_confirm: true, user_metadata: { full_name: `Local ${name}` } });
     if (error) throw error;
     await db.query("insert into public.user_roles (user_id, role) values ($1, $2) on conflict do nothing", [data.user.id, role]);
-    await db.query("delete from auth.mfa_factors where user_id = $1", [data.user.id]);
     await db.query("insert into private.no_code_people (user_id) values ($1) on conflict do nothing", [data.user.id]);
     lines.push(name, `  Address:  http://${host}.localhost:3000/${{ admin: "admin", owner: "super-admin", dev: "developer" }[host]}-login`, `  Email:    ${email}`, `  Password: ${password}`, "");
   }
-  lines.push("These three do not ask for a phone code.", "To get new passwords, run npm run team-logins in the backend folder.", "");
+  lines.push("These three do not ask for an email code.", "To get new passwords, run npm run team-logins in the backend folder.", "");
   writeFileSync(new URL("../local-logins.txt", import.meta.url), lines.join("\n"));
   console.log("Done. The logins are in backend/local-logins.txt");
 } finally { await db.end(); }

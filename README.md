@@ -26,7 +26,7 @@ Docker Desktop must be open. The first time, run `npm install` in `backend` and 
 
 **First super admin:** open an account on the website, then run `npm run first-admin -- your@email.com` in `backend`. They add admins and core developers under Team with an email address and a password. An invite link still works for another super admin, an agent seller, or someone who already has an account.
 
-**Team logins on your computer:** `npm run team-logins` in `backend` makes one login each for Admin, Super admin and Core developer and saves them in `backend/local-logins.txt`. Git ignores that file. These three skip the phone code; every other team account needs it. Never run this against the live project.
+**Team logins on your computer:** `npm run team-logins` in `backend` makes one login each for Admin, Super admin and Core developer and saves them in `backend/local-logins.txt`. Git ignores that file. These three skip the email code; every other team account needs it. Never run this against the live project.
 
 **First admin:** sign in as super admin, invite a second email address as Admin, and open the link in a private window. The admin needs an authenticator app on their phone. A super admin cannot open the admin dashboard, because nobody should approve their own work.
 

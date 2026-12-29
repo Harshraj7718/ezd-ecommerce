@@ -14,7 +14,7 @@ const mon = (m: Month) => new Date(m.month).toLocaleDateString("en", { month: "s
 const short = (n: number) => n >= 1000 ? `₹${Math.round(n / 100) / 10}k` : rs(n);
 export const metadata = { title: "Super admin" };
 export default () => ownerPage("overview", async ({ me, toPay, large, open }) => {
-  const [n, team, all, lands] = await Promise.all([call<{ open: number; late: number; months: Month[] }>("business_numbers"), call<{ role: string; has_code: boolean }[]>("list_team"), ownerNumbers(), call<Land[]>("people_by_country")]), [now, last] = n.months, owners = team.filter(m => m.role === "super_admin").length;
+  const [n, team, all, lands] = await Promise.all([call<{ open: number; late: number; months: Month[] }>("business_numbers"), call<{ role: string }[]>("list_team"), ownerNumbers(), call<Land[]>("people_by_country")]), [now, last] = n.months, owners = team.filter(m => m.role === "super_admin").length;
   const todo: [string, string, string, string][] = [...toPay.map(y => [`Pay ${rs(y.amount)} to ${y.builder}`, `PO-${y.id}, prepared by ${y.prepared_by ?? "a closed account"}`, "/money", "Look at it"] as [string, string, string, string]),
     ...large.map(r => [`Refund of ${rs(r.amount)}`, `${r.business}, EZ-${r.order_id}`, "/money", "Look at it"] as [string, string, string, string]), ...open.map(a => [`Appeal from ${a.builder}`, a.agent ? `About ${a.agent}` : "About the application", "/appeals", "Read it"] as [string, string, string, string])];
   if (owners < 2) todo.push(["Invite a second super admin", "If you lose your phone, only another super admin can let you back in", "/team", "Invite"]);

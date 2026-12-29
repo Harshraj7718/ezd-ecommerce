@@ -19,7 +19,7 @@ const found = async x => (await fine(p.owner.c, "find_people", { p_text: x.email
 // Settings count for everyone, so these run inside a transaction that is thrown away. No other test ever sees them.
 async function undone(body) {
   const c = await db.connect(), be = async (x, f, ...v) => {
-    await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: x.id, session_id: await sessionId(x.c), aal: x.secret ? "aal2" : "aal1" })]);
+    await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: x.id, session_id: await sessionId(x.c) })]);
     return (await c.query(`select public.${f}(${v.map((_, i) => "$" + (i + 1)).join(",")}) r`, v)).rows[0].r;
   };
   const no = async (like, ...a) => { await c.query("savepoint s"); await assert.rejects(be(...a), like); await c.query("rollback to s"); };
@@ -30,7 +30,7 @@ before(async () => { [p.a, p.admin, p.admin2, p.owner, p.owner2, p.dev] = await 
 after(() => db.end());
 
 test("only super admins can use these functions", async () => {
-  const id = p.a.id, jobs = [["set_powers", { p_user: p.admin2.id, p_powers: ["orders"] }], ["reset_code", { p_user: p.admin2.id }], ["find_people", { p_text: "asha" }], ["list_blocked"], ["block_person", { p_user: id, p_reason: "x" }], ["unblock_person", { p_user: id }], ["read_settings"],
+  const id = p.a.id, jobs = [["set_powers", { p_user: p.admin2.id, p_powers: ["orders"] }], ["find_people", { p_text: "asha" }], ["list_blocked"], ["block_person", { p_user: id, p_reason: "x" }], ["unblock_person", { p_user: id }], ["read_settings"],
     ["set_money_rules", { p_commission: 0, p_refund_limit: 1, p_payout_days: 1 }], ["set_switch", { p_key: "orders_open", p_on: false }], ["set_notice", { p_text: "x" }], ["list_appeals"], ["decide_appeal", { p_appeal: 1, p_yes: true, p_text: "x" }], ["business_numbers"], ["owner_numbers"], ["send_strike", { p_user: p.admin2.id, p_reason: "x" }], ["take_back_strike", { p_strike: 1 }]];
   for (const c of [newClient(), p.a.c, p.b.c, p.admin.c, p.dev.c, await signIn(p.owner, "password")]) for (const [f, a] of jobs) assert.equal((await refused(c, f, a)).code, "42501", f);
   assert.equal((await refused(newClient(), "site_status")).code, "42501");
@@ -54,12 +54,6 @@ test("an invite carries the chosen work", async () => {
   const x = await client("Joins"), t = await fine(p.owner.c, "create_invite", { p_email: x.email, p_role: "admin", p_powers: ["support"] });
   await refused(p.owner.c, "create_invite", { p_email: x.email, p_role: "admin", p_powers: [] }, /at least one/);
   await fine(x.c, "accept_invite", { p_token: t }); assert.deepEqual((await fine(x.c, "my_access")).powers, ["support"]);
-});
-
-test("a lost phone is reset by another super admin only", async () => {
-  const x = await team("Lost phone", "admin"); await refused(p.owner.c, "reset_code", { p_user: p.owner.id }, /your own/); await fine(p.owner.c, "reset_code", { p_user: x.id });
-  await refused(x.c, "system_status"); await refused(p.owner.c, "reset_code", { p_user: x.id }, /no phone code/);
-  const again = { ...x, secret: undefined }, c = await signIn(again); assert.equal(await fine(c, "touch_team_session"), "ok");
 });
 
 test("a blocked person is out at once and cannot come back until unblocked", async () => {
@@ -147,7 +141,7 @@ test("the business numbers add up", () => undone(async (be, no, c) => {
 }));
 
 test("every super admin action is in the log, and the log can be filtered", async () => {
-  const mine = await fine(p.owner.c, "read_activity", { p_limit: 200, p_area: "owner" }); assert.ok(mine.every(r => r.area === "owner")); for (const a of ["powers_set", "code_reset", "person_blocked", "person_unblocked", "appeal_opened"]) assert.ok(mine.some(r => r.action === a), a);
+  const mine = await fine(p.owner.c, "read_activity", { p_limit: 200, p_area: "owner" }); assert.ok(mine.every(r => r.area === "owner")); for (const a of ["powers_set", "person_blocked", "person_unblocked", "appeal_opened"]) assert.ok(mine.some(r => r.action === a), a);
   const older = await fine(p.owner.c, "read_activity", { p_limit: 5, p_area: "owner", p_before: mine[4].id }); assert.equal(older[0].id, mine[5].id);
   assert.ok((await fine(p.admin.c, "read_activity", { p_area: "owner" })).every(r => r.actor === "Admin"));
 });
