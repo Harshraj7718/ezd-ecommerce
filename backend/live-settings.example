@@ -1,0 +1,25 @@
+# Settings for the live site. Copy this file to .env.live and fill it in there. Git ignores .env.live, so it never goes to GitHub.
+# Never send these values to anyone, and never paste them in a chat.
+
+# Supabase: supabase.com/dashboard/account/tokens, "Generate new token", with the account that owns the project
+SUPABASE_ACCESS_TOKEN=
+# Brevo: "SMTP & API", tab SMTP. The login shown there, and an SMTP key (not an API key)
+BREVO_SMTP_LOGIN=
+BREVO_SMTP_KEY=
+# The address emails come from. It must be a verified sender in Brevo.
+SENDER_EMAIL=
+SENDER_NAME=EzyDhandha
+
+SUPER_ADMIN_EMAIL=
+SUPER_ADMIN_NAME=
+
+PROJECT_REF=
+# Addresses without https://
+SITE_HOST=ezydhandha-store.vercel.app
+ADMIN_HOST=ezydhandha-admin.vercel.app
+OWNER_HOST=ezydhandha-owner.vercel.app
+DEV_HOST=ezydhandha-dev.vercel.app
+
+# Leave these two empty. "npm run live -- setup" makes them.
+REPORT_KEY=
+PAY_KEY=

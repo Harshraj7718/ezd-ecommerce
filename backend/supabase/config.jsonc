@@ -1,0 +1,39 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Settings for the copy that runs on your own computer. Anything not listed uses Supabase's default.
+  "project_id": "ezydhandha-backend",
+  "api": {
+    "port": 54321,
+    "schemas": ["public"],
+    // New tables stay closed until a migration opens them on purpose.
+    "auto_expose_new_tables": false
+  },
+  "storage": { "enabled": true, "file_size_limit": "10MiB" },
+  "db": { "port": 54322, "major_version": 17, "seed": { "enabled": true, "sql_paths": ["./seed.sql"] } },
+  // Emails are not really sent here. Read them at http://localhost:54324
+  "local_smtp": { "enabled": true, "port": 54324 },
+  "auth": {
+    // The website. Team members use admin., owner. and dev. in front of the same address.
+    "site_url": "http://localhost:4173",
+    "additional_redirect_urls": [
+      "http://localhost:4173/auth/confirm**",
+      "http://localhost:3000/auth/confirm**",
+      "http://admin.localhost:3000/auth/confirm**",
+      "http://owner.localhost:3000/auth/confirm**",
+      "http://dev.localhost:3000/auth/confirm**"
+    ],
+    "minimum_password_length": 10,
+    "password_requirements": "letters_digits",
+    "rate_limit": { "email_sent": 100, "sign_in_sign_ups": 100, "token_verifications": 100, "token_refresh": 300 },
+    "email": {
+      // Off only on this computer, so test accounts open at once. On the live project "Confirm email" must be ON:
+      // without it, anyone could open an account with an email address that is not theirs.
+      "enable_confirmations": false,
+      "template": {
+        "confirmation": { "subject": "Confirm your email for EzyDhandha", "content_path": "./supabase/templates/confirm.html" },
+        "recovery": { "subject": "Choose a new EzyDhandha password", "content_path": "./supabase/templates/new-password.html" }
+      }
+    },
+    "mfa": { "max_enrolled_factors": 3, "totp": { "enroll_enabled": true, "verify_enabled": true } }
+  }
+}

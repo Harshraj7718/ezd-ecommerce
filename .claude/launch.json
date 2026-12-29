@@ -1,1 +1,4 @@
-{"version":"0.0.1","configurations":[{"name":"ezydhandha","runtimeExecutable":"node","runtimeArgs":[".claude/serve.js"],"port":4173}]}
+{"version":"0.0.1","configurations":[
+  {"name":"ezydhandha","runtimeExecutable":"node","runtimeArgs":[".claude/serve.js"],"port":4173},
+  {"name":"dashboards","runtimeExecutable":"npm","runtimeArgs":["--prefix","frontend/dashboards","start"],"port":3000}
+]}
