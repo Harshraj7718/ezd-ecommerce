@@ -8,9 +8,10 @@ import { Form } from "./forms";
 import { hereCountry, myDetails } from "@/lib/details";
 import { COUNTRIES, countryName, genderName } from "@/lib/identity";
 import { isSeller } from "@/lib/menu";
+import { people } from "./team/shell";
 import { currentTeam } from "@/lib/server";
 import { call } from "@/lib/orders";
-import { clock, type Person, type TeamNews } from "@/lib/workspace";
+import { clock, type TeamNews } from "@/lib/workspace";
 
 const date = (t: string) => new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 // The company card: an ID badge on a strap, with our logo where a photo would be
@@ -45,7 +46,7 @@ export const Pal = async ({ id, size = 44 }: { id: string; size?: number }) => <
 // Main part on the left, the card and shortcuts on the right. On a phone they come below it.
 export const Home = ({ side, children }: { side: ReactNode; children: ReactNode }) => <div className="home"><div>{children}</div><aside>{side}</aside></div>;
 export async function TeamSide() {
-  const [team, news] = await Promise.all([call<Person[]>("team_people"), call<TeamNews[]>("team_notifications", { p_before: null })]), others = team.filter(p => !p.is_me);
+  const [team, news] = await Promise.all([people(), call<TeamNews[]>("team_notifications", { p_before: null })]), others = team.filter(p => !p.is_me);
   return <><MyCard />
     {others.length > 0 && <section className="box quick"><h2>Message your team</h2><ul>{others.slice(0, 9).map(p => <li key={p.id}><a href={`/chat/u${p.id}`} aria-label={`Message ${p.name}`}><Pal id={p.id} size={48} /><span>{p.name.split(" ")[0]}</span></a></li>)}<li><a href="/chat/all"><span className="ring"><Icon d="M3 4h13v9H8l-5 4zM19 9h2v11l-4-3h-6v-1" /></span><span>Everyone</span></a></li></ul></section>}
     <section className="box latest"><h2>Latest news</h2>{news.length ? <ul>{news.slice(0, 4).map(n => <li key={n.id}><a href={n.href}>{n.body}</a><small>{clock(n.at)}</small></li>)}</ul> : <p className="mute">Nothing new yet.</p>}<a className="back" href="/notifications">All notifications</a></section></>;

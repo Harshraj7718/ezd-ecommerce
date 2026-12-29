@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { adminPage } from "../admin/parts";
@@ -12,9 +13,10 @@ export async function teamPage(on: string, body: (lead: boolean) => ReactNode | 
   const team = await currentTeam();
   return team === "admin" ? adminPage(on, () => body(true)) : team === "owner" ? ownerPage(on, () => body(true)) : team === "dev" ? devPage(on, () => body(false)) : notFound();
 }
-export const projects = () => call<Project[]>("team_projects");
-export const tickets = () => call<Work[]>("team_work");
-export const people = () => call<Person[]>("team_people");
+// Several parts of one page use these lists. cache asks the database only once for each page.
+export const projects = cache(() => call<Project[]>("team_projects"));
+export const tickets = cache(() => call<Work[]>("team_work"));
+export const people = cache(() => call<Person[]>("team_people"));
 export const groups = () => call<TeamGroup[]>("team_groups");
 export const recorded = () => call<AppError[]>("list_errors").then(l => l.filter(e => !e.fixed_at));
 
