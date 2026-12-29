@@ -29,11 +29,14 @@
       // Off only on this computer, so test accounts open at once. On the live project "Confirm email" must be ON:
       // without it, anyone could open an account with an email address that is not theirs.
       "enable_confirmations": false,
+      // The code a team member gets by email after the password
+      "otp_length": 8,
       "template": {
         "confirmation": { "subject": "Confirm your email for EzyDhandha", "content_path": "./supabase/templates/confirm.html" },
-        "recovery": { "subject": "Choose a new EzyDhandha password", "content_path": "./supabase/templates/new-password.html" }
+        "recovery": { "subject": "Choose a new EzyDhandha password", "content_path": "./supabase/templates/new-password.html" },
+        "magic_link": { "subject": "Your EzyDhandha sign-in code", "content_path": "./supabase/templates/code.html" }
       }
     },
-    "mfa": { "max_enrolled_factors": 3, "totp": { "enroll_enabled": true, "verify_enabled": true } }
+    "mfa": { "totp": { "enroll_enabled": false, "verify_enabled": false } }
   }
 }

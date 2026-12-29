@@ -64,7 +64,7 @@ test("a visitor is sent to sign in", async () => {
     const r = await open(host, path); assert.equal(r.status, 307); assert.equal(r.to, "/sign-in");
   }
 });
-test("a team password without the phone code stops at the code page", async () => {
+test("a team password without the email code stops at the code page", async () => {
   for (const [who, host] of [["admin", "admin"], ["owner", "owner"], ["dev", "dev"]]) {
     const r = await open(host, "/", await cookieOf(await signIn(p[who], "password"))); assert.equal(r.to, "/code");
   }

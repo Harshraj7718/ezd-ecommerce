@@ -6,7 +6,11 @@ SUPABASE_ACCESS_TOKEN=
 # Brevo: "SMTP & API", tab SMTP. The login shown there, and an SMTP key (not an API key)
 BREVO_SMTP_LOGIN=
 BREVO_SMTP_KEY=
-# The address emails come from. It must be a verified sender in Brevo.
+# Which service sends the emails: brevo or hostinger
+MAIL_SERVICE=brevo
+# Hostinger: the password of the mailbox named in SENDER_EMAIL
+HOSTINGER_PASSWORD=
+# The address emails come from. In Brevo it must be a verified sender. In Hostinger it must be a real mailbox.
 SENDER_EMAIL=
 SENDER_NAME=EzyDhandha
 

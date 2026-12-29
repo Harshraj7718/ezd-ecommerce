@@ -1,6 +1,6 @@
 // Shared by the tests. They run only against the copy on this computer, never a real project.
 import { execSync } from "node:child_process";
-import { createHmac, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import pg from "pg";
 
@@ -18,14 +18,6 @@ export const newClient = () => createClient(env.API_URL, env.PUBLISHABLE_KEY, op
 export const service = createClient(env.API_URL, env.SECRET_KEY, options);
 const ok = ({ data, error }) => { if (error) throw error; return data; };
 
-export function totp(secret, at = Date.now()) {
-  const bits = [...secret.replace(/=+$/, "")].map(c => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(c).toString(2).padStart(5, "0")).join("");
-  const key = Buffer.from(bits.match(/.{8}/g).map(b => parseInt(b, 2)));
-  const count = Buffer.alloc(8); count.writeBigUInt64BE(BigInt(Math.floor(at / 30000)));
-  const h = createHmac("sha1", key).update(count).digest(), o = h[19] & 15;
-  return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, "0");
-}
-
 // A confirmed account. roles go straight into the table: the invite path has its own tests.
 export async function person(name, roles = []) {
   const email = `${name.replace(/\W/g, "").toLowerCase()}-${randomUUID().slice(0, 8)}@example.test`, password = `Test-${randomUUID()}`;
@@ -34,17 +26,18 @@ export async function person(name, roles = []) {
   return { id: user.id, email, password, name };
 }
 
-// step "password" stops before the phone code, like someone who only stole the password.
+// A session opened with an emailed code. The admin key reads the code here, so no email has to arrive.
+export async function codeSession(p) {
+  const c = newClient(), { properties } = ok(await service.auth.admin.generateLink({ type: "magiclink", email: p.email }));
+  ok(await c.auth.verifyOtp({ email: p.email, token: properties.email_otp, type: "email" })); return c;
+}
+// step "password" stops before the email code, like someone who only stole the password.
 export async function signIn(p, step = "code") {
   const c = newClient();
   ok(await c.auth.signInWithPassword({ email: p.email, password: p.password }));
   if (step === "password") return c;
-  if (!p.secret) {
-    const f = ok(await c.auth.mfa.enroll({ factorType: "totp", friendlyName: "Phone" }));
-    p.factor = f.id; p.secret = f.totp.secret;
-  }
-  // The sign-in service refuses two code checks that start in the same instant, which happens only when many tests run at once.
-  for (let i = 0; ; i++) { const r = await c.auth.mfa.challengeAndVerify({ factorId: p.factor, code: totp(p.secret) }); if (r.error?.status === 500 && i < 3) continue; ok(r); break; }
+  const ticket = ok(await c.rpc("start_email_check")), once = await codeSession(p);
+  ok(await once.rpc("finish_email_check", { p_ticket: ticket })); await once.auth.signOut({ scope: "local" });
   return c;
 }
 export async function team(name, role) {

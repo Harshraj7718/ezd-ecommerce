@@ -1,6 +1,6 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { db, sql, person, signIn, team, newClient, sessionId, service, env } from "./helpers.mjs";
+import { db, sql, person, signIn, team, newClient, sessionId, codeSession, service, env } from "./helpers.mjs";
 
 const p = {};
 before(async () => {
@@ -62,16 +62,26 @@ test("a stolen team password is not enough", async () => {
     const c = await signIn(who, "password");
     assert.equal(await fine(c, "touch_team_session"), "needs_code");
     await refused(c, f, undefined, "password only");
-    // and it cannot add a second phone to get past the code
-    const { data } = await c.auth.mfa.enroll({ factorType: "totp", friendlyName: "Thief" });
-    assert.equal(data, null);
-    // or change the password and keep the account
-    const { error } = await c.auth.updateUser({ password: "Changed-by-thief-1" });
-    assert.equal(error?.code, "insufficient_aal");
+    // and it cannot add a phone app of its own to get past the email
+    assert.equal((await c.auth.mfa.enroll({ factorType: "totp", friendlyName: "Thief" })).data, null);
   }
 });
 
-test("only a listed test login may skip the phone code, and it gets nothing more than its own role", async () => {
+test("the email code opens only the sign-in that asked for it", async () => {
+  const x = await person("Codes", ["admin"]), y = await person("Codes two", ["admin"]), a = await signIn(x, "password"), b = await signIn(x, "password"), other = await signIn(y, "password");
+  const early = await codeSession(x), ticket = await fine(a, "start_email_check");
+  await refused(early, "finish_email_check", { p_ticket: ticket }, "a code used before the ticket"); await refused(a, "finish_email_check", { p_ticket: ticket }, "the password session itself");
+  await refused(early, "start_email_check", undefined, "the inbox alone"); await refused(early, "team_clients"); assert.equal(await fine(early, "touch_team_session"), "needs_code");
+  await refused(await codeSession(y), "finish_email_check", { p_ticket: ticket }, "someone else's code"); assert.equal(await fine(a, "touch_team_session"), "needs_code");
+  const once = await codeSession(x); for (const p_ticket of ["", "nonsense", null]) await refused(once, "finish_email_check", { p_ticket });
+  await fine(once, "finish_email_check", { p_ticket: ticket }); await refused(once, "finish_email_check", { p_ticket: ticket }, "twice");
+  assert.equal(await fine(a, "touch_team_session"), "ok"); await fine(a, "team_clients"); for (const c of [b, other, once]) assert.equal(await fine(c, "touch_team_session"), "needs_code");
+  const late = await fine(b, "start_email_check"); await sql("update private.email_tickets set made_at = now() - interval '61 minutes' where user_id = $1", [x.id]); await refused(await codeSession(x), "finish_email_check", { p_ticket: late }, "too late");
+  const first = await fine(b, "start_email_check"), second = await fine(b, "start_email_check"), last = await codeSession(x); await refused(last, "finish_email_check", { p_ticket: first }, "replaced"); await fine(last, "finish_email_check", { p_ticket: second });
+  for (const f of ["start_email_check", "finish_email_check"]) await refused(newClient(), f, f[0] === "f" ? { p_ticket: ticket } : undefined, "signed out");
+});
+
+test("only a listed test login may skip the email code, and it gets nothing more than its own role", async () => {
   const listed = await person("Listed", ["admin"]), other = await person("Other", ["admin"]), c = await signIn(listed, "password"), d = await signIn(other, "password");
   assert.equal(await fine(c, "touch_team_session"), "needs_code"); await sql("insert into private.no_code_people (user_id) values ($1)", [listed.id]);
   assert.equal(await fine(c, "touch_team_session"), "ok"); assert.equal(await fine(d, "touch_team_session"), "needs_code");
@@ -208,7 +218,7 @@ test("a super admin opens a login with a password, and only for an admin or a co
   await refused(p.owner.c, "set_team_password", { p_user: p.owner2.id, p_password: "Second-pass-2" }); await refused(p.owner.c, "set_team_password", { p_user: p.client.id, p_password: "Second-pass-2" }); await refused(p.owner.c, "set_team_password", { p_user: p.builder.id, p_password: "Second-pass-2" });
   await fine(p.owner.c, "set_team_password", { p_user: id, p_password: "Second-pass-2" }); await refused(in2, "list_team", undefined, "signed out"); assert.equal(await fine(in2, "touch_team_session"), "timed_out");
   assert.ok((await newClient().auth.signInWithPassword({ email, password: a.p_password })).error, "the old password stops"); const again = await signIn({ ...x, password: "Second-pass-2" }, "password");
-  assert.equal(await fine(again, "touch_team_session"), "needs_code", "the phone code stays"); assert.equal((await again.auth.mfa.listFactors()).data.totp.length, 1);
+  assert.equal(await fine(again, "touch_team_session"), "needs_code", "a new password alone is not enough");
   const log = JSON.stringify(await sql("select action, details from public.activity_log where subject_id = $1", [id])); assert.match(log, /login_created/); assert.match(log, /password_set/); assert.doesNotMatch(log, /pass-/);
   assert.equal((await service.auth.admin.getUserById(id)).data.user.identities.length, 1);
 });

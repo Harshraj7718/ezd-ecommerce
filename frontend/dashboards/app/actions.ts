@@ -2,14 +2,14 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { backend, currentTeam, origin } from "@/lib/server";
+import { access, apart, backend, currentTeam, origin } from "@/lib/server";
 import { myPlace } from "@/lib/orders";
 import type { Details } from "@/lib/details";
 import { safeError } from "@/lib/report";
 import { genderName } from "@/lib/identity";
 import { LOGIN, ROLE_NAMES, loginPath, roleHost, safePath, type Role } from "@/lib/hosts";
 
-export type State = { error?: string; done?: string; link?: string; qr?: string; secret?: string; factor?: string; go?: string };
+export type State = { error?: string; done?: string; link?: string; ticket?: string; go?: string };
 const read = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 // What they chose when they signed in. Read by myPlace in lib/orders.ts.
 const setSide = async (side: "client" | "builder") => { (await cookies()).set("side", side, { path: "/", httpOnly: true, sameSite: "lax", maxAge: 31536000 }); };
@@ -65,26 +65,33 @@ export async function forgot(_: State, f: FormData): Promise<State> {
 
 export async function newPassword(_: State, f: FormData): Promise<State> {
   const db = await backend(), { error } = await db.auth.updateUser({ password: String(f.get("password") ?? "") });
-  if (error?.code === "insufficient_aal") redirect("/code?next=/new-password");
   if (error) return authError(error, "This link has expired. Ask for a new one.");
   await db.auth.signOut({ scope: "others" });
+  // The link in the email does not open a team dashboard. That takes the new password and then a code.
+  if (await currentTeam() && !(await access())?.code_passed) { await db.auth.signOut({ scope: "local" }); redirect("/sign-in?why=saved"); }
   redirect(await home());
 }
 
-export async function startCode(): Promise<State> {
-  const mfa = (await backend()).auth.mfa, { data: list } = await mfa.listFactors();
-  if (list?.totp.length) return { error: "You already have a phone code. Reload this page." };
-  for (const f of list?.all ?? []) if (f.status === "unverified") await mfa.unenroll({ factorId: f.id });
-  const { data, error } = await mfa.enroll({ factorType: "totp", friendlyName: "Phone", issuer: "EzyDhandha" });
-  if (error) return authError(error, "Please sign in again, then try once more.");
-  return { qr: data.totp.qr_code, secret: data.totp.secret, factor: data.id };
+// The second check for the team: a code by email. The ticket ties the code to this sign-in. See 20270103090000_email_code.sql.
+export async function sendCode(last: State): Promise<State> {
+  const db = await backend(), { data: { user } } = await db.auth.getUser();
+  if (!user?.email) redirect("/sign-in");
+  const { error } = await apart().auth.signInWithOtp({ email: user.email, options: { shouldCreateUser: false } });
+  if (error) return { ...last, done: undefined, error: error.status === 429 ? "Wait one minute, then ask for a new code." : "We could not send the email. Please try again in a few minutes." };
+  const { data, error: no } = await db.rpc("start_email_check");
+  return no ? say("start_email_check", no) : { ticket: data, done: `We sent a code to ${user.email}. Look in the spam folder too.` };
 }
 
-export async function checkCode(last: State, f: FormData): Promise<State> {
+export async function checkCode(_: State, f: FormData): Promise<State> {
   const code = read(f, "code").replace(/\s/g, "");
-  if (!/^\d{6}$/.test(code)) return { ...last, error: "Enter the 6 numbers from your phone app." };
-  const { error } = await (await backend()).auth.mfa.challengeAndVerify({ factorId: read(f, "factor"), code });
-  if (error) return { ...last, ...authError(error, "That code did not work. Try the newest one.") };
+  if (!/^\d{8}$/.test(code)) return { error: "Enter the 8 numbers from the email." };
+  const { data: { user } } = await (await backend()).auth.getUser();
+  if (!user?.email) redirect("/sign-in");
+  const once = apart(), { error } = await once.auth.verifyOtp({ email: user.email, token: code, type: "email" });
+  if (error) return authError(error, "That code did not work. Use the newest email.");
+  const { error: no } = await once.rpc("finish_email_check", { p_ticket: read(f, "ticket") });
+  await once.auth.signOut({ scope: "local" });
+  if (no) return say("finish_email_check", no);
   redirect(safePath(f.get("next")) || await home());
 }
 
@@ -148,7 +155,6 @@ export const setPowers = async (_: State, f: FormData) => teamJob("set_powers", 
 export const sendStrike = async (_: State, f: FormData) => teamJob("send_strike", { p_user: read(f, "user"), p_reason: read(f, "reason") }, "Sent.");
 export const takeBackStrike = async (_: State, f: FormData) => teamJob("take_back_strike", { p_strike: Number(read(f, "strike")) });
 export const setTeamPassword = async (_: State, f: FormData) => teamJob("set_team_password", { p_user: read(f, "user"), p_password: String(f.get("password") ?? "") }, "Saved. They are signed out everywhere. Give them the new password.");
-export const resetCode = async (_: State, f: FormData) => teamJob("reset_code", { p_user: read(f, "user") });
 const whole = (f: FormData, k: string) => { const v = read(f, k).replace(/[,₹%\s]/g, ""); return /^\d{1,9}$/.test(v) ? Number(v) : null; };
 export const setMoneyRules = async (_: State, f: FormData) => teamJob("set_money_rules", { p_commission: whole(f, "commission"), p_refund_limit: whole(f, "refund_limit"), p_payout_days: whole(f, "payout_days") }, "Saved.");
 export const setSwitch = async (_: State, f: FormData) => teamJob("set_switch", { p_key: read(f, "key"), p_on: read(f, "on") === "yes" });

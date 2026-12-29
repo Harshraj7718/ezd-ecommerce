@@ -9,13 +9,23 @@ Do the steps in this order. Keys go only into `backend/.env.live` and Vercel. Ne
 3. Under SMTP & API, open the SMTP tab. You need the login shown there and an SMTP key. An API key does not work.
 4. Under Security, Authorized IPs, turn off blocking for SMTP keys. Supabase sends from addresses that change, so with blocking on, Brevo refuses every email with "Unauthorized IP address".
 
+Brevo must also activate SMTP sending. Until then it refuses every email with "Your SMTP account is not yet activated", and only Brevo can change that.
+
+### Or send through a Hostinger mailbox
+
+1. In Hostinger, under Emails, make the mailbox your emails come from, such as `no-reply@ezydhandha.com`. The domain needs Hostinger's email records.
+2. In `backend/.env.live`, set `MAIL_SERVICE=hostinger`, the mailbox as `SENDER_EMAIL` and its password as `HOSTINGER_PASSWORD`.
+3. In `backend`, run `npm run live -- mail`. It tests the password, then changes only the email settings. It sends no email.
+
+A mailbox has a daily sending limit. To go back to Brevo, set `MAIL_SERVICE=brevo` and run the same command.
+
 ## 2. Supabase
 
 1. Sign in at supabase.com with the account that owns the project, and make a token under Account, Access Tokens.
 2. Open `backend/.env.live` and fill in the token, the Brevo login, the SMTP key and the sender address. If the file is missing, copy `backend/live-settings.example` to that name.
 3. In `backend`, run these one after another:
    - `npm run live -- check` shows what is in the online database. It changes nothing.
-   - `npm run live -- setup` adds the tables, the rules, the Brevo email and the sign-in settings. It stops without a change if the database holds something else.
+   - `npm run live -- setup` adds the tables, the rules, the email service and the sign-in settings. It stops without a change if the database holds something else.
    - `npm run live -- admin` opens the super admin account. It sends no email and sets no password.
 
 The online database starts with no people, orders or agents. The sample data stays on your computer. Never run `npm run team-logins`, `npm run demo` or `supabase/seed.sql` against the live project.
@@ -41,8 +51,11 @@ Each team has its own login page. It opens only on that team's address.
 | Admin | https://admin.ezydhandha.com/admin-login |
 | Core developer | https://dev.ezydhandha.com/developer-login |
 
+Every team sign-in takes the password and then a code sent by email. So emails must work first (part 1). Without them, no team member can get in.
+
 1. Open the super admin login page, choose "Forgot your password?" and enter the super admin's email.
-2. Open the link in the email, choose a password, and scan the phone code with an authenticator app.
+   `npm run live -- link` in `backend` shows the same one-time link in your terminal instead. Do not share it.
+2. Open the link and choose a password. Then sign in with it, press "Email me a code" and type the code from the email.
 3. Under Team, add the admins and core developers.
 
 ## 5. Check before you tell anyone

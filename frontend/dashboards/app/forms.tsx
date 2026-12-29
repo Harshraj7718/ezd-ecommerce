@@ -1,7 +1,7 @@
 "use client";
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { POWERS } from "@/lib/hosts";
-import { checkCode, startCode, createInvite, createLogin, type State } from "./actions";
+import { checkCode, sendCode, createInvite, createLogin, type State } from "./actions";
 
 type Action = (s: State, f: FormData) => Promise<State>;
 
@@ -33,19 +33,14 @@ export function RowButton({ action, label, ask, main, values }: { action: Action
   </form>;
 }
 
-const CodeField = () => <label className="field"><span>6-digit code</span><input name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={7} required autoFocus /></label>;
-
-export function EnterCode({ factor, next }: { factor: string; next: string }) {
-  return <Form action={checkCode} button="Continue"><input type="hidden" name="factor" value={factor} /><input type="hidden" name="next" value={next} /><CodeField /></Form>;
-}
-
-export function SetUpCode() {
-  const [set, start, busy] = useActionState(startCode, {});
-  if (!set.qr) return <form action={start}>{set.error && <p className="wrong" role="alert">{set.error}</p>}<button className="btn main wide" disabled={busy}>Show my code to scan</button></form>;
+export function EmailCode({ next }: { next: string }) {
+  const [sent, send, busy] = useActionState(sendCode, {});
   return <>
-    <img className="qr" src={set.qr} alt="Code to scan with your phone app" width={200} height={200} />
-    <details><summary>Cannot scan it?</summary><p>Type this key into the app: <code>{set.secret}</code></p></details>
-    <EnterCode factor={set.factor!} next="" />
+    {sent.ticket && <><p className="good" role="status">{sent.done}</p>
+      <Form action={checkCode} button="Continue"><input type="hidden" name="ticket" value={sent.ticket} /><input type="hidden" name="next" value={next} />
+        <label className="field"><span>8-digit code</span><input name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={9} required autoFocus /></label></Form></>}
+    <form action={send} className={sent.ticket ? "after" : undefined}>{sent.error && <p className="wrong" role="alert">{sent.error}</p>}
+      <button className={sent.ticket ? "btn wide" : "btn main wide"} disabled={busy}>{busy ? "Please wait" : sent.ticket ? "Send a new code" : "Email me a code"}</button></form>
   </>;
 }
 

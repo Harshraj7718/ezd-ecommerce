@@ -1,5 +1,5 @@
 import { ownerPage } from "../parts";
-import { cancelInvite, removeRole, resetCode, sendStrike, setTeamPassword, setPowers, signOutPerson, takeBackStrike } from "../../actions";
+import { cancelInvite, removeRole, sendStrike, setTeamPassword, setPowers, signOutPerson, takeBackStrike } from "../../actions";
 import { Form, InviteForm, LoginForm, NewPassword, Powers, RowButton } from "../../forms";
 import { Pal } from "../../home";
 import { when } from "../../parts";
@@ -7,15 +7,14 @@ import { strikes, type Strike } from "../../team/strikes";
 import { call } from "@/lib/orders";
 import { POWERS, ROLE_NAMES, type Power, type Role } from "@/lib/hosts";
 
-type Member = { user_id: string; name: string; email: string; role: Role; has_code: boolean; is_me: boolean; powers: Power[]; last_in: string | null };
+type Member = { user_id: string; name: string; email: string; role: Role; is_me: boolean; powers: Power[]; last_in: string | null };
 type Invite = { id: string; email: string; role: Role; expires_at: string; expired: boolean; powers: Power[] };
 const work = (r: Role, p: Power[]) => r === "admin" ? `Admin for ${POWERS.filter(x => p.includes(x[0])).map(x => x[1].toLowerCase()).join(", ")}` : ROLE_NAMES[r];
 
-const Line = ({ m, got = [], canStrike, canPassword }: { m: Member; got?: Strike[]; canStrike?: boolean; canPassword?: boolean }) => <li><span className="id">{m.role !== "builder" && <Pal id={m.user_id} />}<span><b>{m.name}{m.is_me && " (you)"}</b><small>{work(m.role, m.powers)}, {m.email}</small><small>{m.last_in ? `Last signed in ${when(m.last_in)}` : "Never signed in"}{m.role !== "builder" && !m.has_code && ". No phone code yet"}</small>{got.length > 0 && <small className="bad">{got.length === 1 ? "1 strike" : `${got.length} strikes`}</small>}</span></span>
+const Line = ({ m, got = [], canStrike, canPassword }: { m: Member; got?: Strike[]; canStrike?: boolean; canPassword?: boolean }) => <li><span className="id">{m.role !== "builder" && <Pal id={m.user_id} />}<span><b>{m.name}{m.is_me && " (you)"}</b><small>{work(m.role, m.powers)}, {m.email}</small><small>{m.last_in ? `Last signed in ${when(m.last_in)}` : "Never signed in"}</small>{got.length > 0 && <small className="bad">{got.length === 1 ? "1 strike" : `${got.length} strikes`}</small>}</span></span>
   {!m.is_me && <div className="decide"><details><summary className="btn">Manage</summary>{m.role === "admin" && <Form action={setPowers} button="Save work"><input type="hidden" name="user" value={m.user_id} /><Powers on={m.powers} /></Form>}
     {canPassword && <Form action={setTeamPassword} button="Set new password" ask={`Set a new password for ${m.name}? The old one stops working and they are signed out.`} keep><input type="hidden" name="user" value={m.user_id} /><NewPassword /></Form>}
     <div className="acts"><RowButton action={signOutPerson} label="Sign out everywhere" ask={`Sign ${m.name} out on every device?`} values={{ user: m.user_id }} />
-      {m.role !== "builder" && m.has_code && <RowButton action={resetCode} label="Reset phone code" ask={`Call ${m.name} first to make sure it is really them. After this, whoever knows the password can set up a new phone. Go on?`} values={{ user: m.user_id }} />}
       <RowButton action={removeRole} label="Remove role" ask={`Remove ${m.name} as ${ROLE_NAMES[m.role].toLowerCase()}? They are signed out at once.`} values={{ user: m.user_id, role: m.role }} /></div></details>
     {canStrike && <details><summary className="btn">Send a strike</summary><Form action={sendStrike} button="Send the strike" ask={`Send strike ${got.length + 1} to ${m.name}? They see it at once.`}><input type="hidden" name="user" value={m.user_id} /><label className="field"><span>What went wrong</span><textarea name="reason" rows={3} maxLength={500} required /></label></Form></details>}</div>}</li>;
 
