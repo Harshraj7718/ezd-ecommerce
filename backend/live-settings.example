@@ -15,10 +15,10 @@ SUPER_ADMIN_NAME=
 
 PROJECT_REF=
 # Addresses without https://
-SITE_HOST=ezydhandha-store.vercel.app
-ADMIN_HOST=ezydhandha-admin.vercel.app
-OWNER_HOST=ezydhandha-owner.vercel.app
-DEV_HOST=ezydhandha-dev.vercel.app
+SITE_HOST=www.ezydhandha.com
+ADMIN_HOST=admin.ezydhandha.com
+OWNER_HOST=owner.ezydhandha.com
+DEV_HOST=dev.ezydhandha.com
 
 # Leave these two empty. "npm run live -- setup" makes them.
 REPORT_KEY=

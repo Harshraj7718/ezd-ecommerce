@@ -22,12 +22,12 @@ The online database starts with no people, orders or agents. The sample data sta
 
 ## 3. Vercel
 
-1. Before the code is merged, make a **second** project from the same GitHub repository and name it `ezydhandha-app`. This reserves the address. The first deployment does not matter yet.
-2. Check that it really got the address `ezydhandha-app.vercel.app`. If not, change the address in `vercel.json`, in both places, **before** merging. Otherwise sign-ins would go to an address that is not yours.
-3. Under Domains, add the admin, owner and dev addresses from `backend/.env.live`.
-4. Under Environment Variables, choose Production and paste the whole of `backend/.env.vercel`. The setup step made that file.
-5. Under Settings, set Root Directory to `frontend/dashboards` and Framework Preset to Next.js.
-6. Merge the code. Vercel then deploys the dashboards and the website.
+One project publishes everything: the shop, the accounts and the team dashboards. The live build copies the shop into the dashboards app (`frontend/dashboards/build-live.mjs`).
+
+1. In the project, under Settings, Environment Variables, choose Production and paste the whole of `backend/.env.vercel`. The setup step made that file.
+2. Under Settings, Build and Deployment, set Root Directory to `frontend/dashboards`, and keep "Include files outside the root directory" on. The build needs the shop's folder. `frontend/dashboards/vercel.json` sets the framework and the build command.
+3. Under Settings, Domains, add `owner.ezydhandha.com`, `admin.ezydhandha.com` and `dev.ezydhandha.com`. Vercel shows a CNAME record for each. Add those where the domain is managed.
+4. Merge the code. Vercel then publishes the new version.
 
 If you change an address later, change it in `backend/.env.live`, run `npm run live -- setup` again, and update the values in Vercel.
 
@@ -37,9 +37,9 @@ Each team has its own login page. It opens only on that team's address.
 
 | Who | Login page |
 | --- | --- |
-| Super admin | https://ezydhandha-owner.vercel.app/super-admin-login |
-| Admin | https://ezydhandha-admin.vercel.app/admin-login |
-| Core developer | https://ezydhandha-dev.vercel.app/developer-login |
+| Super admin | https://owner.ezydhandha.com/super-admin-login |
+| Admin | https://admin.ezydhandha.com/admin-login |
+| Core developer | https://dev.ezydhandha.com/developer-login |
 
 1. Open the super admin login page, choose "Forgot your password?" and enter the super admin's email.
 2. Open the link in the email, choose a password, and scan the phone code with an authenticator app.

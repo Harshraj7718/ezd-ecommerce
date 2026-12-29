@@ -11,7 +11,7 @@ export const ROLE_NAMES: Record<Role, string> = { builder: "Agent seller", admin
 export type Power = "orders" | "reviews" | "support";
 export const POWERS: [Power, string, string][] = [["orders", "Orders", "Quotes, order steps, payments and refunds"], ["reviews", "Reviews", "Agent sellers, agents, payouts and the shop"], ["support", "Support", "Tickets from buyers"]];
 
-// On the live site each team address is set by name, for example ezydhandha-admin.vercel.app. Without that, it is admin., owner. or dev. in front of any address.
+// On the live site each team address is set by name, for example admin.ezydhandha.com. Without that, it is admin., owner. or dev. in front of any address.
 const SET: Record<TeamHost, string | undefined> = { admin: process.env.ADMIN_HOST, owner: process.env.OWNER_HOST, dev: process.env.DEV_HOST };
 
 // After a form is sent, Next.js loads the next page through its own address and keeps the real one in x-forwarded-host.
@@ -33,6 +33,9 @@ export function roleHost(role: Role, here: string): string {
 }
 
 export const loginPath = (role: Role) => { const team = (Object.keys(TEAM) as TeamHost[]).find(t => TEAM[t] === role); return team ? LOGIN[team] : "/sign-in"; };
+
+// The shop's own pages, when it is served together with this app (see build-live.mjs)
+export const SHOP_PAGES = ["agent", "bots", "clinics", "coaching-and-tuition", "how-it-works", "online-shops", "order", "real-estate", "restaurants", "salons-and-gyms"];
 
 // Only a path inside this site, so a link cannot send someone elsewhere after sign-in.
 export function safePath(next: unknown, fallback = ""): string {
