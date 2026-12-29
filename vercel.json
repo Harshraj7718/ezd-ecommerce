@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "frontend/website",
+  "redirects": [
+    {
+      "source": "/dashboard",
+      "destination": "/account",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard/:path*",
+      "destination": "/account/:path*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:area(sign-in|sign-up|check-email|forgot|new-password|code|account|builder|company|invite|join|auth|signed-out|api|_next)",
+      "destination": "https://ezydhandha-app.vercel.app/:area"
+    },
+    {
+      "source": "/:area(sign-in|sign-up|check-email|forgot|new-password|code|account|builder|company|invite|join|auth|signed-out|api|_next)/:path*",
+      "destination": "https://ezydhandha-app.vercel.app/:area/:path*"
+    }
+  ]
+}
